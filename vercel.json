@@ -1,7 +1,13 @@
 {
   "framework": null,
-  "buildCommand": "",
   "installCommand": "",
-  "outputDirectory": ".",
-  "headers": [{ "source": "/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }]
+  "buildCommand": "",
+  "outputDirectory": "public",
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Robots-Tag", "value": "noindex, nofollow" },
+      { "key": "Referrer-Policy", "value": "no-referrer" }
+    ] },
+    { "source": "/", "headers": [ { "key": "Cache-Control", "value": "no-cache" } ] }
+  ]
 }

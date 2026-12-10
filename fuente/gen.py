@@ -270,7 +270,7 @@ def desk():
 
 if __name__ == '__main__':
     import sys
-    todo = sys.argv[1:] or ['itaca', 'nemesis', 'bok', 'prisma', 'refugio', 'enigma', 'orion', 'tex']
+    todo = sys.argv[1:] or ['itaca', 'nemesis', 'tex']
     if 'itaca' in todo: itaca()
     if 'nemesis' in todo: nemesis()
     if 'bok' in todo:

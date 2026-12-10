@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07090B">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
 <title>BLACKBOX — Comunicación entrante</title>
 <style>
 /*__FONTS__*/
@@ -212,7 +213,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 @keyframes cardIn{from{opacity:0;translate:0 40px;filter:blur(6px)}}
 .card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(22,25,27,.1);border-radius:2px;pointer-events:none}
 .card .wd{font-family:var(--serif);font-style:italic;font-size:10.5cqi;line-height:1}
-.card .num{font-family:var(--serif);font-size:48cqi;line-height:.82;letter-spacing:-.05em;margin:auto 0 6px -.04em}
+.card .num{font-family:var(--serif);font-size:72px;font-size:48cqi;line-height:.82;letter-spacing:-.05em;margin:auto 0 6px -.04em}
 .card .mo{font-size:7.6cqi;line-height:1.3;color:var(--ink-dim)}
 .card .fr{font-family:var(--mono);font-size:6cqi;letter-spacing:.03em;color:var(--ink-dim);margin-top:6px}
 .card[aria-checked="true"]{box-shadow:0 1px 1px rgba(0,0,0,.4),0 30px 50px -14px rgba(0,0,0,.9),0 0 0 1px rgba(197,173,129,.6),0 0 40px -6px rgba(197,173,129,.35)}
@@ -265,7 +266,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .foil{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 -1px 0 rgba(0,0,0,.6)) drop-shadow(0 1px 0 rgba(255,240,200,.1))}
 .f-code{font-family:var(--mono);font-size:5.6cqi;letter-spacing:.08em;margin-top:5cqi}
 .f-op{font-family:var(--serif);font-style:italic;font-size:7.6cqi;line-height:1;margin-top:6cqi;color:rgba(231,227,217,.75)}
-.f-name{font-family:var(--serif);font-size:16.5cqi;line-height:1.25;letter-spacing:-.01em;margin-top:-1cqi;padding:0 2cqi;white-space:nowrap}
+.f-name{font-family:var(--serif);font-size:26px;font-size:16.5cqi;line-height:1.25;letter-spacing:-.01em;margin-top:-1cqi;padding:0 2cqi;white-space:nowrap}
 .f-cat{font-size:6.6cqi;line-height:1.25;color:rgba(231,227,217,.72);margin-top:5cqi}
 .f-plain{font-size:7.4cqi;font-weight:600;color:var(--ivory);margin-top:1cqi}
 .f-label{position:absolute;left:12%;right:12%;bottom:8cqi;height:15cqi;background:var(--paper) var(--img-paper) center/220px;border-radius:1.5px;box-shadow:0 1px 2px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:4.8cqi;letter-spacing:.05em;color:var(--ink-dim)}
@@ -277,6 +278,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .slot.open .f-cover{transform:rotateY(-158deg)}
 .archive.confirm .slot.other{opacity:0;filter:blur(10px);pointer-events:none}
 .pick-foot{margin-top:28px;text-align:center;transition:opacity .5s}
+.desk.has-notes ~ .pick-foot{margin-top:clamp(96px,26vw,112px)}
+.desk-note{position:absolute;left:-4px;right:-4px;top:calc(100% + 12px);text-align:center;font-family:'BBX Hand','Bradley Hand','Segoe Print',cursive;font-weight:500;font-size:clamp(22px,6.9vw,30px);line-height:1.02;color:#ECE2C8;text-shadow:0 1px 2px rgba(0,0,0,.65);transform:rotate(-3deg);pointer-events:none;transition:opacity .5s var(--out)}
+.slot[data-k="B"] .desk-note{transform:rotate(2.5deg)}
+.desk-note::before{content:'\2191';display:block;font-size:.8em;opacity:.7;margin-bottom:2px}
+.active .desk-note{animation:noteIn .9s 1.5s var(--out) both}
+@keyframes noteIn{from{opacity:0;transform:translateY(6px) rotate(0deg)}}
+.archive.confirm .desk-note,.archive.exec .desk-note{opacity:0;animation:none}
 .archive.confirm .pick-foot{opacity:0;pointer-events:none;height:0;overflow:hidden;margin:0}
 .auth{display:none;margin-top:26px}
 .archive.confirm .auth{display:block;animation:rise 1s .45s var(--out) both}
@@ -295,7 +303,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .p-t{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.05;text-align:center;margin:8px 0 26px}
 .checks{list-style:none;display:grid;gap:2px}
 .checks li{display:grid;grid-template-columns:18px 1fr auto;align-items:center;gap:12px;padding:9px 0;font-size:14.5px;line-height:1.35;color:var(--ivory);opacity:.18;transform:translateY(4px);transition:opacity .5s var(--out),transform .6s var(--out)}
-.checks li.run,.checks li.ok,.checks li.warn{opacity:1;transform:none}
+.checks li.run,.checks li.ok,.checks li.warn,.checks li.burnt{opacity:1;transform:none}
 .checks .ic{width:18px;height:18px}
 .checks .ic circle{fill:none;stroke:rgba(197,173,129,.35);stroke-width:1.2}
 .checks .ic path{fill:none;stroke:var(--champ);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .5s var(--out)}
@@ -365,9 +373,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.35) 12%,#000 34%,#000 62%,rgba(0,0,0,.35) 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.35) 12%,#000 34%,#000 62%,rgba(0,0,0,.35) 86%,transparent 100%)}
 .stop .img i{position:absolute;inset:0;background:center/cover no-repeat;transform:scale(1.12);filter:blur(6px) saturate(.7);transition:transform 2.2s var(--out),filter 1.6s var(--out)}
 .stop.vis .img i{transform:scale(1);filter:none}
-.stop .hr{position:absolute;left:var(--pad);bottom:38%;z-index:2;font-family:var(--serif);font-size:clamp(52px,15vw,80px);line-height:1;letter-spacing:-.03em;color:var(--ivory);text-shadow:0 4px 30px rgba(0,0,0,.6);opacity:0;transform:translateY(20px);transition:opacity 1.2s .3s var(--out),transform 1.4s .3s var(--out)}
+.stop .hr{position:absolute;left:var(--pad);bottom:47%;z-index:2;font-family:var(--serif);font-size:clamp(42px,12.5vw,68px);line-height:1;letter-spacing:-.02em;color:var(--ivory);text-shadow:0 4px 30px rgba(0,0,0,.6);opacity:0;transform:translateY(20px);transition:opacity 1.2s .3s var(--out),transform 1.4s .3s var(--out)}
 .stop.vis .hr{opacity:1;transform:none}
-.stop .tx{position:relative;margin-top:-26px;padding-left:2px;opacity:0;transform:translateY(18px);transition:opacity 1.1s .45s var(--out),transform 1.2s .45s var(--out)}
+.stop .tx{position:relative;margin-top:-6px;padding-left:2px;opacity:0;transform:translateY(18px);transition:opacity 1.1s .45s var(--out),transform 1.2s .45s var(--out)}
 .stop.vis .tx{opacity:1;transform:none}
 .stop .cn{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--acc)}
 .stop .ti{font-family:var(--serif);font-style:italic;font-size:23px;line-height:1.2;margin-top:4px}
@@ -404,28 +412,172 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .r-close .emb{width:96px;margin:0 auto 14px;color:rgba(22,25,27,.32);filter:drop-shadow(0 1px 0 rgba(255,255,255,.8)) drop-shadow(0 -1px 0 rgba(0,0,0,.12))}
 .r-close .k{font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--ink-dim)}
 
-/* ===== 08 anexo ===== */
-#s8{background:radial-gradient(70% 50% at 50% 30%,rgba(90,30,28,.28),transparent 70%),#040505}
-#s8 .wrap{justify-content:center;max-width:460px}
-.priv{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:#E29186;margin-bottom:34px}
-.priv i{width:7px;height:7px;border-radius:50%;background:#E29186;box-shadow:0 0 14px #E29186;animation:pulse 1.4s ease-in-out infinite}
-.ann-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--champ-dim)}
-.ann-t{font-family:var(--serif);font-weight:400;font-style:italic;font-size:32px;line-height:1.1;margin:6px 0 4px}
-.ann-from{font-size:14px;color:var(--ivory-dim);margin-bottom:34px}
-.ann-msg{font-family:var(--serif);font-size:clamp(26px,7.6vw,36px);line-height:1.3;letter-spacing:-.005em;margin-bottom:28px}
-.ann-msg .w{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(8px)}
-.ann-msg.go .w{animation:wIn .9s var(--out) forwards;animation-delay:calc(var(--i) * 75ms)}
-@keyframes wIn{to{opacity:1;filter:none;transform:none}}
-.ann-note{font-size:13px;line-height:1.55;font-style:italic;color:var(--ivory-faint);margin-bottom:40px;opacity:0;transition:opacity 1.2s}
-.ann-note.show{opacity:1}
-#annBtn{opacity:0;transform:translateY(10px);transition:opacity .9s,transform 1s var(--out);pointer-events:none}
-#annBtn.show{opacity:1;transform:none;pointer-events:auto}
-.interrupt{position:fixed;inset:0;z-index:46;pointer-events:none;opacity:0;background:radial-gradient(60% 40% at 50% 50%,rgba(164,67,61,.25),transparent 70%)}
-.interrupt.on{animation:intr 1.3s ease forwards}
-.interrupt::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(240,160,150,.9),transparent);transform:scaleX(0)}
-.interrupt.on::after{animation:intLine 1.1s var(--out) forwards}
-@keyframes intr{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
-@keyframes intLine{0%{transform:scaleX(0)}50%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1) scaleY(20);opacity:0}}
+/* ===== firma, opción ninguna, manual ===== */
+.sig{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.35;margin-top:18px;text-align:right}
+.sig span{display:block;font-style:normal;font-family:var(--sans);font-size:12.5px;color:var(--ink-dim)}
+.none-opt{display:flex;align-items:center;gap:14px;width:100%;margin:6px 0 0;padding:14px 16px;border-radius:14px;color:var(--ivory);background:rgba(231,227,217,.04);transition:background .4s var(--out)}
+.none-opt .box{flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(231,227,217,.35);transition:box-shadow .3s,background .3s}
+.none-opt b{display:block;font-weight:500;font-size:15px}
+.none-opt small{display:block;font-size:12.5px;color:var(--ivory-faint)}
+.alt-date{display:none;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 0;padding:10px 12px 10px 16px;border-radius:14px;background:rgba(197,173,129,.08)}
+.alt-date.show{display:flex;animation:rise .6s var(--out) both}
+.alt-date span{font-size:13.5px;color:var(--ivory-dim)}
+.alt-date input{font:500 15px var(--sans);color:var(--ivory);background:rgba(231,227,217,.08);border:0;border-radius:10px;padding:9px 12px;min-height:42px;min-width:150px;color-scheme:dark;-webkit-appearance:none;appearance:none}
+.alt-date input:focus-visible{outline:1px solid var(--champ);outline-offset:2px}
+.none-opt[aria-checked="true"]{background:rgba(197,173,129,.1)}
+.none-opt[aria-checked="true"] .box{background:var(--champ);box-shadow:inset 0 0 0 4px #1a1712}
+.manual{padding:30px 24px 28px}
+.active .manual{animation:slideSheet 1.3s .1s var(--out) both}
+.manual .lh{display:flex;align-items:center;gap:12px;padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid rgba(22,25,27,.12)}
+.manual .lh svg{width:38px;height:38px;flex:none}
+.manual .lh b{display:block;font-family:var(--serif);font-weight:400;font-size:15.5px;line-height:1.2}
+.manual .lh span{font-size:12px;color:var(--ink-dim)}
+.m-stamp{position:absolute;right:14px;top:-16px;width:128px;transform:rotate(6deg);opacity:.86}
+.m-t{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.05;letter-spacing:-.015em}
+.m-a{font-size:13.5px;color:var(--ink-dim);margin-top:6px}
+.rules{list-style:none;counter-reset:r;margin-top:18px}
+.rules li{counter-increment:r;display:grid;grid-template-columns:26px 1fr;gap:10px;padding:11px 0;font-family:var(--serif);font-size:17px;line-height:1.42;background:linear-gradient(90deg,rgba(22,25,27,.12),rgba(22,25,27,.03)) 0 0/100% 1px no-repeat;opacity:0}
+.rules li::before{content:counter(r,upper-roman) ".";font-style:italic;font-size:14px;color:#8E3A34;padding-top:3px}
+.active .rules li{animation:rise .8s var(--out) forwards;animation-delay:calc(var(--i) * 80ms + .6s)}
+.m-note{position:relative;margin:18px 0 0;padding:12px 14px 12px 16px;font-family:var(--serif);font-style:italic;font-size:16.5px;line-height:1.45;color:#7E2F29;border-left:2px solid rgba(142,58,52,.55);background:rgba(164,67,61,.05);transform:rotate(-.4deg)}
+.m-note::before{content:"Nota del archivo";display:block;font-family:var(--mono);font-style:normal;font-size:9.5px;letter-spacing:.05em;color:rgba(142,58,52,.8);margin-bottom:4px}
+.change{text-align:center;margin:12px 0 0}
+.hand{position:relative;margin:46px 6px 6px auto;max-width:300px;padding:6px 4px 0;transform:rotate(-2.2deg);color:#1F2E4A;font-weight:500;font-family:'BBX Hand','Bradley Hand','Segoe Print',cursive}
+.hand p{font-size:29px;line-height:1.15;clip-path:inset(0 100% 0 0);transition:clip-path 2.2s cubic-bezier(.45,.05,.35,1)}
+.hand .f{display:block;font-size:24px;text-align:right;margin-top:6px;clip-path:inset(0 100% 0 0);transition:clip-path 1s 2.1s cubic-bezier(.45,.05,.35,1)}
+.hand.vis p,.hand.vis .f{clip-path:inset(-10% -4% -10% 0)}
+.hand::after{content:"";position:absolute;left:-6%;right:2%;bottom:-6px;height:2px;background:linear-gradient(90deg,transparent,rgba(31,46,74,.35) 20%,rgba(31,46,74,.25) 80%,transparent);transform:scaleX(0);transform-origin:left;transition:transform 1.2s 2.9s var(--out)}
+.hand.vis::after{transform:scaleX(1)}
+.stop .anot{font-family:var(--serif);font-style:italic;font-size:15.5px;line-height:1.4;color:#8E3A34;margin-top:10px;padding-left:12px;border-left:2px solid rgba(142,58,52,.45);transform:rotate(-.6deg);transform-origin:left}
+.stop.cls{margin:10px 0 12px}
+.cls-doc{position:relative;padding:20px 18px 22px;border-radius:4px;color:var(--ink);overflow:hidden;
+  background:linear-gradient(180deg,rgba(22,25,27,.06),rgba(22,25,27,.1)),var(--paper) var(--img-paper) center/300px;
+  box-shadow:inset 0 0 0 1px rgba(22,25,27,.12),0 10px 24px -14px rgba(0,0,0,.45);transform:rotate(-.5deg);
+  opacity:0;translate:0 18px;transition:opacity 1s var(--out),translate 1.1s var(--out)}
+.stop.cls:nth-of-type(even) .cls-doc{transform:rotate(.5deg)}
+.stop.cls.vis .cls-doc{opacity:1;translate:0 0}
+.cls-doc::after{content:"CLASIFICADO";position:absolute;right:-30px;bottom:20px;font-family:var(--mono);font-size:44px;letter-spacing:.1em;color:rgba(22,25,27,.045);transform:rotate(-14deg);pointer-events:none;white-space:nowrap}
+.cls-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--ink-dim)}
+.cls-ph{color:var(--acc);font-size:10.5px}
+.cls-cn{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--acc);margin-top:14px}
+.cls-ti{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.2;margin-top:4px}
+.cls-bars{display:grid;gap:7px;margin:16px 0 14px}
+.cls-bars i{display:block;height:11px;width:var(--w);background:#141618;border-radius:1px;transform:scaleX(0);transform-origin:left;transition:transform .8s var(--out);transition-delay:calc(var(--j) * 120ms + .35s)}
+.stop.cls.vis .cls-bars i{transform:scaleX(1)}
+.cls-msg{display:flex;gap:9px;align-items:flex-start;font-family:var(--serif);font-size:16.5px;line-height:1.45;max-width:30ch}
+.cls-msg .lock{flex:none;width:15px;height:15px;margin-top:4px;fill:none;stroke:#8E3A34;stroke-width:1.4}
+.cls-mark{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:#8E3A34}
+.cls-mark::before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid #8E3A34;box-shadow:0 0 0 2px rgba(142,58,52,.15)}
+.cls-stamp{position:absolute;right:10px;top:34px;width:112px;transform:rotate(9deg);opacity:0}
+.stop.cls.vis .cls-stamp{animation:stampSm .5s .9s var(--in) forwards}
+.cls-note{position:relative;margin:18px -4px 0 6px;padding:12px 2px 0;border-top:1px dashed rgba(31,46,74,.25);color:#1F2E4A;font-family:'BBX Hand','Bradley Hand','Segoe Print',cursive;font-weight:500;transform:rotate(-1.4deg)}
+.cls-note p{font-size:22px;line-height:1.2}
+.cls-note span{display:block;font-size:19px;text-align:right;margin-top:6px;opacity:.85}
+.final-com{margin-top:22px;padding-top:18px;background:linear-gradient(90deg,rgba(22,25,27,.14),rgba(22,25,27,.03)) 0 0/100% 1px no-repeat}
+.final-com p{font-family:var(--serif);font-size:16.5px;line-height:1.5;margin-bottom:.55em}
+.final-com p:nth-child(2){font-style:italic}
+.final-com .fc-sig{font-family:var(--sans);font-size:12.5px;color:var(--ink-dim);text-align:right;margin:4px 0 0}
+.stop .pl{font-family:var(--sans);font-size:13px;color:var(--ink-dim);margin-top:6px}
+.m-c{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--ink-dim);margin-top:16px;text-align:right}
+
+/* ===== nota previa a la autorización ===== */
+.pnote{position:relative;margin:4px 0 0;padding:24px 22px 22px;transform:rotate(-.8deg)}
+.pnote.anot{transform:rotate(.6deg)}
+.pnote .ph{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:#8E3A34;margin-bottom:14px}
+.pnote p.t{font-family:var(--serif);font-size:20px;line-height:1.42;margin-bottom:.6em}
+.pnote.anot p.t{font-style:italic}
+.pnote .by{font-family:var(--serif);font-style:italic;font-size:19px;text-align:right;margin-top:6px}
+.pnote .nt{font-size:13px;color:var(--ink-dim);margin-top:4px}
+.pnote .ink-stamp{position:absolute;right:-8px;top:-18px;width:74px;transform:rotate(12deg);opacity:.85}
+.resume{display:flex;align-items:center;gap:12px;margin:26px 0 6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--champ-dim);text-align:center}
+.resume::before,.resume::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(197,173,129,.4),transparent)}
+.archive.confirm .auth .pnote{animation:noteIn 1s .55s var(--out) both}
+@keyframes noteIn{from{opacity:0;transform:translateY(20px) rotate(-3deg);filter:blur(6px)}}
+
+/* ===== ejecución en el archivo: sellos e incineración ===== */
+.h-exec{opacity:0;transform:translateY(14px);filter:blur(6px);pointer-events:none}
+.archive.exec .h-pick,.archive.exec .h-confirm{opacity:0;transform:translateY(-14px);filter:blur(6px);pointer-events:none}
+.archive.exec .h-exec{opacity:1;transform:none;filter:none}
+.archive.exec .auth,.archive.exec .pick-foot{display:none}
+.exec-log{display:none;margin-top:30px}
+.archive.exec .exec-log{display:grid;animation:rise .8s var(--out) both}
+.archive.exec .folder{pointer-events:none}
+.f-stampwrap{position:absolute;left:3%;right:3%;top:49%;z-index:6;pointer-events:none;transition:opacity .6s}
+.slot.open .f-stampwrap{opacity:0}
+.f-stamp{opacity:0;transform:rotate(-12deg)}
+.f-stamp svg{display:block;width:100%;height:auto;filter:url(#ink) brightness(1.5) drop-shadow(0 2px 1px rgba(0,0,0,.4))}
+.f-stamp.ok svg{filter:url(#ink) brightness(1.1) drop-shadow(0 0 12px rgba(216,190,134,.35))}
+.f-stamp.hit{animation:fstamp .55s var(--in) forwards}
+@keyframes fstamp{0%{opacity:0;transform:rotate(-22deg) scale(2.3);filter:blur(6px)}70%{opacity:1;transform:rotate(-11deg) scale(.95);filter:none}100%{opacity:.96;transform:rotate(-12deg) scale(1)}}
+.slot.burning .f-sheets,.slot.burning .f-clip{opacity:0;transition:opacity .5s}
+#desk .slot.burning .folder{-webkit-mask-image:var(--burn-mask);mask-image:var(--burn-mask);-webkit-mask-size:calc(var(--frames) * 100%) 100%;mask-size:calc(var(--frames) * 100%) 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;
+  animation:burnMask var(--burn-t,3.4s) steps(var(--steps)) forwards}
+@keyframes burnMask{to{-webkit-mask-position:100% 0;mask-position:100% 0}}
+.burn-fx{position:absolute;left:0;right:0;top:0;aspect-ratio:.72;z-index:7;pointer-events:none;opacity:0}
+.slot.burning .burn-fx{opacity:1;background:var(--burn-fx) 0 0/calc(var(--frames) * 100%) 100% no-repeat;filter:drop-shadow(0 0 7px rgba(255,120,40,.85)) drop-shadow(0 0 22px rgba(255,90,30,.45));
+  animation:burnFx var(--burn-t,3.4s) steps(var(--steps)) forwards}
+@keyframes burnFx{to{background-position:100% 0}}
+.slot.gone{visibility:hidden}
+.ember{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFC070;box-shadow:0 0 6px 2px rgba(255,120,40,.85);opacity:0;animation:emberUp 1.4s var(--d) ease-out forwards}
+@keyframes emberUp{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-70px) scale(.4)}}
+.slot.lit .f-cover{animation:firelit .26s ease-in-out infinite alternate}
+.slot[data-k="A"].lit .f-cover{--side:26px}.slot[data-k="B"].lit .f-cover{--side:-26px}
+@keyframes firelit{from{box-shadow:0 1px 1px rgba(0,0,0,.5),0 14px 24px -8px rgba(0,0,0,.75),var(--side) 0 60px -14px rgba(255,120,40,.35)}to{box-shadow:0 1px 1px rgba(0,0,0,.5),0 14px 24px -8px rgba(0,0,0,.75),var(--side) 0 70px -10px rgba(255,140,50,.55)}}
+
+/* ===== destrucción del expediente alternativo ===== */
+.p-emb .e,.p-emb .halo,.p-emb svg{transition:opacity .5s var(--out)}
+.p-emb.away > *{opacity:0}
+.alt-doc{position:absolute;left:50%;top:calc(var(--st) + 40px);width:96px;height:132px;margin-left:-48px;border-radius:3px 7px 7px 3px;background:var(--leather) center/cover;
+  box-shadow:0 18px 30px -10px rgba(0,0,0,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;transform:scale(.9);pointer-events:none}
+.alt-doc b{font-family:var(--mono);font-weight:400;font-size:9px;letter-spacing:.08em}
+.alt-doc i{width:60%;height:5px;background:rgba(231,227,217,.75)}
+.alt-doc.show{animation:altIn .5s var(--out) forwards}
+.alt-doc.burn{animation:altBurn 1.2s var(--in) forwards}
+@keyframes altIn{to{opacity:1;transform:none}}
+@keyframes altBurn{0%{opacity:1;transform:none;filter:none}35%{opacity:1;filter:sepia(1) saturate(4) hue-rotate(-25deg) brightness(1.25);box-shadow:0 0 40px rgba(220,90,60,.6)}100%{opacity:0;transform:scale(.82) translateY(14px);filter:blur(12px) brightness(2.2)}}
+.checks li.burnt .st{color:#E07A66}
+.checks li.burnt .ic circle{stroke:#E07A66}
+.checks li.burnt .ic .ck{display:none}
+.checks li.burnt .ic .dash{display:block;stroke:#E07A66;stroke-dashoffset:0}
+
+/* ===== operación archivada ===== */
+#sx{background:radial-gradient(70% 45% at 50% 30%,rgba(30,70,78,.35),transparent 70%),#050607}
+#sx .wrap{justify-content:center;text-align:center;max-width:440px}
+.x-stamp{width:min(78vw,320px);margin:0 auto 30px;transform:rotate(-6deg);opacity:0}
+.x-stamp svg{filter:url(#ink) brightness(1.4)}
+.active .x-stamp{animation:stampSm .55s .9s var(--in) forwards}
+.x-t{font-family:var(--serif);font-weight:400;font-size:clamp(34px,10vw,46px);line-height:1.05;letter-spacing:-.015em;opacity:0}
+.active .x-t{animation:rise 1.1s 1.4s var(--out) forwards}
+.x-lines p{font-family:var(--serif);font-size:19px;line-height:1.5;color:var(--ivory-dim);margin-top:14px;opacity:0}
+.active .x-lines p{animation:rise 1.1s var(--out) forwards;animation-delay:calc(var(--i) * 250ms + 1.8s)}
+#sx .end{opacity:0}
+#sx.active .end{animation:show1 1s 2.6s forwards}
+@keyframes show1{to{opacity:1}}
+
+/* ===== 10 archivo cerrado ===== */
+#sz{background:#000}
+#sz .wrap{justify-content:center;max-width:440px;min-height:100%}
+.z-seq{font-family:var(--mono);font-size:13px;line-height:1.7;letter-spacing:.02em;color:var(--champ);transition:opacity 1.2s var(--out),filter 1.2s var(--out)}
+.z-seq p{margin:0 0 16px;min-height:1.7em}
+.z-seq p.cur::after{content:'_';animation:blink .8s steps(1) infinite;margin-left:2px}
+.z-seq p.warn{color:#E07A66}
+.z-bar{height:2px;background:rgba(224,122,102,.18);margin-top:4px;overflow:hidden}
+.z-bar i{display:block;height:100%;width:0;background:#E07A66;transition:width 1.8s linear}
+.z-seq.scramble{color:rgba(197,173,129,.55)}
+.z-seq.wipe{opacity:0;filter:blur(8px)}
+@keyframes blink{50%{opacity:0}}
+.z-final{display:none;text-align:center}
+#sz.done .z-seq{display:none}
+#sz.done .z-final{display:block}
+.z-emb{width:46px;margin:0 auto 26px;color:var(--champ-dim);opacity:0}
+.z-emb svg{width:100%;height:auto}
+.z-re{font-family:var(--serif);font-size:20px;line-height:1.5;color:var(--ivory-dim);margin:0 0 22px;opacity:0}
+.z-t{font-family:var(--serif);font-weight:400;font-size:clamp(34px,10vw,46px);line-height:1.05;letter-spacing:-.015em;opacity:0}
+#sz .end{opacity:0}
+#sz.done .z-emb{animation:show1 1.4s .2s forwards}
+#sz.done .z-re{animation:rise 1.2s .7s var(--out) forwards}
+#sz.done .z-t{animation:rise 1.4s 1.1s var(--out) forwards}
+#sz.done .end{animation:show1 1s 2.4s forwards}
 
 /* ===== 09 resolución ===== */
 #s9 .wrap{padding-top:calc(var(--st) + 70px)}
@@ -524,6 +676,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
         <div class="post" id="post"><div>
           <p class="intent">Intenciones del remitente: <span class="redact" aria-label="información censurada"></span><small>Información censurada</small></p>
           <p class="colab" id="colab"></p>
+          <p class="sig" id="letterSign"></p>
         </div></div>
       </article>
       <div class="grow"></div>
@@ -542,12 +695,33 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
       <p class="aside">(¿Qué días tienes libres?)</p>
       <p class="lede" id="s3lede"></p>
       <div class="cards" id="cards" role="group" aria-label="Fechas disponibles"></div>
-      <p class="fine" id="s3note" style="text-align:center"></p>
+      <button class="none-opt" id="noneOpt" type="button" role="checkbox" aria-checked="false"><span class="box" aria-hidden="true"></span><span><b id="noneT"></b><small id="noneA"></small></span></button>
+      <label class="alt-date" id="altWrap"><span id="altL"></span><input type="date" id="altDate"></label>
       <div class="grow"></div>
       <div class="acts" style="margin-top:26px">
         <button class="btn" id="btnDates" type="button" disabled><span class="l">Confirmar disponibilidad</span><span class="a">(Continuar)</span></button>
         <p class="hint" id="dateHint">Toca una fecha o ambas</p>
         <button class="link" id="back3" type="button"><span class="l">Volver</span><span class="a">(Releer el mensaje)</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03b · manual de operaciones -->
+  <section class="scene" id="sm" aria-label="Manual de operaciones">
+    <div class="wrap">
+      <article class="sheet manual">
+        <div class="ink-stamp m-stamp" id="manStamp"></div>
+        <header class="lh"><span id="manEmb"></span><div><b id="manDept"></b><span>Documento de lectura obligatoria</span></div></header>
+        <h2 class="m-t" id="manT"></h2>
+        <p class="m-a" id="manA"></p>
+        <ol class="rules" id="rules"></ol>
+        <p class="m-note" id="manNote"></p>
+        <p class="m-c" id="manC"></p>
+      </article>
+      <div class="grow"></div>
+      <div class="acts" style="margin-top:28px">
+        <button class="btn" id="btnManual" type="button"><span class="l">Acceder al archivo</span><span class="a">(Ver los expedientes)</span></button>
+        <button class="link" id="backM" type="button"><span class="l">Volver</span><span class="a">(Cambiar fechas)</span></button>
       </div>
     </div>
   </section>
@@ -565,14 +739,21 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
           <p class="eyebrow">Autorización ministerial</p>
           <p class="lede" id="authQ" style="margin-top:12px"></p>
         </div>
+        <div class="h-exec">
+          <p class="eyebrow">Resolución ministerial · en ejecución</p>
+          <p class="lede" id="execT" style="margin-top:12px"></p>
+        </div>
       </div>
       <div class="desk" id="desk"></div>
+      <ul class="checks exec-log" id="execLog" aria-live="polite"></ul>
       <div class="pick-foot"><button class="link" id="back4" type="button"><span class="l">Volver</span><span class="a">(Cambiar fechas)</span></button></div>
       <div class="auth" id="auth">
+        <div id="authNote"></div>
         <p class="c" id="authC"></p>
         <div class="acts">
           <button class="btn" id="btnAuth" type="button"><span class="l">Autorizar desclasificación</span><span class="a">(Aceptar y descubrir el plan)</span></button>
-          <button class="link" id="btnRecon" type="button"><span class="l">Reconsiderar expediente</span><span class="a">(Volver atrás)</span></button>
+          <button class="link" id="btnRecon" type="button"><span class="l">Reconsiderar expediente</span><span class="a">(Volver a los dos expedientes)</span></button>
+          <button class="link" id="btnDeny" type="button"><span class="l">Denegar autorización</span><span class="a">(Archivar sin abrir ninguno)</span></button>
         </div>
         <p class="fine" id="authFine"></p>
       </div>
@@ -584,6 +765,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
     <div class="sweep-light"></div>
     <div class="wrap">
       <div class="p-emb" id="pEmb"></div>
+      <div class="alt-doc" id="altDoc" aria-hidden="true"></div>
       <p class="eyebrow p-k">Protocolo BLACKBOX · Nivel 04</p>
       <h2 class="p-t">Descifrando expediente</h2>
       <ul class="checks" id="checks" aria-live="polite"></ul>
@@ -593,16 +775,19 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   <!-- 07 · informe -->
   <section class="scene" id="s7" aria-label="Informe operativo"></section>
 
-  <!-- 08 · anexo -->
-  <section class="scene" id="s8" aria-label="Comunicación personal">
+  <!-- 08 · operación archivada -->
+  <section class="scene" id="sx" aria-label="Operación archivada">
     <div class="wrap">
-      <p class="priv"><i></i>Transmisión privada · canal no oficial</p>
-      <p class="ann-k">COMUNICACIÓN NO PROGRAMADA</p>
-      <h2 class="ann-t">Anexo reservado</h2>
-      <p class="ann-from" id="annFrom"></p>
-      <p class="ann-msg" id="annMsg"></p>
-      <p class="ann-note" id="annNote"></p>
-      <div id="annBtn"><button class="btn" id="btnAnn" type="button"><span class="l">Cerrar anexo</span><span class="a">(Ver la resolución)</span></button></div>
+      <div class="ink-stamp x-stamp" id="xStamp"></div>
+      <h2 class="x-t" id="xT"></h2>
+      <div class="x-lines" id="xLines"></div>
+      <p class="end">FIN DE LA TRANSMISIÓN</p>
+      <div class="grow"></div>
+      <div class="acts" style="margin-top:34px">
+        <button class="link" id="btnXwa" type="button"><span class="l">Comunicar al Director</span><span class="a">(Transmitir y cerrar el archivo)</span></button>
+        <p class="status-line" id="xStatus" aria-live="polite"></p>
+        <button class="link" id="btnXback" type="button"><span class="l">Volver al archivo</span><span class="a">(Reconsiderar)</span></button>
+      </div>
     </div>
   </section>
 
@@ -613,24 +798,37 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
         <div class="lh"><span id="resEmb"></span><div class="ref" id="resRef"></div></div>
         <h2>Resolución ministerial</h2>
         <dl class="res" id="res"></dl>
+        <div class="final-com" id="finalCom"></div>
         <div class="ink-stamp auth-st" id="resStamp"></div>
       </article>
-      <p class="eyebrow preview-k">Mensaje que se enviará</p>
+      <p class="eyebrow preview-k">Mensaje que recibirá el Director</p>
       <div class="preview" id="preview"></div>
+      <p class="fine change" id="changeMind"></p>
       <div class="acts">
-        <button class="btn" id="btnTx" type="button"><span class="l">Transmitir resolución</span><span class="a" id="btnTxS">(Enviarme tu elección por WhatsApp)</span></button>
+        <button class="btn" id="btnTx" type="button"><span class="l">Transmitir resolución</span><span class="a" id="btnTxS">(Enviar tu elección al Director)</span></button>
         <p class="status-line" id="txStatus" aria-live="polite"></p>
-        <button class="link" id="btnCopy" type="button"><span class="l">Copiar resolución</span><span class="a">(Copiar el mensaje)</span></button>
         <button class="link" id="btnReview" type="button"><span class="l">Consultar expediente</span><span class="a">(Volver a ver el plan)</span></button>
       </div>
       <p class="end">FIN DE LA TRANSMISIÓN</p>
     </div>
   </section>
 
+  <!-- 10 · archivo cerrado -->
+  <section class="scene" id="sz" aria-label="Archivo cerrado">
+    <div class="wrap">
+      <div class="z-seq" id="zSeq" aria-live="polite"></div>
+      <div class="z-final" id="zFinal">
+        <div class="z-emb" id="zEmb"></div>
+        <p class="z-re" id="zRe"></p>
+        <h2 class="z-t" id="zT"></h2>
+        <p class="end">FIN DE LA TRANSMISIÓN</p>
+      </div>
+    </div>
+  </section>
+
   <div class="bigstamp ink-stamp" id="bigStamp" aria-hidden="true"></div>
   <div class="inkbloom" id="inkBloom" aria-hidden="true"></div>
-  <div class="interrupt" id="interrupt" aria-hidden="true"></div>
-  <div class="tx-fx" id="txfx" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="tx-fx" id="txfx" aria-hidden="true"><span></span><span></span><span></span></div>
 </div>
 <div class="grain"></div>
 
@@ -648,9 +846,12 @@ const CONFIG = {
   remitente: 'Director de Operaciones',
   clasificacion: 'Alto secreto',
 
-  // Número de WhatsApp del organizador: formato internacional, solo dígitos (ej. '34600111222').
-  // Si se deja vacío, WhatsApp se abre para elegir contacto y se ofrece copiar la resolución.
-  whatsapp: '',
+  firmante: 'Javier',
+
+  // ▶▶ NÚMERO DE WHATSAPP DEL DIRECTOR — RELLENAR ANTES DE PUBLICAR ◀◀
+  // Formato internacional, solo dígitos, sin '+' ni espacios. Ejemplo: '34600111222'.
+  // Si se deja vacío, WhatsApp se abre para que ella elija el contacto.
+  whatsapp: '34692853005',
 
   fechas: [
     { id: '14', diaSemana: 'Lunes', dia: '14', mes: 'diciembre', anio: '2026' },
@@ -659,6 +860,8 @@ const CONFIG = {
   franja: 'Tarde-noche',
 
   imagenes: { papel: 'asset:paper', escritorio: 'asset:desk' },
+  // Itinerarios: cada parada admite hora, codigo (nombre en clave), titulo, texto (descripción),
+  // establecimiento, ubicacion e imagen. Los campos vacíos no se muestran.
 
   textos: {
     mensaje: [
@@ -668,19 +871,59 @@ const CONFIG = {
       'El departamento financiero manifiesta ciertas reservas.'
     ],
     colaboracion: 'Se requiere su colaboración para continuar.',
+    firma: ['Javier.', 'Director de Operaciones.'],
     ventanas: 'Los servicios de inteligencia han identificado dos posibles ventanas operativas.',
-    sinFechas: 'Si ninguna fecha te encaja, puedes cerrar esta página: no se registra nada.',
+    // Opción «otra fecha»: abre el calendario del móvil. Rango permitido: desde hoy hasta 'maxFecha'.
+    ninguna: { titulo: 'Proponer otra fecha', aclaracion: '(Ninguna me encaja: elijo otro día)', etiqueta: 'Fecha propuesta', maxFecha: '2027-01-31',
+      resolucion: 'ninguna de las fechas propuestas', alternativa: 'fecha alternativa propuesta' },
+    manual: {
+      titulo: 'Manual de operaciones',
+      aclaracion: '(Cómo funciona esto)',
+      reglas: [
+        'Existen dos operaciones posibles, cada una con un plan diferente.',
+        'Los detalles de ambas permanecen clasificados hasta nueva orden.',
+        'La Ministra podrá examinar la naturaleza de cada operación antes de autorizarla.',
+        'Una vez autorizada una operación, el expediente alternativo se autodestruirá.',
+        'El itinerario alternativo no podrá consultarse por los cauces ordinarios. Los extraordinarios tampoco se recomiendan.',
+        'Autorizar una operación permite descubrir la propuesta. No obliga a llevarla a cabo.',
+        'La resolución quedará registrada en el archivo de la Dirección.',
+        'La autorización ministerial habilita el acceso parcial al expediente seleccionado. Determinadas fases permanecerán clasificadas por motivos de seguridad operativa y serán comunicadas por el Director sobre el terreno.',
+        'La Ministra podrá denegar la autorización sin necesidad de justificarse.'
+      ],
+      cierre: 'Lectura obligatoria. No habrá examen.',
+      anotacion: 'Ambos expedientes han sido preparados con especial dedicación por el Director de Operaciones.'
+    },
     archivo: 'Se han localizado dos expedientes compatibles con su disponibilidad ministerial. Solo se autoriza la desclasificación de uno de ellos.',
-    alternativo: 'Una vez abierto, el expediente alternativo permanecerá clasificado.',
-    letraPequena: 'Autorizar solo significa descubrir la propuesta. No implica ningún compromiso y puedes cambiar de opinión.',
+    alternativo: 'Una vez autorizada la operación, el expediente alternativo será destruido por orden ministerial.',
+    letraPequena: 'Autorizar solo significa descubrir la propuesta. No compromete a nada más y puedes cambiar de opinión.',
     comprobaciones: [
       { t: 'Verificando autorización ministerial', s: 'OK' },
-      { t: 'Estableciendo canal cifrado', s: 'OK' },
       { t: 'Descifrando coordenadas', s: 'OK' },
-      { t: 'Validando recursos operativos', s: 'OK' },
-      { t: 'Investigando intereses personales del director', s: 'INCONCLUSO', pausa: true },
-      { t: 'Bloqueando expediente alternativo', s: 'OK' }
-    ]
+      { t: 'Conflicto de intereses del Director', s: 'INCONCLUSO', pausa: true },
+      { t: 'Destruyendo expediente alternativo', s: 'DESTRUIDO', destruir: true },
+      { t: 'Acceso revocado', s: 'OK' }
+    ],
+    // Comunicación final en la resolución. {fecha} se sustituye por la disponibilidad elegida.
+    comunicacionFinal: [
+      'La operación ha sido autorizada. El resto de la información será desclasificada sobre el terreno. Por motivos de seguridad, se recomienda no realizar investigaciones adicionales.',
+      'Hasta {fecha}, Señora Ministra.'
+    ],
+    comunicacionFirma: 'Dirección de Operaciones.',
+    cambioOpinion: 'Autorizar solo permitía descubrir la propuesta. Si al conocer el plan cambias de opinión, basta con decirlo.',
+    estados: { antes: 'CLASIFICADO', autorizado: 'DESCLASIFICADO', alternativo: 'DESTRUIDO POR ORDEN MINISTERIAL' },
+    ejecucion: 'Orden en ejecución. Se ruega mantener la distancia de seguridad.',
+    // Secuencia al transmitir la resolución y pantalla que se ve si se vuelve a abrir el enlace.
+    cierre: {
+      secuencia: ['Resolución recibida por la Dirección de Operaciones.', 'Nos encontraremos allí, Señora Ministra.', 'Por análisis de riesgos, este archivo será eliminado por precaución.', 'Protocolo de borrado iniciado'],
+      secuenciaArchivada: ['Resolución recibida por la Dirección de Operaciones.', 'Las relaciones diplomáticas permanecen intactas.', 'Por análisis de riesgos, este archivo será eliminado por precaución.', 'Protocolo de borrado iniciado'],
+      final: 'Archivo cerrado.',
+      reapertura: 'Señora Ministra, como bien quedó comunicado, esta vía se ha autodestruido.'
+    },
+    archivada: {
+      titulo: 'Operación archivada',
+      lineas: ['Los expedientes permanecerán clasificados por tiempo indefinido.', 'Las relaciones diplomáticas permanecen intactas.'],
+      mensaje: 'BLACKBOX // COMUNICACIÓN OFICIAL\nOperación archivada.\nLas relaciones diplomáticas permanecen intactas.'
+    }
   },
 
   expedientes: {
@@ -688,69 +931,127 @@ const CONFIG = {
       codigo: 'ALFA-01', letra: 'ALFA', operacion: 'ÍTACA',
       categoria: 'Diplomacia bilateral',
       naturaleza: 'Cita',                       // aclaración visible: (Cita)
-      imagenes: { cabecera: 'asset:itaca_hero', cuero: 'asset:leather_a' },
+      notaMesa: 'Una cita',                     // nota manuscrita bajo la carpeta
+      imagenes: { cuero: 'asset:leather_a' },
       confirmacion: 'Señora Ministra, los servicios de inteligencia solicitan confirmar que la selección del expediente ALFA no se debe a un error administrativo.',
-      subtitulo: 'Informe operativo de carácter bilateral.',
-      datos: [
-        { k: 'Objetivo principal', v: 'Pasarlo bien.' },
-        { k: 'Objetivos secundarios', censurado: true },
-        { k: 'Participantes', v: '2 efectivos.' },
-        { k: 'Protocolo de vestimenta', v: 'Elegante informal.', ac: '(Cómo venir vestida)' }
-      ],
-      itinerario: [
-        { hora: '17:30', codigo: 'PUNTO DE ENCUENTRO', titulo: 'Reunión bilateral.', texto: 'Incorporación de los efectivos al dispositivo operativo.', imagen: 'asset:encuentro_a' },
-        { hora: '18:00', codigo: 'PROYECTO PRISMA', titulo: 'Inmersión sensorial.', texto: 'Exploración de una instalación de luces, sonido y espacios inmersivos.', imagen: 'asset:prisma' },
-        { hora: '20:30', codigo: 'REFUGIO 17', titulo: 'Reunión de alto nivel.', texto: 'Cena en un restaurante íntimo y acogedor.', imagen: 'asset:refugio' }
-      ],
-      despues: 'Improvisación autorizada.',
-      riesgos: [
-        { k: 'Aburrimiento', v: 'Bajo', n: 1 },
-        { k: 'Pérdida de la noción del tiempo', v: 'Alto', n: 4 },
-        { k: 'Prolongación de la operación', v: 'Probable', n: 3.4 },
-        { k: 'Acercamiento diplomático', v: 'No descartable', n: 2.6 },
-        { k: 'Conflicto de intereses del director', v: 'En investigación', n: 'scan', hot: true }
-      ],
-      nota: 'Evaluación orientativa. El analista presenta un posible conflicto de intereses.',
-      anexo: {
-        mensaje: 'Pero es una cita cita, eh. Que luego no te hagas la loca si me entran ganas de comerte la boca.',
-        nota: 'Mensaje emitido a título personal. No representa necesariamente la posición oficial del departamento.'
+      // Se muestra tras elegir el expediente y antes de autorizar (texto aprobado, no modificar).
+      personal: {
+        encabezado: 'COMUNICACIÓN PERSONAL · FUERA DE PROTOCOLO',
+        parrafos: ['Fuera de coñas. Una cita, tú y yo. Cita cita.', 'Que luego no te hagas la ojiplática si me entran ganas de comerte la boca.'],
+        firma: 'Javier.',
+        reanudacion: 'SE REANUDA EL PROTOCOLO OFICIAL'
       }
     },
     B: {
       codigo: 'BRAVO-02', letra: 'BRAVO', operacion: 'NÉMESIS',
       categoria: 'Cooperación estratégica',
       naturaleza: 'Plan entre amigos',
-      imagenes: { cabecera: 'asset:nemesis_hero', cuero: 'asset:leather_b' },
+      notaMesa: 'Un plan entre amigos',
+      imagenes: { cuero: 'asset:leather_b' },
       confirmacion: 'Señora Ministra, el expediente BRAVO se encuentra preparado para su desclasificación.',
-      subtitulo: 'Informe operativo de cooperación estratégica.',
-      datos: [
-        { k: 'Objetivo principal', v: 'Pasarlo bien.' },
-        { k: 'Cooperación entre efectivos', v: 'Imprescindible.' },
-        { k: 'Participantes', v: '2 efectivos.' },
-        { k: 'Protocolo de vestimenta', v: 'Casual arreglado.', ac: '(Cómo venir vestida)' }
-      ],
-      itinerario: [
-        { hora: '17:30', codigo: 'PUNTO DE ENCUENTRO', titulo: 'Reunión de agentes.', texto: 'Coordinación inicial y preparación del dispositivo.', imagen: 'asset:encuentro_b' },
-        { hora: '18:00', codigo: 'PROYECTO LABERINTO', titulo: 'Operación de campo.', texto: 'Misión interactiva de cooperación, ingenio y resolución de enigmas.', imagen: 'asset:enigma' },
-        { hora: '20:30', codigo: 'ESTACIÓN ORION', titulo: 'Avituallamiento estratégico.', texto: 'Cena en un restaurante de ambiente envolvente y cocina creativa.', imagen: 'asset:orion' }
-      ],
-      despues: 'Improvisación autorizada.',
-      riesgos: [
-        { k: 'Aburrimiento', v: 'Bajo', n: 1 },
-        { k: 'Competitividad excesiva', v: 'Alta', n: 4, hot: true },
-        { k: 'Ataques de risa', v: 'Probables', n: 3.4 },
-        { k: 'Dignidad de los efectivos', v: 'No garantizada', n: 'scan', hot: true },
-        { k: 'Prolongación de la sobremesa', v: 'Probable', n: 3.4 }
-      ],
-      nota: 'El departamento declina toda responsabilidad sobre el ego del perdedor.',
-      anexo: {
-        mensaje: 'Oficialmente, esto no es una cita. Que quede constancia en acta.',
-        nota: 'El protocolo de diversión se mantiene plenamente operativo.'
+      // Se muestra tras elegir el expediente y antes de autorizar.
+      anotacion: {
+        encabezado: 'ANOTACIÓN AL EXPEDIENTE',
+        texto: 'Oficialmente, esto no es una cita. Que quede constancia en acta.',
+        nota: 'El protocolo de diversión se mantiene plenamente operativo.',
+        reanudacion: 'SE REANUDA EL PROTOCOLO OFICIAL'
       }
     }
   }
 };
 </script>
+<script>/*__INFORMES_START__*/
+/* =====================================================================
+   INFORMES — contenido de cada expediente que solo se ve tras autorizar.
+   En la versión publicada este bloque NO viaja en la página: lo entrega
+   el servidor (carpeta api/) y únicamente para el expediente autorizado.
+   ===================================================================== */
+const INFORMES = {
+    A: {
+      cabecera: 'asset:itaca_hero',
+      subtitulo: 'Informe operativo de carácter bilateral.',
+      datos: [
+        { k: 'Objetivo principal', v: 'Pasarlo bien.' },
+        { k: 'Objetivos secundarios', censurado: true },
+        { k: 'Participantes', v: '2 efectivos. Identidades verificadas.' },
+        { k: 'Protocolo de vestimenta', v: 'Elegante informal. El Director intentará estar a la altura.', ac: '(Cómo venir vestida)' }
+      ],
+      inicio: '16:30',
+      // Fases del itinerario. clasificada: true → se muestra censurada, sin imagen ni detalles.
+      // No escribir aquí nombres de locales ni direcciones de las fases clasificadas: este archivo es público.
+      itinerario: [
+        { fase: 'FASE 01', codigo: 'PROYECTO ODISEA', titulo: 'Un viaje a lo desconocido.',
+          texto: 'Una experiencia inmersiva que transportará a ambas delegaciones al universo de la mitología griega, siguiendo las aventuras de Ulises entre criaturas legendarias, dioses y mundos extraordinarios.',
+          imagen: 'asset:odisea', establecimiento: '', ubicacion: '' },
+        { fase: 'FASE 02', codigo: 'TERRITORIO INEXPLORADO', titulo: 'Libertad de movimiento.',
+          texto: 'El itinerario contempla un periodo de exploración libre. Se autoriza expresamente la improvisación, los descubrimientos inesperados y cualquier desviación del protocolo que resulte de interés para los efectivos.',
+          imagen: 'asset:madrid', establecimiento: '', ubicacion: '' },
+        { fase: 'FASE 03', codigo: 'REFUGIO 17', clasificada: true,
+          titulo: 'Lugar por descubrir.',
+          mensaje: 'La localización será comunicada por el Director de Operaciones durante el encuentro.' },
+        { fase: 'FASE 04', codigo: 'PROTOCOLO ÁGORA', clasificada: true,
+          titulo: 'Avituallamiento estratégico.',
+          mensaje: 'La jornada concluirá con una cena entre ambas delegaciones. El destino y la propuesta gastronómica permanecen bajo secreto de Estado.',
+          notaPersonal: { texto: 'Señora Ministra, no deberá preocuparse por el avituallamiento. La Dirección de Operaciones se encargará de ello.', aclaracion: '(A la cena invita la casa.)' } }
+      ],
+      despues: 'Improvisación autorizada.',
+      // Anotación manuscrita al final del informe
+      notaFinal: { texto: 'Tengo ganas de que llegue el día.', firma: 'El Director' },
+      riesgos: [
+        { k: 'Aburrimiento', v: 'Bajo', n: 1 },
+        { k: 'Pérdida de la noción del tiempo', v: 'Alto', n: 4 },
+        { k: 'Prolongación de la operación', v: 'Probable', n: 3.4 },
+        { k: 'Desviaciones espontáneas del itinerario', v: 'Autorizadas', n: 3.8 },
+        { k: 'Acercamiento diplomático', v: 'No descartable', n: 2.6 },
+        { k: 'Conflicto de intereses del director', v: 'En investigación', n: 'scan', hot: true }
+      ],
+      nota: 'Evaluación orientativa. El analista presenta un posible conflicto de intereses.',
+    },
+    B: {
+      cabecera: 'asset:nemesis_hero',
+      subtitulo: 'Informe operativo de cooperación estratégica.',
+      datos: [
+        { k: 'Objetivo principal', v: 'Pasarlo bien.' },
+        { k: 'Cooperación entre efectivos', v: 'Imprescindible.' },
+        { k: 'Participantes', v: '2 efectivos. Identidades verificadas.' },
+        { k: 'Protocolo de vestimenta', v: 'Casual arreglado. Se autoriza venir guapa, aunque no sea una cita.', ac: '(Cómo venir vestida)' }
+      ],
+      inicio: '17:30',
+      // Fases del itinerario. clasificada: true → se muestra censurada, sin imagen ni detalles.
+      itinerario: [
+        { fase: 'FASE 01', codigo: 'PROYECTO INFERNO', titulo: 'Un viaje a los infiernos.',
+          texto: 'Una exposición que nos llevará a recorrer los nueve círculos del infierno de Dante, entre criaturas imposibles, obras de arte y los territorios más oscuros de la imaginación humana.',
+          imagen: 'asset:inferno', establecimiento: '', ubicacion: '' },
+        { fase: 'FASE 02', codigo: 'PROTOCOLO GLACIAL', titulo: 'Una prueba de equilibrio.',
+          texto: 'Una sesión de patinaje sobre hielo en un entorno singular, donde la coordinación, el equilibrio y la capacidad de improvisación de ambas delegaciones se pondrán a prueba.',
+          anotacion: 'La integridad de la dignidad de los participantes no está garantizada.',
+          imagen: 'asset:glacial', establecimiento: '', ubicacion: '' },
+        { fase: 'FASE 03', codigo: 'PROYECTO UNDERGROUND', titulo: 'Fuera del radar.',
+          texto: 'Una incursión en el Madrid menos convencional. Galerías independientes, arte urbano y rincones que escapan a los itinerarios habituales. Sin una ruta preestablecida, la curiosidad marcará el rumbo.',
+          anotacion: 'Libertad de improvisación autorizada.',
+          imagen: 'asset:underground', establecimiento: '', ubicacion: '' },
+        { fase: 'FASE 04', codigo: 'PROYECTO UMBRA', clasificada: true,
+          titulo: 'Lugar por descubrir.',
+          mensaje: 'La localización será comunicada por el Director de Operaciones durante el encuentro.' },
+        { fase: 'FASE 05', codigo: 'ESTACIÓN ORION', clasificada: true,
+          titulo: 'Avituallamiento estratégico.',
+          mensaje: 'La jornada concluirá con una cena entre ambas delegaciones. El destino y la propuesta gastronómica permanecen bajo secreto de Estado.' }
+      ],
+      despues: 'Improvisación autorizada.',
+      // Anotación manuscrita al final del informe
+      notaFinal: { texto: 'Espero que estés a la altura de la misión.', firma: 'El Director' },
+      riesgos: [
+        { k: 'Aburrimiento', v: 'Bajo', n: 1 },
+        { k: 'Pérdida de equilibrio y dignidad ministerial', v: 'Alta', n: 4, hot: true },
+        { k: 'Ataques de risa durante operaciones sensibles', v: 'Probables', n: 3.4 },
+        { k: 'Exposición a fenómenos de difícil explicación', v: 'No descartable', n: 2.6 },
+        { k: 'Desviaciones del protocolo por exceso de curiosidad', v: 'Probables', n: 3.4 },
+        { k: 'Dignidad de los efectivos', v: 'No garantizada', n: 'scan', hot: true }
+      ],
+      nota: 'El departamento declina toda responsabilidad sobre el ego del perdedor.',
+    }
+};
+/*__INFORMES_END__*/</script>
 <script>/*__ASSETS__*/</script>
 <script>
 /* =====================================================================
@@ -760,6 +1061,18 @@ const CONFIG = {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
 const C = CONFIG, E = C.expedientes;
+// Modo publicado: los informes no viajan en la página; el servidor entrega solo el autorizado.
+// Modo local (copia de revisión): el bloque INFORMES va incluido y no se usa el servidor.
+const SERVER = typeof INFORMES === 'undefined';
+const TOKEN = new URLSearchParams(location.search).get('c') || '';
+const merge = (k, inf) => { if (inf && E[k]) E[k] = Object.assign({}, E[k], inf); };
+if (!SERVER) { merge('A', INFORMES.A); merge('B', INFORMES.B); }
+async function api(path, body){
+  const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), cache: 'no-store' } : { cache: 'no-store' });
+  const j = await r.json().catch(() => ({}));
+  if (!j.estado) throw new Error('http ' + r.status);
+  return j;
+}
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T = ms => RM ? Math.min(ms, 120) : ms;
 const wait = ms => new Promise(r => setTimeout(r, T(ms)));
@@ -768,7 +1081,7 @@ const img = v => (typeof v === 'string' && v.startsWith('asset:')) ? (window.ASS
 const cssUrl = v => `url('${img(v)}')`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-const S = { scene: null, dates: new Set(), pre: null, authorized: null, busy: false, annexSeen: false };
+const S = { scene: null, dates: new Set(), none: false, altDate: '', pre: null, authorized: null, denied: false, busy: false };
 const store = {
   get(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch(e){ return null; } },
   set(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} },
@@ -783,11 +1096,18 @@ document.documentElement.style.setProperty('--img-desk', cssUrl(C.imagenes.escri
 const snd = { on:false, ctx:null,
   tone(f=880, d=.08, type='sine', g=.035){ if(!this.on) return; try{
     this.ctx = this.ctx || new (window.AudioContext||window.webkitAudioContext)();
+    if (this.ctx.state === 'suspended') this.ctx.resume();
     const o=this.ctx.createOscillator(), a=this.ctx.createGain(), t=this.ctx.currentTime;
     o.type=type; o.frequency.setValueAtTime(f,t); a.gain.setValueAtTime(0,t); a.gain.linearRampToValueAtTime(g,t+.01); a.gain.exponentialRampToValueAtTime(.0001,t+d);
     o.connect(a).connect(this.ctx.destination); o.start(t); o.stop(t+d+.03);}catch(e){} },
   thud(){ this.tone(70,.35,'sine',.22); this.tone(140,.12,'triangle',.06); },
-  chime(){ this.tone(880,.5,'sine',.03); setTimeout(()=>this.tone(1320,.6,'sine',.02),90); }
+  chime(){ this.tone(880,.5,'sine',.03); setTimeout(()=>this.tone(1320,.6,'sine',.02),90); },
+  crackle(sec){ if(!this.on) return; try{
+    this.ctx = this.ctx || new (window.AudioContext||window.webkitAudioContext)();
+    const c=this.ctx, n=Math.floor(c.sampleRate*sec), buf=c.createBuffer(1,n,c.sampleRate), d=buf.getChannelData(0);
+    for(let i=0;i<n;i++){ const env=Math.min(1,i/(c.sampleRate*.3))*Math.min(1,(n-i)/(c.sampleRate*.6)); d[i]=((Math.random()<.002?Math.random()*2-1:0)+(Math.random()*2-1)*.06)*env; }
+    const src=c.createBufferSource(), f=c.createBiquadFilter(), g=c.createGain(); f.type='bandpass'; f.frequency.value=1800; g.gain.value=.5;
+    src.buffer=buf; src.connect(f).connect(g).connect(c.destination); src.start(); }catch(e){} }
 };
 const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch(e){} };
 $('#snd').addEventListener('click', e => { snd.on = !snd.on; e.currentTarget.setAttribute('aria-pressed', snd.on); snd.chime(); });
@@ -814,11 +1134,11 @@ function emblem(tone = 'gold'){
     <path d="M100 44 l2.2 5.5 5.5 2.2 -5.5 2.2 -2.2 5.5 -2.2 -5.5 -5.5 -2.2 5.5 -2.2z" fill="${st}"/>
   </svg>`;
 }
-function inkStamp(lines, w = 300, h = 112){
-  const red = '#A4433D';
+function inkStamp(lines, w = 300, h = 112, red = '#A4433D', equal = false){
   const fit = (l, max) => Math.min(max, (w - 46) / (l.length * .64));
-  const t = lines.map((l, i) => { const fs = i === 0 ? fit(l, 34) : fit(l, 13);
-    return `<text x="${w/2}" y="${i === 0 ? (lines.length === 1 ? h/2 + fs*.36 : h*.5) : h*.78}" text-anchor="middle" font-family="BBX Mono, monospace" font-weight="500" font-size="${fs.toFixed(1)}" letter-spacing="${(fs*.1).toFixed(1)}" fill="${red}">${l}</text>`; }).join('');
+  const eq = equal ? Math.min(...lines.map(l => fit(l, 34))) : 0;
+  const t = lines.map((l, i) => { const fs = equal ? eq : i === 0 ? fit(l, 34) : fit(l, 13);
+    return `<text x="${w/2}" y="${equal ? (i === 0 ? h*.44 : h*.44 + fs*1.15) : i === 0 ? (lines.length === 1 ? h/2 + fs*.36 : h*.5) : h*.78}" text-anchor="middle" font-family="BBX Mono, monospace" font-weight="500" font-size="${fs.toFixed(1)}" letter-spacing="${(fs*.1).toFixed(1)}" fill="${red}">${l}</text>`; }).join('');
   return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><g fill="none" stroke="${red}"><rect x="3" y="3" width="${w-6}" height="${h-6}" rx="9" stroke-width="4"/><rect x="11" y="11" width="${w-22}" height="${h-22}" rx="4" stroke-width="1.2"/></g>${t}</svg>`;
 }
 function roundInk(top, mid){
@@ -852,8 +1172,19 @@ const INF = `<svg viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-w
 
 /* ---------- utilidades ---------- */
 const sortedDates = () => C.fechas.filter(f => S.dates.has(f.id));
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+function altParts(iso){ const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); if (!m) return null;
+  const d = new Date(+m[1], +m[2] - 1, +m[3]); return { dia: DIAS[d.getDay()], num: +m[3], mes: MESES[+m[2] - 1], anio: m[1] }; }
+function altLong(iso){ const a = altParts(iso); return a ? `${a.dia} ${a.num} de ${a.mes} de ${a.anio}` : ''; }
+function shortDates(){
+  if (S.none) { const a = altParts(S.altDate); return a ? `${a.dia} ${a.num} de ${a.mes}` : 'otra fecha'; }
+  const l = sortedDates(); if (!l.length) return 'sin fecha';
+  return l.length === 1 ? `${l[0].diaSemana.toLowerCase()} ${l[0].dia}` : `${l[0].diaSemana.toLowerCase()} ` + l.map(f => f.dia).join(' o ');
+}
 function datesText(list = sortedDates()){
-  if (!list.length) return '';
+  if (S.none) return S.altDate ? `${C.textos.ninguna.alternativa}: ${altLong(S.altDate)}` : C.textos.ninguna.resolucion;
+  if (!list.length) return C.textos.ninguna.resolucion;
   if (list.length === 1) { const f = list[0]; return `${f.diaSemana.toLowerCase()} ${f.dia} de ${f.mes} de ${f.anio}`; }
   if (list.every(f => f.mes === list[0].mes && f.anio === list[0].anio)) {
     const p = list.map(f => `${f.diaSemana.toLowerCase()} ${f.dia}`);
@@ -866,9 +1197,10 @@ const resolutionText = () => `BLACKBOX // COMUNICACIÓN OFICIAL\nExpediente auto
 
 /* ---------- navegación ---------- */
 const ENTER = {};
-function go(id, fx = 'depth'){
+function go(id, fx = 'depth', opt = {}){
   const next = $('#' + id), prev = S.scene ? $('#' + S.scene) : null;
   if (prev === next) return;
+  if (!opt.fromPop) { try { history[(!prev || opt.replace) ? 'replaceState' : 'pushState']({ bbx: id }, ''); } catch(e){} }
   if (prev) {
     prev.classList.remove('active'); prev.classList.add('leaving', 't-out-' + fx);
     setTimeout(() => prev.classList.remove('leaving', 't-out-' + fx), T(fx === 'dim' ? 1150 : 950));
@@ -877,7 +1209,7 @@ function go(id, fx = 'depth'){
   next.classList.add('active', 't-in-' + fx);
   setTimeout(() => next.classList.remove('t-in-' + fx), T(2100));
   S.scene = id;
-  $('#hud').classList.toggle('hide', ['s1', 's6', 's7'].includes(id));
+  $('#hud').classList.toggle('hide', ['s1', 's6', 's7', 'sz'].includes(id));
   (ENTER[id] || (() => {}))();
   const h = next.querySelector('h1,h2'); if (h) { h.setAttribute('tabindex', '-1'); setTimeout(() => h.focus({ preventScroll: true }), T(600)); }
 }
@@ -898,10 +1230,16 @@ let s1t;
 ENTER.s1 = () => {
   const s = $('#s1'); s.classList.remove('go'); void s.offsetWidth; s.classList.add('go');
   $('#sigStatus').textContent = 'Estableciendo conexión segura…';
-  setTimeout(() => { $('#sigStatus').textContent = S.authorized ? 'Expediente autorizado localizado' : 'Conexión establecida'; snd.chime(); }, T(2300));
+  setTimeout(() => { if (S.blocked || !S.ready) return; $('#sigStatus').textContent = S.closed ? 'Canal cerrado' : S.authorized ? 'Expediente autorizado localizado' : 'Conexión establecida'; snd.chime(); }, T(2300));
   clearTimeout(s1t); s1t = setTimeout(leaveS1, T(3300));
 };
-function leaveS1(){ clearTimeout(s1t); if (S.scene !== 's1') return; go(S.authorized ? 's9' : 's2', 'depth'); }
+function leaveS1(){
+  clearTimeout(s1t); if (S.scene !== 's1') return;
+  if (!S.ready) { S.wantLeave = true; return; }
+  if (S.blocked) { $('#sigStatus').textContent = S.blocked; return; }
+  if (S.closed) { closedStatic(); go('sz', 'dim', { replace: true }); return; }
+  go(S.authorized ? 's9' : S.denied ? 'sx' : 's2', 'depth', { replace: true });
+}
 $('#s1').addEventListener('click', leaveS1);
 
 /* ---------- 02 · comunicación cifrada ---------- */
@@ -918,6 +1256,7 @@ function buildS2(){
     .map(([k, v, c]) => `<dt>${k}</dt><dd${c ? ` class="${c}"` : ''}>${esc(v)}</dd>`).join('');
   $('#plain').innerHTML = C.textos.mensaje.map(p => `<p>${esc(p)}</p>`).join('');
   $('#colab').textContent = C.textos.colaboracion;
+  const fm = C.textos.firma; $('#letterSign').innerHTML = esc(fm[0]) + (fm[1] ? `<span>${esc(fm[1])}</span>` : '');
   $('#cipher').textContent = [...plainText].map(c => /\s/.test(c) ? c : rnd()).join('');
 }
 ENTER.s2 = () => {
@@ -957,7 +1296,20 @@ $('#btnCont').addEventListener('click', () => go('s3', 'rise'));
 /* ---------- 03 · disponibilidad ---------- */
 function buildS3(){
   $('#s3lede').textContent = C.textos.ventanas;
-  $('#s3note').textContent = C.textos.sinFechas;
+  $('#noneT').textContent = C.textos.ninguna.titulo; $('#noneA').textContent = C.textos.ninguna.aclaracion;
+  $('#altL').textContent = C.textos.ninguna.etiqueta;
+  const ai = $('#altDate'), td = new Date(); td.setDate(td.getDate() + 1);
+  ai.min = `${td.getFullYear()}-${String(td.getMonth() + 1).padStart(2, '0')}-${String(td.getDate()).padStart(2, '0')}`;
+  if (C.textos.ninguna.maxFecha) ai.max = C.textos.ninguna.maxFecha;
+  const onAlt = () => { S.altDate = (ai.value && (!ai.min || ai.value >= ai.min) && (!ai.max || ai.value <= ai.max)) ? ai.value : ''; syncDates(); };
+  ai.addEventListener('change', onAlt); ai.addEventListener('input', onAlt);
+  $('#noneOpt').addEventListener('click', () => {
+    S.none = !S.none; $('#noneOpt').setAttribute('aria-checked', S.none);
+    $('#altWrap').classList.toggle('show', S.none);
+    if (S.none) setTimeout(() => { try { ai.focus(); if (ai.showPicker) ai.showPicker(); } catch(e){} }, 250);
+    if (S.none) { S.dates.clear(); document.querySelectorAll('#cards .card[aria-checked="true"]').forEach(b => { b.classList.add('unseal'); b.setAttribute('aria-checked', 'false'); }); }
+    snd.tone(500, .08, 'sine', .02); syncDates();
+  });
   $('#cards').innerHTML = C.fechas.map((f, i) => `
     <button class="card" type="button" role="checkbox" aria-checked="false" data-id="${f.id}" aria-label="${f.diaSemana} ${f.dia} de ${f.mes} de ${f.anio}, ${C.franja.toLowerCase()}">
       <span class="wd">${f.diaSemana}</span>
@@ -970,6 +1322,7 @@ function buildS3(){
     const b = e.target.closest('.card'); if (!b) return;
     const id = b.dataset.id, on = !S.dates.has(id);
     on ? S.dates.add(id) : S.dates.delete(id);
+    if (on && S.none) { S.none = false; $('#noneOpt').setAttribute('aria-checked', 'false'); $('#altWrap').classList.remove('show'); }
     b.classList.toggle('unseal', !on);
     b.setAttribute('aria-checked', on);
     if (on) setTimeout(() => { snd.thud(); buzz(22); }, T(420)); else snd.tone(500, .08, 'sine', .02);
@@ -978,10 +1331,24 @@ function buildS3(){
 }
 function syncDates(){
   const n = S.dates.size;
-  $('#btnDates').disabled = !n;
-  $('#dateHint').textContent = n ? (n === 2 ? 'Ambas fechas validadas' : '1 fecha validada') : 'Toca una fecha o ambas';
+  $('#btnDates').disabled = !n && !(S.none && S.altDate);
+  $('#dateHint').textContent = S.none ? (S.altDate ? 'Fecha propuesta: ' + altLong(S.altDate) : 'Elige un día en el calendario') : n ? (n === 2 ? 'Ambas fechas validadas' : '1 fecha validada') : 'Toca una fecha, ambas o propón otra';
 }
-$('#btnDates').addEventListener('click', () => { if (!S.dates.size) return; resetArchive(true); go('s4', 'rise'); });
+$('#btnDates').addEventListener('click', () => { if (!S.dates.size && !(S.none && S.altDate)) return; go('sm', 'rise'); });
+
+/* ---------- 03b · manual de operaciones ---------- */
+function buildManual(){
+  const m = C.textos.manual;
+  $('#manEmb').innerHTML = emblem('ink'); $('#manEmb').style.color = 'rgba(22,25,27,.55)';
+  $('#manDept').textContent = C.departamento;
+  $('#manStamp').innerHTML = inkStamp(['CONFIDENCIAL'], 260, 70);
+  $('#manT').textContent = m.titulo; $('#manA').textContent = m.aclaracion;
+  $('#rules').innerHTML = m.reglas.map((r, i) => `<li style="--i:${i}">${esc(r)}</li>`).join('');
+  $('#manC').textContent = m.cierre;
+  $('#manNote').textContent = m.anotacion || ''; $('#manNote').hidden = !m.anotacion;
+}
+$('#btnManual').addEventListener('click', () => { resetArchive(); go('s4', 'rise'); });
+$('#backM').addEventListener('click', () => go('s3', 'back'));
 $('#back3').addEventListener('click', () => go('s2', 'back'));
 
 /* ---------- 04/05 · archivo y autorización ---------- */
@@ -999,19 +1366,22 @@ function folderHTML(k){
           <span class="f-name foil">${x.operacion}</span>
           <span class="f-cat">${x.categoria}</span>
           <span class="f-plain">(${x.naturaleza})</span>
-          <span class="f-label">Contenido cifrado<span class="ink-stamp">${inkStamp(['CLASIFICADO'], 240, 64)}</span></span>
+          <span class="f-label">Contenido cifrado<span class="ink-stamp">${inkStamp([C.textos.estados.antes], 240, 64)}</span></span>
         </span>
         <span class="f-back"></span>
       </span>
       <span class="f-clip" aria-hidden="true">${CLIP}</span>
-    </button></div>`;
+      <span class="f-stampwrap" aria-hidden="true"><span class="f-stamp"></span></span>
+    </button><span class="burn-fx" aria-hidden="true"></span>${x.notaMesa ? `<span class="desk-note" aria-hidden="true">${x.notaMesa}</span>` : ''}</div>`;
 }
 function buildS4(){
   $('#s4lede').textContent = C.textos.archivo;
   $('#authC').textContent = C.textos.alternativo;
   $('#authFine').textContent = C.textos.letraPequena;
+  $('#execT').textContent = C.textos.ejecucion;
   const desk = $('#desk');
   desk.innerHTML = folderHTML('A') + folderHTML('B');
+  desk.classList.toggle('has-notes', !!(E.A.notaMesa || E.B.notaMesa));
   desk.addEventListener('click', e => { const f = e.target.closest('.folder'); if (f && !S.pre) choose(f.dataset.k); });
   desk.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
@@ -1021,15 +1391,16 @@ function buildS4(){
   });
 }
 function resetArchive(full){
-  S.pre = null; const a = $('#archive'); a.classList.remove('confirm');
-  document.querySelectorAll('#desk .slot').forEach(s => { s.classList.remove('chosen', 'other', 'lift', 'open'); s.style.transform = ''; });
+  S.pre = null; const a = $('#archive'); a.classList.remove('confirm', 'exec');
+  document.querySelectorAll('#desk .slot').forEach(s => { s.classList.remove('chosen', 'other', 'lift', 'open', 'burning', 'gone', 'lit'); s.style.transform = '';
+    const st = s.querySelector('.f-stamp'); st.className = 'f-stamp'; st.innerHTML = ''; s.querySelector('.burn-fx').innerHTML = ''; });
   $('#desk').style.height = '';
 }
 function choose(k){
   S.pre = k; buzz(10); snd.tone(420, .2, 'sine', .04);
   const desk = $('#desk'), slot = desk.querySelector(`.slot[data-k="${k}"]`), other = desk.querySelector(`.slot:not([data-k="${k}"])`);
   const dr = desk.getBoundingClientRect(), r = slot.getBoundingClientRect();
-  const s = Math.min(1.62, Math.min(innerWidth * .66, 330) / slot.offsetWidth);
+  const s = Math.min(1.5, Math.min(innerWidth * .58, 300) / slot.offsetWidth);
   const dx = (dr.left + dr.width / 2) - (r.left + r.width / 2);
   const startH = desk.offsetHeight;
   desk.style.height = startH + 'px';
@@ -1040,9 +1411,19 @@ function choose(k){
     other.style.transform = `translate3d(${k === 'A' ? 70 : -70}vw, 40px, 0) rotate(${k === 'A' ? 18 : -18}deg) scale(.9)`;
   });
   $('#authQ').textContent = E[k].confirmacion;
+  $('#authNote').innerHTML = noteHTML(E[k]);
   $('#archive').classList.add('confirm');
 }
-$('#btnRecon').addEventListener('click', () => {
+function noteHTML(x){
+  if (x.personal) { const p = x.personal;
+    return `<article class="sheet pnote"><p class="ph">${esc(p.encabezado)}</p>${p.parrafos.map(t => `<p class="t">${esc(t)}</p>`).join('')}<p class="by">${esc(p.firma)}</p></article>
+      <p class="resume">${esc(p.reanudacion)}</p>`; }
+  if (x.anotacion) { const a = x.anotacion;
+    return `<article class="sheet pnote anot"><span class="ink-stamp">${roundInk('BLACKBOX · ACTA · ', 'Acta')}</span><p class="ph">${esc(a.encabezado)}</p><p class="t">${esc(a.texto)}</p>${a.nota ? `<p class="nt">${esc(a.nota)}</p>` : ''}</article>
+      <p class="resume">${esc(a.reanudacion)}</p>`; }
+  return '';
+}
+function reconsider(){
   snd.tone(330, .2, 'sine', .03);
   const desk = $('#desk');
   desk.style.height = desk.offsetHeight + 'px';
@@ -1051,19 +1432,121 @@ $('#btnRecon').addEventListener('click', () => {
   requestAnimationFrame(() => { desk.style.height = ''; });
   S.pre = null;
   $('#s4').scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+}
+$('#btnRecon').addEventListener('click', reconsider);
+$('#back4').addEventListener('click', () => go('sm', 'back'));
+$('#btnDeny').addEventListener('click', () => {
+  if (S.busy) return;
+  S.denied = true; S.pre = null;
+  store.set({ denied: true, at: Date.now() });
+  buzz(12); snd.tone(260, .4, 'sine', .03);
+  go('sx', 'dim');
 });
-$('#back4').addEventListener('click', () => go('s3', 'back'));
+/* Sprites de incineración: se generan una vez en el navegador (sin imágenes externas).
+   Máscara: lo que queda del expediente en cada fotograma. Efecto: brasas y borde carbonizado. */
+let burnCache;
+function burnSprites(){
+  if (burnCache) return burnCache;
+  const W = 140, H = 194, N = 46;
+  const rand = (() => { let x = 91226; return () => (x = (x * 16807) % 2147483647) / 2147483647; })();
+  const grid = (g) => { const a = []; for (let i = 0; i < (g + 1) * (g + 1); i++) a.push(rand()); return a; };
+  const oct = [[4, .5], [9, .3], [22, .2]].map(([g, w]) => ({ g, w, v: grid(g) }));
+  const sm = t => t * t * (3 - 2 * t);
+  const noise = (x, y) => oct.reduce((acc, o) => { const fx = x * o.g, fy = y * o.g, ix = Math.min(o.g - 1, fx | 0), iy = Math.min(o.g - 1, fy | 0), tx = sm(fx - ix), ty = sm(fy - iy), G = o.g + 1;
+    const a = o.v[iy * G + ix], b = o.v[iy * G + ix + 1], c = o.v[(iy + 1) * G + ix], d = o.v[(iy + 1) * G + ix + 1];
+    return acc + o.w * ((a * (1 - tx) + b * tx) * (1 - ty) + (c * (1 - tx) + d * tx) * ty); }, 0);
+  const v = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) v[y * W + x] = (1 - y / H) * .74 + noise(x / W, y / H) * .34 + Math.sin(x / W * Math.PI) * .04;
+  const mk = () => { const c = document.createElement('canvas'); c.width = W * N; c.height = H; return c; };
+  const cm = mk(), cf = mk(), xm = cm.getContext('2d'), xf = cf.getContext('2d');
+  const im = xm.createImageData(W * N, H), ifx = xf.createImageData(W * N, H);
+  for (let k = 0; k < N; k++) {
+    const t = -.06 + 1.26 * k / (N - 1);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const d = v[y * W + x] - t, o = (y * W * N + k * W + x) * 4;
+      im.data[o] = im.data[o + 1] = im.data[o + 2] = 255; im.data[o + 3] = Math.max(0, Math.min(255, d / .022 * 255));
+      const ember = Math.exp(-(((d - .004) / .02) ** 2)) * (.75 + .25 * rand());
+      const chr = d > 0 && d < .13 ? (1 - d / .13) * .82 : 0;
+      const ea = ember, ca = chr * (1 - ea);
+      ifx.data[o] = 255 * ea + 26 * ca; ifx.data[o + 1] = (120 + 110 * ember) * ea + 10 * ca; ifx.data[o + 2] = 40 * ea + 4 * ca;
+      ifx.data[o + 3] = Math.min(255, (ea + ca) * 255);
+    }
+  }
+  xm.putImageData(im, 0, 0); xf.putImageData(ifx, 0, 0);
+  return (burnCache = { mask: cm.toDataURL('image/png'), fx: cf.toDataURL('image/png'), n: N });
+}
+function stampFolder(slot, kind){
+  const st = slot.querySelector('.f-stamp');
+  st.innerHTML = kind === 'ok' ? inkStamp(['AUTORIZADO'], 260, 74, '#E6CF98') : inkStamp(['ORDEN DE', 'DESTRUCCIÓN'], 260, 104, '#D0473C', true);
+  st.className = 'f-stamp ' + kind; void st.offsetWidth; st.classList.add('hit');
+  setTimeout(() => { snd.thud(); buzz(kind === 'ok' ? 25 : 45); }, T(380));
+}
+function burn(slot, dur){
+  const b = burnSprites(), fx = slot.querySelector('.burn-fx');
+  slot.style.setProperty('--burn-mask', `url('${b.mask}')`);
+  slot.style.setProperty('--burn-fx', `url('${b.fx}')`);
+  slot.style.setProperty('--frames', b.n); slot.style.setProperty('--steps', b.n - 1); slot.style.setProperty('--burn-t', dur + 'ms');
+  fx.innerHTML = Array.from({ length: 22 }, (_, i) => { const d = Math.random() * dur * .92;
+    return `<i class="ember" style="left:${8 + Math.random() * 84}%;top:${100 - d / dur * 100}%;--d:${d.toFixed(0)}ms;--dx:${(Math.random() * 40 - 20).toFixed(0)}px"></i>`; }).join('');
+  slot.classList.add('burning');
+  snd.crackle(dur / 1000);
+}
 $('#btnAuth').addEventListener('click', async () => {
   if (!S.pre || S.busy) return; S.busy = true; buzz([16, 40, 16]);
-  S.authorized = S.pre;
-  store.set({ authorized: S.authorized, dates: [...S.dates], at: Date.now() });
+  let k = S.pre;
+  if (SERVER) {
+    // Registro único en el servidor: si ya existía una decisión, prevalece la registrada.
+    const fine = $('#authFine'); fine.textContent = 'Registrando la autorización…';
+    try {
+      const j = await api('/api/autorizar', { c: TOKEN, k, dates: [...S.dates], none: S.none, altDate: S.altDate });
+      if (j.estado !== 'autorizado' || !j.decision || !j.informe) throw new Error(j.estado);
+      adoptDecision(j.decision, j.informe); k = j.decision.k;
+    } catch(e) {
+      fine.textContent = 'No se ha podido registrar la autorización. Comprueba la conexión e inténtalo de nuevo.';
+      S.busy = false; return;
+    }
+    fine.textContent = C.textos.letraPequena;
+  }
+  const o = k === 'A' ? 'B' : 'A';
+  S.authorized = k;
+  store.set({ authorized: k, dates: [...S.dates], none: S.none, altDate: S.altDate, at: Date.now() });
   renderReport(); renderResolution();
-  const slot = $(`#desk .slot[data-k="${S.pre}"]`);
-  slot.classList.add('open'); snd.tone(220, .5, 'sine', .04);
-  $('#s4').scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+  burnSprites();
+  const arch = $('#archive'), desk = $('#desk'), sc = $('#s4');
+  const mine = desk.querySelector(`.slot[data-k="${k}"]`), other = desk.querySelector(`.slot[data-k="${o}"]`);
+  const list = C.textos.comprobaciones, log = $('#execLog');
+  log.innerHTML = list.map(c => `<li>${ICON}<span>${esc(c.t)}</span><span class="st"></span></li>`).join('');
+  const run = i => log.children[i] && log.children[i].classList.add('run');
+  const done = (i, cls) => { const li = log.children[i]; if (!li) return; li.classList.remove('run'); li.classList.add(cls); li.querySelector('.st').textContent = list[i].s; snd.tone(cls === 'ok' ? 1500 : 260, .1, 'sine', .025); };
+  // 1. de vuelta a la mesa: los dos expedientes, en su sitio y a su tamaño
+  desk.style.height = desk.offsetHeight + 'px';
+  arch.classList.remove('confirm'); arch.classList.add('exec');
+  sc.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+  [mine, other].forEach(s => { s.style.transform = ''; s.classList.remove('chosen', 'other', 'lift'); });
+  requestAnimationFrame(() => { desk.style.height = ''; });
+  let authStamped = false;
+  for (let i = 0; i < list.length; i++) {
+    const c = list[i];
+    if (!authStamped && (c.pausa || c.destruir)) { await wait(250); stampFolder(mine, 'ok'); authStamped = true; await wait(900); }
+    run(i);
+    if (c.pausa) { await wait(400); log.children[i].querySelector('.st').textContent = 'analizando…'; await wait(900); done(i, 'warn'); await wait(350); }
+    else if (c.destruir) {
+      stampFolder(other, 'kill'); await wait(1100);
+      mine.classList.add('lit'); burn(other, 4200); await wait(4300);
+      other.classList.add('gone'); mine.classList.remove('lit'); done(i, 'burnt'); await wait(300);
+    }
+    else { await wait(i < 2 ? 650 : 500); done(i, 'ok'); }
+  }
+  // 2. breve silencio; el expediente autorizado avanza y se abre
   await wait(1000);
+  const dr = desk.getBoundingClientRect(), r = mine.getBoundingClientRect();
+  mine.classList.add('lift');
+  mine.style.transform = `translate3d(${(dr.left + dr.width / 2) - (r.left + r.width / 2)}px, 6px, 0) scale(1.14) rotate(0deg)`;
+  await wait(1250);
+  mine.classList.add('open'); snd.tone(220, .5, 'sine', .04);
+  await wait(1150);
   S.busy = false;
-  go('s6', 'zoom');
+  go('s7', 'zoom', { replace: true });
 });
 
 /* ---------- 06 · protocolo ---------- */
@@ -1071,6 +1554,7 @@ function buildS6(){
   $('#pEmb').innerHTML = `<span class="halo"></span>
     <svg class="r1" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="#C5AD81" stroke-width=".5" stroke-dasharray="1 3" opacity=".7"/><circle cx="50" cy="50" r="48" fill="none" stroke="#E7D7AE" stroke-width="1" stroke-dasharray="30 272" stroke-linecap="round"/></svg>
     <span class="e">${emblem()}</span>`;
+  const alt = $('#altDoc'); alt.innerHTML = '<b class="foil"></b><i></i><i style="width:44%"></i>';
   $('#bigStamp').innerHTML = inkStamp(['DESCLASIFICADO', 'POR ORDEN MINISTERIAL'], 340, 128);
 }
 const ICON = `<svg class="ic" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8"/><path class="ck" d="M5.2 9.3l2.4 2.3 5-5.1"/><path class="dash" d="M5.5 9h7"/></svg>`;
@@ -1084,8 +1568,15 @@ ENTER.s6 = async () => {
     const li = ul.children[i], c = list[i], st = li.querySelector('.st');
     li.classList.add('run');
     if (c.pausa) { await wait(380); st.textContent = 'analizando'; await wait(520); st.textContent = 'analizando…'; await wait(520); }
+    else if (c.destruir) {
+      const alt = $('#altDoc'), other = S.authorized === 'A' ? 'B' : 'A';
+      alt.style.setProperty('--leather', cssUrl(E[other].imagenes.cuero)); alt.querySelector('b').textContent = E[other].codigo;
+      $('#pEmb').classList.add('away'); alt.className = 'alt-doc show'; await wait(650);
+      alt.className = 'alt-doc show burn'; snd.tone(120, .9, 'sawtooth', .02); buzz([10, 30, 10]); await wait(1100);
+      alt.className = 'alt-doc'; $('#pEmb').classList.remove('away');
+    }
     else await wait(300);
-    li.classList.remove('run'); li.classList.add(c.s === 'OK' ? 'ok' : 'warn'); st.textContent = c.s;
+    li.classList.remove('run'); li.classList.add(c.s === 'OK' ? 'ok' : c.destruir ? 'burnt' : 'warn'); st.textContent = c.s;
     snd.tone(c.s === 'OK' ? 1500 : 260, .1, 'sine', .025);
     if (c.s !== 'OK') await wait(380);
   }
@@ -1095,7 +1586,7 @@ ENTER.s6 = async () => {
   setTimeout(() => { snd.thud(); buzz(50); bl.classList.add('on'); const sc = $('#s6 .wrap'); sc.classList.add('stamped'); sc.classList.remove('tremor'); void sc.offsetWidth; sc.classList.add('tremor'); }, T(390));
   await wait(1500);
   bs.style.transition = 'opacity .6s, filter .6s'; bs.style.opacity = '0'; bs.style.filter = 'blur(6px)';
-  go('s7', 'light');
+  go('s7', 'light', { replace: true });
   setTimeout(() => { bs.classList.remove('hit'); bs.style.cssText = ''; }, 900);
   S.busy = false;
 };
@@ -1109,25 +1600,36 @@ function renderReport(){
   const datos = x.datos.map(d => `<div class="r"><dt>${esc(d.k)}</dt><dd>${d.censurado
       ? `<span class="redact" aria-label="censurado"></span><span class="tag">CENSURADO</span>`
       : esc(d.v) + (d.ac ? `<span class="ac">${esc(d.ac)}</span>` : '')}</dd></div>`).join('')
+    + (x.inicio ? `<div class="r"><dt>Inicio de la operación</dt><dd>${esc(x.inicio)} h<span class="ac">Punto de encuentro: lo comunicará el Director</span></dd></div>` : '')
     + `<div class="r"><dt>Disponibilidad</dt><dd>${esc(cap(datesText()))}<span class="ac">Franja ${esc(C.franja.toLowerCase())}</span></dd></div>`;
-  const stops = x.itinerario.map((p, i) => `${i ? '<div class="connector"></div>' : ''}<div class="stop">
+  const stops = x.itinerario.map((p, i) => (i ? '<div class="connector"></div>' : '') + (p.clasificada ? `<div class="stop cls">
+      <div class="cls-doc">
+        <div class="cls-top"><span class="cls-ph">${esc(p.fase)}</span><span class="cls-ref">${esc(x.codigo)} / F${i + 1} · ACCESO RESTRINGIDO</span></div>
+        <div class="cls-cn">${esc(p.codigo)}</div>
+        <div class="cls-ti">${esc(p.titulo || 'Contenido clasificado.')}</div>
+        <div class="cls-bars" aria-hidden="true">${[92, 78, 86, 54].map((w, j) => `<i style="--w:${w}%;--j:${j}"></i>`).join('')}</div>
+        <p class="cls-msg"><svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.4"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>${esc(p.mensaje)}</p>
+        <span class="cls-mark">Desclasificación en campo</span>
+        ${p.notaPersonal ? `<div class="cls-note"><p>«${esc(p.notaPersonal.texto)}»</p>${p.notaPersonal.aclaracion ? `<span>${esc(p.notaPersonal.aclaracion)}</span>` : ''}</div>` : ''}
+        <span class="ink-stamp cls-stamp">${inkStamp(['ACCESO', 'RESTRINGIDO'], 240, 96, '#A4433D', true)}</span>
+      </div></div>` : `<div class="stop">
       <div class="img"><i style="background-image:${cssUrl(p.imagen)}"></i></div>
-      <div class="hr">${esc(p.hora)}</div>
-      <div class="tx"><div class="cn">${esc(p.codigo)}</div><div class="ti">${esc(p.titulo)}</div><div class="de">${esc(p.texto)}</div></div></div>`).join('');
+      <div class="hr">${esc(p.fase || p.hora || '')}</div>
+      <div class="tx"><div class="cn">${esc(p.codigo)}</div><div class="ti">${esc(p.titulo)}</div><div class="de">${esc(p.texto)}</div>${p.anotacion ? `<p class="anot">${esc(p.anotacion)}</p>` : ''}${[p.establecimiento, p.ubicacion].filter(Boolean).length ? `<div class="pl">${[p.establecimiento, p.ubicacion].filter(Boolean).map(esc).join(' · ')}</div>` : ''}</div></div>`)).join('');
   const risks = x.riesgos.map(r => { const scan = r.n === 'scan', p = scan ? 0 : ((r.n - 1) / 4 * 100);
     const ticks = [0, 25, 50, 75, 100].map(t => `<span class="tk" style="left:${t}%"></span>`).join('');
     return `<div class="risk${scan ? ' scan' : ''}${r.hot ? ' hot' : ''}" style="--p:${p}%"><div class="top"><span class="rl">${esc(r.k)}</span><span class="rv">${esc(r.v)}</span></div>
       <div class="scale" aria-hidden="true">${ticks}<span class="fill"></span><span class="dot"></span></div></div>`; }).join('');
   sec.innerHTML = `
-    <div class="r-hero"><div class="ph" style="background-image:${cssUrl(x.imagenes.cabecera)}"></div>
-      <div class="r-top"><span>BLACKBOX · ${x.codigo}</span><b>Desclasificado</b></div>
+    <div class="r-hero"><div class="ph" style="background-image:${cssUrl(x.cabecera)}"></div>
+      <div class="r-top"><span>BLACKBOX · ${x.codigo}</span><b>${esc(cap(C.textos.estados.autorizado.toLowerCase()))}</b></div>
       <div class="r-in"><p class="r-op">Operación</p><h2 class="r-name" aria-label="Operación ${esc(x.operacion)}">${name}</h2>
         <p class="r-cat">${esc(x.categoria)} <b>(${esc(x.naturaleza)})</b></p></div></div>
     <div class="r-paper"><div class="r-body">
       <div class="ink-stamp r-stamp">${inkStamp(['DESCLASIFICADO', 'POR ORDEN MINISTERIAL'], 300, 112)}</div>
       <p class="r-sub">${esc(x.subtitulo)}</p>
       <section class="sec"><div class="sec-h"><i>I.</i><h3>Datos de la operación</h3></div><dl class="data">${datos}</dl></section>
-      <section class="sec"><div class="sec-h"><i>II.</i><h3>Itinerario provisional</h3></div><p class="fict">Ficticio · pendiente de confirmación</p>
+      <section class="sec"><div class="sec-h"><i>II.</i><h3>Fases de la operación</h3></div><p class="fict">Desclasificación parcial · ${x.itinerario.filter(p => p.clasificada).length} fases reservadas</p>
         ${stops}
         <div class="after"><div>${INF}</div><div class="k">DESPUÉS</div><p>${esc(x.despues)}</p></div></section>
       <section class="sec"><div class="sec-h"><i>III.</i><h3>Análisis de riesgos</h3></div>
@@ -1135,10 +1637,11 @@ function renderReport(){
         <div class="scale-ends"><span>Improbable</span><span>Inevitable</span></div>
         <p class="r-note">${esc(x.nota)}<span class="ink-stamp">${roundInk('ARCHIVO · BLACKBOX · ', 'Visto')}</span></p>
         <p class="r-foot">Escala cualitativa, sin valor estadístico.</p></section>
+      ${x.notaFinal ? `<div class="hand" aria-label="Anotación manuscrita: ${esc(x.notaFinal.texto)} ${esc(x.notaFinal.firma)}"><p>${esc(x.notaFinal.texto)}</p><span class="f">— ${esc(x.notaFinal.firma)}</span></div>` : ''}
       <div class="r-close"><div class="emb">${emblem('ink')}</div><p class="k">${C.remitente} · ${C.referencia}</p></div>
       <button class="btn ink" id="btnRep" type="button"><span class="l">Cerrar informe</span><span class="a">(Continuar)</span></button>
     </div></div>`;
-  $('#btnRep').addEventListener('click', () => S.annexSeen ? go('s9', 'depth') : toAnnex());
+  $('#btnRep').addEventListener('click', () => go('s9', 'depth'));
 }
 let io;
 ENTER.s7 = () => {
@@ -1146,30 +1649,25 @@ ENTER.s7 = () => {
   setTimeout(() => snd.thud(), T(2200));
   io && io.disconnect();
   io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('vis'); io.unobserve(en.target); } }), { root: sec, threshold: .25 });
-  sec.querySelectorAll('.stop, .risk, .after').forEach(el => { el.classList.remove('vis'); io.observe(el); });
+  sec.querySelectorAll('.stop, .risk, .after, .hand').forEach(el => { el.classList.remove('vis'); io.observe(el); });
 };
 
-/* ---------- 08 · anexo ---------- */
-function toAnnex(){
-  const it = $('#interrupt'); it.classList.remove('on'); void it.offsetWidth;
-  setTimeout(() => { it.classList.add('on'); snd.tone(196, .6, 'sine', .04); buzz([8, 40, 8]); }, T(500));
-  go('s8', 'dim');
+/* ---------- 08 · operación archivada ---------- */
+function buildX(){
+  const x = C.textos.archivada;
+  $('#xStamp').innerHTML = inkStamp(['OPERACIÓN ARCHIVADA'], 320, 72);
+  $('#xT').textContent = x.titulo;
+  $('#xLines').innerHTML = x.lineas.map((l, i) => `<p style="--i:${i}">${esc(l)}</p>`).join('');
 }
-ENTER.s8 = () => {
-  const x = E[S.authorized];
-  $('#annFrom').textContent = 'Remitente: ' + C.remitente + '.';
-  const m = $('#annMsg'); m.classList.remove('go');
-  m.innerHTML = x.anexo.mensaje.split(' ').map((w, i) => `<span class="w" style="--i:${i}">${esc(w)}</span>`).join(' ');
-  m.setAttribute('aria-label', x.anexo.mensaje);
-  const n = $('#annNote'); n.textContent = x.anexo.nota; n.classList.remove('show');
-  const b = $('#annBtn'); b.classList.remove('show');
-  const words = x.anexo.mensaje.split(' ').length;
-  setTimeout(() => m.classList.add('go'), T(1500));
-  setTimeout(() => n.classList.add('show'), T(1500 + words * 75 + 700));
-  setTimeout(() => b.classList.add('show'), T(1500 + words * 75 + 1100));
-  S.annexSeen = true;
-};
-$('#btnAnn').addEventListener('click', () => go('s9', 'rise'));
+function openWA(text){
+  const n = String(C.whatsapp || '').replace(/\D/g, ''), t = encodeURIComponent(text);
+  const url = n ? `https://wa.me/${n}?text=${t}` : `https://wa.me/?text=${t}`;
+  const w = window.open(url, '_blank');
+  if (!w) location.href = url; else { try { w.opener = null; } catch(e){} }
+  return url;
+}
+$('#btnXwa').addEventListener('click', e => transmit(true, e.currentTarget, $('#xStatus')));
+$('#btnXback').addEventListener('click', () => { S.denied = false; store.del(); resetArchive(); go('s4', 'back'); });
 
 /* ---------- 09 · resolución ---------- */
 function renderResolution(){
@@ -1181,46 +1679,145 @@ function renderResolution(){
   const rows = [
     ['Expediente autorizado', `${esc(E[k].codigo)}<br>Operación ${esc(E[k].operacion)} (${esc(E[k].naturaleza.toLowerCase())})`],
     ['Disponibilidad', esc(cap(datesText()))],
-    ['Estado', 'Autorizado', 'ok'],
-    ['Expediente alternativo', `${esc(E[alt].codigo)}<span class="redact" aria-label="clasificado"></span><span class="lock">PERMANECE CLASIFICADO</span>`]
+    ['Estado', 'Autorizado · desclasificado', 'ok'],
+    ['Expediente alternativo', `${esc(E[alt].codigo)}<span class="redact" aria-label="clasificado"></span><span class="lock">${esc(C.textos.estados.alternativo)}</span>`]
   ];
   $('#res').innerHTML = rows.map(([a, b, c], i) => `<div class="r" style="--i:${i}"><dt>${a}</dt><dd${c ? ` class="${c}"` : ''}>${b}</dd></div>`).join('');
   $('#preview').textContent = resolutionText();
-  $('#btnTxS').textContent = C.whatsapp ? '(Enviarme tu elección por WhatsApp)' : '(Abrir WhatsApp y elegir el contacto)';
+  $('#changeMind').textContent = C.textos.cambioOpinion;
+  const fl = sortedDates(); let fecha;
+  if (S.none && altParts(S.altDate)) { const a = altParts(S.altDate); fecha = `el ${a.dia} ${a.num} de ${a.mes}`; }
+  else if (S.none || !fl.length) fecha = 'el día de la operación';
+  else if (fl.length === 1) fecha = `el ${fl[0].diaSemana.toLowerCase()} ${fl[0].dia} de ${fl[0].mes}`;
+  else fecha = 'el día de la operación (' + fl.map(f => `${f.diaSemana.toLowerCase()} ${f.dia}`).join(' o ') + ` de ${fl[0].mes})`;
+  $('#finalCom').innerHTML = C.textos.comunicacionFinal.map(t => `<p>${esc(t.replace('{fecha}', fecha))}</p>`).join('') + `<p class="fc-sig">${esc(C.textos.comunicacionFirma)}</p>`;
+  $('#btnTxS').textContent = `(${E[k].operacion} · ${shortDates()} — enviar al Director)`;
 }
-const waURL = () => { const t = encodeURIComponent(resolutionText()), n = String(C.whatsapp || '').replace(/\D/g, '');
-  return n ? `https://wa.me/${n}?text=${t}` : `https://wa.me/?text=${t}`; };
-$('#btnTx').addEventListener('click', e => {
+
+$('#btnTx').addEventListener('click', e => transmit(false, e.currentTarget, $('#txStatus')));
+
+/* ---------- 10 · transmisión y cierre del archivo ---------- */
+async function transmit(denegada, btn, status){
+  if (S.busy || btn.disabled) return;
+  btn.disabled = true; status.textContent = 'Transmitiendo resolución…';
   buzz(16); snd.chime();
-  const fx = $('#txfx'), r = e.currentTarget.getBoundingClientRect();
+  const fx = $('#txfx'), r = btn.getBoundingClientRect();
   fx.style.setProperty('--y', (r.top + r.height / 2) + 'px'); fx.classList.remove('on'); void fx.offsetWidth; fx.classList.add('on');
-  const sh = $('#resSheet'); sh.classList.remove('sent'); void sh.offsetWidth; sh.classList.add('sent');
   setTimeout(() => fx.classList.remove('on'), 1800);
-  const url = waURL(), w = window.open(url, '_blank', 'noopener');
-  if (!w) location.href = url;
-  $('#txStatus').textContent = C.whatsapp
-    ? 'WhatsApp se ha abierto con el mensaje preparado. La transmisión se completa cuando pulses enviar allí.'
-    : 'WhatsApp se ha abierto con el mensaje preparado. Elige el contacto del Director y pulsa enviar.';
-});
-$('#btnCopy').addEventListener('click', async () => {
-  const txt = resolutionText(); let ok = false;
-  try { await navigator.clipboard.writeText(txt); ok = true; } catch(err) {
-    try { const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0';
-      document.body.appendChild(ta); ta.select(); ok = document.execCommand('copy'); ta.remove(); } catch(e2){} }
-  $('#txStatus').textContent = ok ? 'Resolución copiada. Pégala en el chat que prefieras.' : 'No se ha podido copiar automáticamente. Mantén pulsado el mensaje para copiarlo.';
-});
+  if (!denegada) { const sh = $('#resSheet'); sh.classList.remove('sent'); void sh.offsetWidth; sh.classList.add('sent'); }
+  if (SERVER) {
+    try { await api('/api/transmitir', { c: TOKEN, denegada: !!denegada }); }
+    catch (err) {
+      btn.disabled = false;
+      status.textContent = 'No se ha podido transmitir. Comprueba la conexión y vuelve a intentarlo.';
+      return;
+    }
+  } else {
+    store.set(Object.assign(store.get() || {}, { closed: true }));
+  }
+  S.closed = true;
+  setTimeout(() => runClosing(denegada ? C.textos.cierre.secuenciaArchivada : C.textos.cierre.secuencia), T(1300));
+}
+const sleep = ms => new Promise(r => setTimeout(r, T(ms)));
+function closedStatic(){
+  $('#sz').classList.add('done');
+  $('#zSeq').innerHTML = ''; $('#zEmb').innerHTML = emblem();
+  $('#zRe').textContent = C.textos.cierre.reapertura; $('#zRe').style.display = '';
+  $('#zT').textContent = C.textos.cierre.final;
+}
+async function runClosing(lines){
+  S.busy = true;
+  const z = $('#sz'), seq = $('#zSeq');
+  z.classList.remove('done'); seq.className = 'z-seq'; seq.innerHTML = '';
+  $('#zEmb').innerHTML = emblem(); $('#zRe').style.display = 'none'; $('#zT').textContent = C.textos.cierre.final;
+  go('sz', 'dim', { replace: true });
+  await sleep(1400);
+  for (let i = 0; i < lines.length; i++) {
+    const last = i === lines.length - 1, p = document.createElement('p');
+    p.className = 'cur' + (last ? ' warn' : ''); seq.appendChild(p);
+    const txt = lines[i] + (last ? '…' : '');
+    if (RM) p.textContent = txt;
+    else for (const ch of txt) { p.textContent += ch; await new Promise(r => setTimeout(r, 26)); }
+    snd.tone(1200, .03, 'square', .01);
+    if (last) {
+      const bar = document.createElement('div'); bar.className = 'z-bar'; bar.innerHTML = '<i></i>'; seq.appendChild(bar);
+      void bar.offsetWidth; bar.firstChild.style.width = '100%';
+      await sleep(1900);
+    } else await sleep(1500);
+    p.classList.remove('cur');
+  }
+  seq.classList.add('scramble'); buzz([30, 60, 30]);
+  const ps = [...seq.querySelectorAll('p')], orig = ps.map(p => p.textContent), N = RM ? 1 : 14;
+  for (let n = 1; n <= N; n++) {
+    ps.forEach((p, i) => { p.textContent = [...orig[i]].map(c => /\s/.test(c) ? c : Math.random() < n / N ? ' ' : rnd()).join(''); });
+    await new Promise(r => setTimeout(r, 70));
+  }
+  snd.thud(); seq.classList.add('wipe');
+  await sleep(1700);
+  z.classList.add('done'); buzz(20);
+  S.busy = false;
+}
+
 $('#btnReview').addEventListener('click', () => go('s7', 'light'));
 
 /* ---------- arranque ---------- */
 $('#hudEmb').innerHTML = emblem(); $('#hudRef').textContent = C.referencia;
-buildS1(); buildS2(); buildS3(); buildS4(); buildS6();
+buildS1(); buildS2(); buildS3(); buildManual(); buildS4(); buildS6(); buildX();
+// Persistencia local (solo narrativa: no es una protección real; borrar los datos del navegador lo reinicia).
 const saved = store.get();
-if (saved && E[saved.authorized]) {
-  S.authorized = saved.authorized; S.annexSeen = true;
+function adoptDecision(d, inf){
+  S.dates = new Set((d.dates || []).filter(id => C.fechas.some(f => f.id === id)));
+  S.none = !!d.none; S.altDate = d.altDate || '';
+  merge(d.k, inf);
+}
+S.ready = !SERVER;
+if (SERVER) {
+  if (saved && saved.denied) S.denied = true;
+  (async () => {
+    if (!TOKEN) S.blocked = 'Canal no reconocido. Solicite el enlace al Director de Operaciones.';
+    else for (;;) {
+      try {
+        const j = await api('/api/estado?c=' + encodeURIComponent(TOKEN));
+        if (j.estado === 'invalido') S.blocked = 'Canal no reconocido. Solicite el enlace al Director de Operaciones.';
+        else if (j.estado === 'cerrado') S.closed = true;
+        else if (j.estado === 'autorizado' && j.decision && j.informe) {
+          adoptDecision(j.decision, j.informe); S.authorized = j.decision.k; S.denied = false;
+          renderReport(); renderResolution();
+        }
+        break;
+      } catch(e) {
+        if (S.scene === 's1') $('#sigStatus').textContent = 'Sin conexión con el archivo. Reintentando…';
+        await new Promise(r => setTimeout(r, 2500));
+      }
+    }
+    S.ready = true;
+    if (S.wantLeave || S.blocked) leaveS1();
+  })();
+} else if (saved && saved.closed) {
+  S.closed = true;
+} else if (saved && E[saved.authorized] && E[saved.authorized].itinerario) {
+  S.authorized = saved.authorized; S.none = !!saved.none; S.altDate = saved.altDate || '';
   (saved.dates || []).forEach(d => { if (C.fechas.some(f => f.id === d)) S.dates.add(d); });
   renderReport(); renderResolution();
-}
-window.__BBX = { S, go, resolutionText, waURL };   // solo para pruebas
+} else if (saved && saved.denied) S.denied = true;
+
+// Botón / gesto «atrás» del navegador: se mueve entre escenas sin salir de la experiencia
+// y sin volver a pantallas que ya no corresponden (protocolo, expediente alternativo).
+addEventListener('popstate', e => {
+  const want = e.state && e.state.bbx;
+  if (S.closed && !S.busy) { try { history.pushState({ bbx: 'sz' }, ''); } catch(err){} if (S.scene !== 'sz') { closedStatic(); go('sz', 'dim', { fromPop: true }); } return; }
+  if (S.busy || !want) { try { history.pushState({ bbx: S.scene }, ''); } catch(err){} return; }
+  if (S.scene === 's4' && S.pre && !S.authorized) { reconsider(); try { history.pushState({ bbx: 's4' }, ''); } catch(err){} return; }
+  const pre = ['s2', 's3', 'sm', 's4'];
+  let t = want;
+  if (S.authorized && (pre.includes(t) || t === 's6' || t === 's1' || t === 'sx')) t = 's9';
+  else if (!S.authorized && ['s6', 's7', 's9'].includes(t)) t = 's4';
+  if (S.denied && pre.includes(t)) t = 'sx';
+  if (t !== want) { try { history.replaceState({ bbx: t }, ''); } catch(err){} }
+  if (t === 's4' && S.scene !== 's4') resetArchive();
+  if (t !== S.scene) go(t, 'back', { fromPop: true });
+});
+window.__BBX = { S, go, resolutionText, SERVER };   // solo para pruebas
 go('s1');
 })();
 </script>
