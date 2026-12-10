@@ -278,6 +278,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .slot.open .f-cover{transform:rotateY(-158deg)}
 .archive.confirm .slot.other{opacity:0;filter:blur(10px);pointer-events:none}
 .pick-foot{margin-top:28px;text-align:center;transition:opacity .5s}
+.desk.has-notes ~ .pick-foot{margin-top:clamp(96px,26vw,112px)}
+.desk-note{position:absolute;left:-4px;right:-4px;top:calc(100% + 12px);text-align:center;font-family:'BBX Hand','Bradley Hand','Segoe Print',cursive;font-weight:500;font-size:clamp(22px,6.9vw,30px);line-height:1.02;color:#ECE2C8;text-shadow:0 1px 2px rgba(0,0,0,.65);transform:rotate(-3deg);pointer-events:none;transition:opacity .5s var(--out)}
+.slot[data-k="B"] .desk-note{transform:rotate(2.5deg)}
+.desk-note::before{content:'\2191';display:block;font-size:.8em;opacity:.7;margin-bottom:2px}
+.active .desk-note{animation:noteIn .9s 1.5s var(--out) both}
+@keyframes noteIn{from{opacity:0;transform:translateY(6px) rotate(0deg)}}
+.archive.confirm .desk-note,.archive.exec .desk-note{opacity:0;animation:none}
 .archive.confirm .pick-foot{opacity:0;pointer-events:none;height:0;overflow:hidden;margin:0}
 .auth{display:none;margin-top:26px}
 .archive.confirm .auth{display:block;animation:rise 1s .45s var(--out) both}
@@ -879,6 +886,7 @@ const CONFIG = {
       codigo: 'ALFA-01', letra: 'ALFA', operacion: 'ÍTACA',
       categoria: 'Diplomacia bilateral',
       naturaleza: 'Cita',                       // aclaración visible: (Cita)
+      notaMesa: 'Una cita',                     // nota manuscrita bajo la carpeta
       imagenes: { cuero: 'asset:leather_a' },
       confirmacion: 'Señora Ministra, los servicios de inteligencia solicitan confirmar que la selección del expediente ALFA no se debe a un error administrativo.',
       // Se muestra tras elegir el expediente y antes de autorizar (texto aprobado, no modificar).
@@ -893,6 +901,7 @@ const CONFIG = {
       codigo: 'BRAVO-02', letra: 'BRAVO', operacion: 'NÉMESIS',
       categoria: 'Cooperación estratégica',
       naturaleza: 'Plan entre amigos',
+      notaMesa: 'Un plan entre amigos',
       imagenes: { cuero: 'asset:leather_b' },
       confirmacion: 'Señora Ministra, el expediente BRAVO se encuentra preparado para su desclasificación.',
       // Se muestra tras elegir el expediente y antes de autorizar.
@@ -938,7 +947,7 @@ const INFORMES = {
         { fase: 'FASE 04', codigo: 'PROTOCOLO ÁGORA', clasificada: true,
           titulo: 'Avituallamiento estratégico.',
           mensaje: 'La jornada concluirá con una cena entre ambas delegaciones. El destino y la propuesta gastronómica permanecen bajo secreto de Estado.',
-          notaPersonal: { texto: 'Señora Ministra, no deberá preocuparse por el avituallamiento. La Dirección de Operaciones se encargará de ello.', aclaracion: '(A esto invita la casa.)' } }
+          notaPersonal: { texto: 'Señora Ministra, no deberá preocuparse por el avituallamiento. La Dirección de Operaciones se encargará de ello.', aclaracion: '(A la cena invita la casa.)' } }
       ],
       despues: 'Improvisación autorizada.',
       // Anotación manuscrita al final del informe
@@ -1317,7 +1326,7 @@ function folderHTML(k){
       </span>
       <span class="f-clip" aria-hidden="true">${CLIP}</span>
       <span class="f-stampwrap" aria-hidden="true"><span class="f-stamp"></span></span>
-    </button><span class="burn-fx" aria-hidden="true"></span></div>`;
+    </button><span class="burn-fx" aria-hidden="true"></span>${x.notaMesa ? `<span class="desk-note" aria-hidden="true">${x.notaMesa}</span>` : ''}</div>`;
 }
 function buildS4(){
   $('#s4lede').textContent = C.textos.archivo;
@@ -1326,6 +1335,7 @@ function buildS4(){
   $('#execT').textContent = C.textos.ejecucion;
   const desk = $('#desk');
   desk.innerHTML = folderHTML('A') + folderHTML('B');
+  desk.classList.toggle('has-notes', !!(E.A.notaMesa || E.B.notaMesa));
   desk.addEventListener('click', e => { const f = e.target.closest('.folder'); if (f && !S.pre) choose(f.dataset.k); });
   desk.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
