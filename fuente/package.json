@@ -2,7 +2,7 @@
   "name": "bbx-091226",
   "private": true,
   "scripts": {
-    "build": "python3 -m pip install --quiet numpy scipy pillow && python3 gen.py && python3 build.py"
+    "build": "python3 -m pip install --quiet numpy scipy pillow && python3 gen.py && python3 gen2.py && python3 build.py"
   },
   "dependencies": {
     "@fontsource/bodoni-moda": "^5.0.0",

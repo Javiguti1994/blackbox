@@ -365,9 +365,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   -webkit-mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.35) 12%,#000 34%,#000 62%,rgba(0,0,0,.35) 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0%,rgba(0,0,0,.35) 12%,#000 34%,#000 62%,rgba(0,0,0,.35) 86%,transparent 100%)}
 .stop .img i{position:absolute;inset:0;background:center/cover no-repeat;transform:scale(1.12);filter:blur(6px) saturate(.7);transition:transform 2.2s var(--out),filter 1.6s var(--out)}
 .stop.vis .img i{transform:scale(1);filter:none}
-.stop .hr{position:absolute;left:var(--pad);bottom:38%;z-index:2;font-family:var(--serif);font-size:clamp(52px,15vw,80px);line-height:1;letter-spacing:-.03em;color:var(--ivory);text-shadow:0 4px 30px rgba(0,0,0,.6);opacity:0;transform:translateY(20px);transition:opacity 1.2s .3s var(--out),transform 1.4s .3s var(--out)}
+.stop .hr{position:absolute;left:var(--pad);bottom:47%;z-index:2;font-family:var(--serif);font-size:clamp(42px,12.5vw,68px);line-height:1;letter-spacing:-.02em;color:var(--ivory);text-shadow:0 4px 30px rgba(0,0,0,.6);opacity:0;transform:translateY(20px);transition:opacity 1.2s .3s var(--out),transform 1.4s .3s var(--out)}
 .stop.vis .hr{opacity:1;transform:none}
-.stop .tx{position:relative;margin-top:-26px;padding-left:2px;opacity:0;transform:translateY(18px);transition:opacity 1.1s .45s var(--out),transform 1.2s .45s var(--out)}
+.stop .tx{position:relative;margin-top:-6px;padding-left:2px;opacity:0;transform:translateY(18px);transition:opacity 1.1s .45s var(--out),transform 1.2s .45s var(--out)}
 .stop.vis .tx{opacity:1;transform:none}
 .stop .cn{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--acc)}
 .stop .ti{font-family:var(--serif);font-style:italic;font-size:23px;line-height:1.2;margin-top:4px}
@@ -435,6 +435,32 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .hand.vis p,.hand.vis .f{clip-path:inset(-10% -4% -10% 0)}
 .hand::after{content:"";position:absolute;left:-6%;right:2%;bottom:-6px;height:2px;background:linear-gradient(90deg,transparent,rgba(31,46,74,.35) 20%,rgba(31,46,74,.25) 80%,transparent);transform:scaleX(0);transform-origin:left;transition:transform 1.2s 2.9s var(--out)}
 .hand.vis::after{transform:scaleX(1)}
+.stop .anot{font-family:var(--serif);font-style:italic;font-size:15.5px;line-height:1.4;color:#8E3A34;margin-top:10px;padding-left:12px;border-left:2px solid rgba(142,58,52,.45);transform:rotate(-.6deg);transform-origin:left}
+.stop.cls{margin:10px 0 12px}
+.cls-doc{position:relative;padding:20px 18px 22px;border-radius:4px;color:var(--ink);overflow:hidden;
+  background:linear-gradient(180deg,rgba(22,25,27,.06),rgba(22,25,27,.1)),var(--paper) var(--img-paper) center/300px;
+  box-shadow:inset 0 0 0 1px rgba(22,25,27,.12),0 10px 24px -14px rgba(0,0,0,.45);transform:rotate(-.5deg);
+  opacity:0;translate:0 18px;transition:opacity 1s var(--out),translate 1.1s var(--out)}
+.stop.cls:nth-of-type(even) .cls-doc{transform:rotate(.5deg)}
+.stop.cls.vis .cls-doc{opacity:1;translate:0 0}
+.cls-doc::after{content:"CLASIFICADO";position:absolute;right:-30px;bottom:20px;font-family:var(--mono);font-size:44px;letter-spacing:.1em;color:rgba(22,25,27,.045);transform:rotate(-14deg);pointer-events:none;white-space:nowrap}
+.cls-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--ink-dim)}
+.cls-ph{color:var(--acc);font-size:10.5px}
+.cls-cn{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--acc);margin-top:14px}
+.cls-ti{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.2;margin-top:4px}
+.cls-bars{display:grid;gap:7px;margin:16px 0 14px}
+.cls-bars i{display:block;height:11px;width:var(--w);background:#141618;border-radius:1px;transform:scaleX(0);transform-origin:left;transition:transform .8s var(--out);transition-delay:calc(var(--j) * 120ms + .35s)}
+.stop.cls.vis .cls-bars i{transform:scaleX(1)}
+.cls-msg{display:flex;gap:9px;align-items:flex-start;font-family:var(--serif);font-size:16.5px;line-height:1.45;max-width:30ch}
+.cls-msg .lock{flex:none;width:15px;height:15px;margin-top:4px;fill:none;stroke:#8E3A34;stroke-width:1.4}
+.cls-mark{display:inline-flex;align-items:center;gap:7px;margin-top:14px;font-family:var(--mono);font-size:9.5px;letter-spacing:.05em;color:#8E3A34}
+.cls-mark::before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid #8E3A34;box-shadow:0 0 0 2px rgba(142,58,52,.15)}
+.cls-stamp{position:absolute;right:10px;top:34px;width:112px;transform:rotate(9deg);opacity:0}
+.stop.cls.vis .cls-stamp{animation:stampSm .5s .9s var(--in) forwards}
+.final-com{margin-top:22px;padding-top:18px;background:linear-gradient(90deg,rgba(22,25,27,.14),rgba(22,25,27,.03)) 0 0/100% 1px no-repeat}
+.final-com p{font-family:var(--serif);font-size:16.5px;line-height:1.5;margin-bottom:.55em}
+.final-com p:nth-child(2){font-style:italic}
+.final-com .fc-sig{font-family:var(--sans);font-size:12.5px;color:var(--ink-dim);text-align:right;margin:4px 0 0}
 .stop .pl{font-family:var(--sans);font-size:13px;color:var(--ink-dim);margin-top:6px}
 .m-c{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--ink-dim);margin-top:16px;text-align:right}
 
@@ -729,6 +755,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
         <div class="lh"><span id="resEmb"></span><div class="ref" id="resRef"></div></div>
         <h2>Resolución ministerial</h2>
         <dl class="res" id="res"></dl>
+        <div class="final-com" id="finalCom"></div>
         <div class="ink-stamp auth-st" id="resStamp"></div>
       </article>
       <p class="eyebrow preview-k">Mensaje que se enviará</p>
@@ -802,6 +829,7 @@ const CONFIG = {
         'Una vez autorizada una operación, el expediente alternativo se autodestruirá.',
         'El itinerario alternativo no podrá consultarse por los cauces ordinarios. Los extraordinarios tampoco se recomiendan.',
         'Autorizar una operación permite descubrir la propuesta. No obliga a llevarla a cabo.',
+        'La autorización ministerial habilita el acceso parcial al expediente seleccionado. Determinadas fases permanecerán clasificadas por motivos de seguridad operativa y serán comunicadas por el Director sobre el terreno.',
         'La Ministra podrá denegar la autorización sin necesidad de justificarse.'
       ],
       cierre: 'Lectura obligatoria. No habrá examen.',
@@ -817,6 +845,12 @@ const CONFIG = {
       { t: 'Destruyendo expediente alternativo', s: 'DESTRUIDO', destruir: true },
       { t: 'Acceso revocado', s: 'OK' }
     ],
+    // Comunicación final en la resolución. {fecha} se sustituye por la disponibilidad elegida.
+    comunicacionFinal: [
+      'La operación ha sido autorizada. El resto de la información será desclasificada sobre el terreno. Por motivos de seguridad, se recomienda no realizar investigaciones adicionales.',
+      'Hasta {fecha}, Señora Ministra.'
+    ],
+    comunicacionFirma: 'Dirección de Operaciones.',
     cambioOpinion: 'Autorizar solo permitía descubrir la propuesta. Si al conocer el plan cambias de opinión, basta con decirlo.',
     estados: { antes: 'CLASIFICADO', autorizado: 'DESCLASIFICADO', alternativo: 'DESTRUIDO POR ORDEN MINISTERIAL' },
     ejecucion: 'Orden en ejecución. Se ruega mantener la distancia de seguridad.',
@@ -841,10 +875,20 @@ const CONFIG = {
         { k: 'Participantes', v: '2 efectivos. Identidades verificadas.' },
         { k: 'Protocolo de vestimenta', v: 'Elegante informal. El Director intentará estar a la altura.', ac: '(Cómo venir vestida)' }
       ],
+      inicio: '16:30',
+      // Fases del itinerario. clasificada: true → se muestra censurada, sin imagen ni detalles.
+      // No escribir aquí nombres de locales ni direcciones de las fases clasificadas: este archivo es público.
       itinerario: [
-        { hora: '17:30', codigo: 'PUNTO DE ENCUENTRO', titulo: 'Reunión bilateral.', texto: 'Incorporación de los efectivos al dispositivo operativo.', establecimiento: '', ubicacion: '', imagen: 'asset:encuentro_a' },
-        { hora: '18:00', codigo: 'PROYECTO PRISMA', titulo: 'Inmersión sensorial.', texto: 'Exploración de una instalación de luces, sonido y espacios inmersivos.', establecimiento: '', ubicacion: '', imagen: 'asset:prisma' },
-        { hora: '20:30', codigo: 'REFUGIO 17', titulo: 'Reunión de alto nivel.', texto: 'Cena en un restaurante íntimo y acogedor.', establecimiento: '', ubicacion: '', imagen: 'asset:refugio' }
+        { fase: 'FASE 01', codigo: 'PROYECTO ODISEA', titulo: 'Un viaje a lo desconocido.',
+          texto: 'Una incursión en un mundo donde la mitología, la aventura y la realidad se confunden. Los efectivos deberán atravesar territorios desconocidos y enfrentarse a los caprichos de los dioses.',
+          imagen: 'asset:odisea', establecimiento: '', ubicacion: '' },
+        { fase: 'FASE 02', codigo: 'TERRITORIO INEXPLORADO', titulo: 'Libertad de movimiento.',
+          texto: 'El itinerario contempla un periodo de exploración libre. Se autoriza expresamente la improvisación, los descubrimientos inesperados y cualquier desviación del protocolo que resulte de interés para los efectivos.',
+          imagen: 'asset:madrid', establecimiento: '', ubicacion: '' },
+        { fase: 'FASE 03', codigo: 'REFUGIO 17', clasificada: true,
+          mensaje: 'Desclasificación en campo. La localización será comunicada por el Director de Operaciones.' },
+        { fase: 'FASE 04', codigo: 'PROTOCOLO ÁGORA', clasificada: true,
+          mensaje: 'Información reservada. Su contenido será revelado durante el transcurso de la operación.' }
       ],
       despues: 'Improvisación autorizada.',
       // Anotación manuscrita al final del informe
@@ -853,6 +897,7 @@ const CONFIG = {
         { k: 'Aburrimiento', v: 'Bajo', n: 1 },
         { k: 'Pérdida de la noción del tiempo', v: 'Alto', n: 4 },
         { k: 'Prolongación de la operación', v: 'Probable', n: 3.4 },
+        { k: 'Desviaciones espontáneas del itinerario', v: 'Autorizadas', n: 3.8 },
         { k: 'Acercamiento diplomático', v: 'No descartable', n: 2.6 },
         { k: 'Conflicto de intereses del director', v: 'En investigación', n: 'scan', hot: true }
       ],
@@ -878,20 +923,35 @@ const CONFIG = {
         { k: 'Participantes', v: '2 efectivos. Identidades verificadas.' },
         { k: 'Protocolo de vestimenta', v: 'Casual arreglado. Se autoriza venir guapa, aunque no sea una cita.', ac: '(Cómo venir vestida)' }
       ],
+      inicio: '17:30',
+      // Fases del itinerario. clasificada: true → se muestra censurada, sin imagen ni detalles.
       itinerario: [
-        { hora: '17:30', codigo: 'PUNTO DE ENCUENTRO', titulo: 'Reunión de agentes.', texto: 'Coordinación inicial y preparación del dispositivo.', establecimiento: '', ubicacion: '', imagen: 'asset:encuentro_b' },
-        { hora: '18:00', codigo: 'PROYECTO LABERINTO', titulo: 'Operación de campo.', texto: 'Misión interactiva de cooperación, ingenio y resolución de enigmas.', establecimiento: '', ubicacion: '', imagen: 'asset:enigma' },
-        { hora: '20:30', codigo: 'ESTACIÓN ORION', titulo: 'Avituallamiento estratégico.', texto: 'Cena en un restaurante de ambiente envolvente y cocina creativa.', establecimiento: '', ubicacion: '', imagen: 'asset:orion' }
+        { fase: 'FASE 01', codigo: 'PROYECTO INFERNO', titulo: 'Descenso a los infiernos.',
+          texto: 'Los efectivos deberán adentrarse en los territorios más oscuros de la imaginación humana. Nueve círculos, criaturas imposibles y una única salida.',
+          imagen: 'asset:inferno', establecimiento: '', ubicacion: '' },
+        { fase: 'FASE 02', codigo: 'PROTOCOLO GLACIAL', titulo: 'Prueba de equilibrio.',
+          texto: 'El departamento ha considerado oportuno someter a ambos efectivos a una prueba de coordinación, equilibrio y supervivencia en condiciones poco habituales.',
+          anotacion: 'La integridad de la dignidad de los participantes no está garantizada.',
+          imagen: 'asset:glacial', establecimiento: '', ubicacion: '' },
+        { fase: 'FASE 03', codigo: 'PROYECTO UNDERGROUND', titulo: 'Fuera del radar.',
+          texto: 'Incursión en el lado menos conocido de la ciudad. Espacios alternativos, manifestaciones artísticas y localizaciones alejadas de los circuitos habituales.',
+          anotacion: 'Libertad de improvisación autorizada.',
+          imagen: 'asset:underground', establecimiento: '', ubicacion: '' },
+        { fase: 'FASE 04', codigo: 'PROYECTO UMBRA', clasificada: true,
+          mensaje: 'La localización permanece clasificada. Su acceso estará sujeto a instrucciones del Director de Operaciones.' },
+        { fase: 'FASE 05', codigo: 'ESTACIÓN ORION', clasificada: true,
+          mensaje: 'La información correspondiente a esta fase será desclasificada sobre el terreno.' }
       ],
       despues: 'Improvisación autorizada.',
       // Anotación manuscrita al final del informe
       notaFinal: { texto: 'Espero que estés a la altura de la misión.', firma: 'El Director' },
       riesgos: [
         { k: 'Aburrimiento', v: 'Bajo', n: 1 },
-        { k: 'Competitividad excesiva', v: 'Alta', n: 4, hot: true },
-        { k: 'Ataques de risa', v: 'Probables', n: 3.4 },
-        { k: 'Dignidad de los efectivos', v: 'No garantizada', n: 'scan', hot: true },
-        { k: 'Prolongación de la sobremesa', v: 'Probable', n: 3.4 }
+        { k: 'Pérdida de equilibrio y dignidad ministerial', v: 'Alta', n: 4, hot: true },
+        { k: 'Ataques de risa durante operaciones sensibles', v: 'Probables', n: 3.4 },
+        { k: 'Exposición a fenómenos de difícil explicación', v: 'No descartable', n: 2.6 },
+        { k: 'Desviaciones del protocolo por exceso de curiosidad', v: 'Probables', n: 3.4 },
+        { k: 'Dignidad de los efectivos', v: 'No garantizada', n: 'scan', hot: true }
       ],
       nota: 'El departamento declina toda responsabilidad sobre el ego del perdedor.',
       // Se muestra tras elegir el expediente y antes de autorizar.
@@ -1401,11 +1461,21 @@ function renderReport(){
   const datos = x.datos.map(d => `<div class="r"><dt>${esc(d.k)}</dt><dd>${d.censurado
       ? `<span class="redact" aria-label="censurado"></span><span class="tag">CENSURADO</span>`
       : esc(d.v) + (d.ac ? `<span class="ac">${esc(d.ac)}</span>` : '')}</dd></div>`).join('')
+    + (x.inicio ? `<div class="r"><dt>Inicio de la operación</dt><dd>${esc(x.inicio)} h<span class="ac">Punto de encuentro: lo comunicará el Director</span></dd></div>` : '')
     + `<div class="r"><dt>Disponibilidad</dt><dd>${esc(cap(datesText()))}<span class="ac">Franja ${esc(C.franja.toLowerCase())}</span></dd></div>`;
-  const stops = x.itinerario.map((p, i) => `${i ? '<div class="connector"></div>' : ''}<div class="stop">
+  const stops = x.itinerario.map((p, i) => (i ? '<div class="connector"></div>' : '') + (p.clasificada ? `<div class="stop cls">
+      <div class="cls-doc">
+        <div class="cls-top"><span class="cls-ph">${esc(p.fase)}</span><span class="cls-ref">${esc(x.codigo)} / F${i + 1} · ACCESO RESTRINGIDO</span></div>
+        <div class="cls-cn">${esc(p.codigo)}</div>
+        <div class="cls-ti">Contenido clasificado.</div>
+        <div class="cls-bars" aria-hidden="true">${[92, 78, 86, 54].map((w, j) => `<i style="--w:${w}%;--j:${j}"></i>`).join('')}</div>
+        <p class="cls-msg"><svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.4"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>${esc(p.mensaje)}</p>
+        <span class="cls-mark">Desclasificación en campo</span>
+        <span class="ink-stamp cls-stamp">${inkStamp(['ACCESO', 'RESTRINGIDO'], 240, 96, '#A4433D', true)}</span>
+      </div></div>` : `<div class="stop">
       <div class="img"><i style="background-image:${cssUrl(p.imagen)}"></i></div>
-      <div class="hr">${esc(p.hora)}</div>
-      <div class="tx"><div class="cn">${esc(p.codigo)}</div><div class="ti">${esc(p.titulo)}</div><div class="de">${esc(p.texto)}</div>${[p.establecimiento, p.ubicacion].filter(Boolean).length ? `<div class="pl">${[p.establecimiento, p.ubicacion].filter(Boolean).map(esc).join(' · ')}</div>` : ''}</div></div>`).join('');
+      <div class="hr">${esc(p.fase || p.hora || '')}</div>
+      <div class="tx"><div class="cn">${esc(p.codigo)}</div><div class="ti">${esc(p.titulo)}</div><div class="de">${esc(p.texto)}</div>${p.anotacion ? `<p class="anot">${esc(p.anotacion)}</p>` : ''}${[p.establecimiento, p.ubicacion].filter(Boolean).length ? `<div class="pl">${[p.establecimiento, p.ubicacion].filter(Boolean).map(esc).join(' · ')}</div>` : ''}</div></div>`)).join('');
   const risks = x.riesgos.map(r => { const scan = r.n === 'scan', p = scan ? 0 : ((r.n - 1) / 4 * 100);
     const ticks = [0, 25, 50, 75, 100].map(t => `<span class="tk" style="left:${t}%"></span>`).join('');
     return `<div class="risk${scan ? ' scan' : ''}${r.hot ? ' hot' : ''}" style="--p:${p}%"><div class="top"><span class="rl">${esc(r.k)}</span><span class="rv">${esc(r.v)}</span></div>
@@ -1419,7 +1489,7 @@ function renderReport(){
       <div class="ink-stamp r-stamp">${inkStamp(['DESCLASIFICADO', 'POR ORDEN MINISTERIAL'], 300, 112)}</div>
       <p class="r-sub">${esc(x.subtitulo)}</p>
       <section class="sec"><div class="sec-h"><i>I.</i><h3>Datos de la operación</h3></div><dl class="data">${datos}</dl></section>
-      <section class="sec"><div class="sec-h"><i>II.</i><h3>Itinerario provisional</h3></div><p class="fict">Ficticio · pendiente de confirmación</p>
+      <section class="sec"><div class="sec-h"><i>II.</i><h3>Fases de la operación</h3></div><p class="fict">Desclasificación parcial · ${x.itinerario.filter(p => p.clasificada).length} fases reservadas</p>
         ${stops}
         <div class="after"><div>${INF}</div><div class="k">DESPUÉS</div><p>${esc(x.despues)}</p></div></section>
       <section class="sec"><div class="sec-h"><i>III.</i><h3>Análisis de riesgos</h3></div>
@@ -1475,6 +1545,11 @@ function renderResolution(){
   $('#res').innerHTML = rows.map(([a, b, c], i) => `<div class="r" style="--i:${i}"><dt>${a}</dt><dd${c ? ` class="${c}"` : ''}>${b}</dd></div>`).join('');
   $('#preview').textContent = resolutionText();
   $('#changeMind').textContent = C.textos.cambioOpinion;
+  const fl = sortedDates(); let fecha;
+  if (S.none || !fl.length) fecha = 'el día de la operación';
+  else if (fl.length === 1) fecha = `el ${fl[0].diaSemana.toLowerCase()} ${fl[0].dia} de ${fl[0].mes}`;
+  else fecha = 'el día de la operación (' + fl.map(f => `${f.diaSemana.toLowerCase()} ${f.dia}`).join(' o ') + ` de ${fl[0].mes})`;
+  $('#finalCom').innerHTML = C.textos.comunicacionFinal.map(t => `<p>${esc(t.replace('{fecha}', fecha))}</p>`).join('') + `<p class="fc-sig">${esc(C.textos.comunicacionFirma)}</p>`;
   $('#btnTxS').textContent = C.whatsapp ? '(Enviarme tu elección por WhatsApp)' : '(Abrir WhatsApp y elegir el contacto)';
 }
 
