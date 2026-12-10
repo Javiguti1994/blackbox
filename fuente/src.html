@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07090B">
 <meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
 <title>BLACKBOX — Comunicación entrante</title>
 <style>
 /*__FONTS__*/
@@ -840,6 +841,7 @@ const CONFIG = {
         'Una vez autorizada una operación, el expediente alternativo se autodestruirá.',
         'El itinerario alternativo no podrá consultarse por los cauces ordinarios. Los extraordinarios tampoco se recomiendan.',
         'Autorizar una operación permite descubrir la propuesta. No obliga a llevarla a cabo.',
+        'La resolución quedará registrada en el archivo de la Dirección.',
         'La autorización ministerial habilita el acceso parcial al expediente seleccionado. Determinadas fases permanecerán clasificadas por motivos de seguridad operativa y serán comunicadas por el Director sobre el terreno.',
         'La Ministra podrá denegar la autorización sin necesidad de justificarse.'
       ],
@@ -877,8 +879,42 @@ const CONFIG = {
       codigo: 'ALFA-01', letra: 'ALFA', operacion: 'ÍTACA',
       categoria: 'Diplomacia bilateral',
       naturaleza: 'Cita',                       // aclaración visible: (Cita)
-      imagenes: { cabecera: 'asset:itaca_hero', cuero: 'asset:leather_a' },
+      imagenes: { cuero: 'asset:leather_a' },
       confirmacion: 'Señora Ministra, los servicios de inteligencia solicitan confirmar que la selección del expediente ALFA no se debe a un error administrativo.',
+      // Se muestra tras elegir el expediente y antes de autorizar (texto aprobado, no modificar).
+      personal: {
+        encabezado: 'COMUNICACIÓN PERSONAL · FUERA DE PROTOCOLO',
+        parrafos: ['Fuera de coñas. Una cita, tú y yo. Cita cita.', 'Que luego no te hagas la ojiplática si me entran ganas de comerte la boca.'],
+        firma: 'Javier.',
+        reanudacion: 'SE REANUDA EL PROTOCOLO OFICIAL'
+      }
+    },
+    B: {
+      codigo: 'BRAVO-02', letra: 'BRAVO', operacion: 'NÉMESIS',
+      categoria: 'Cooperación estratégica',
+      naturaleza: 'Plan entre amigos',
+      imagenes: { cuero: 'asset:leather_b' },
+      confirmacion: 'Señora Ministra, el expediente BRAVO se encuentra preparado para su desclasificación.',
+      // Se muestra tras elegir el expediente y antes de autorizar.
+      anotacion: {
+        encabezado: 'ANOTACIÓN AL EXPEDIENTE',
+        texto: 'Oficialmente, esto no es una cita. Que quede constancia en acta.',
+        nota: 'El protocolo de diversión se mantiene plenamente operativo.',
+        reanudacion: 'SE REANUDA EL PROTOCOLO OFICIAL'
+      }
+    }
+  }
+};
+</script>
+<script>/*__INFORMES_START__*/
+/* =====================================================================
+   INFORMES — contenido de cada expediente que solo se ve tras autorizar.
+   En la versión publicada este bloque NO viaja en la página: lo entrega
+   el servidor (carpeta api/) y únicamente para el expediente autorizado.
+   ===================================================================== */
+const INFORMES = {
+    A: {
+      cabecera: 'asset:itaca_hero',
       subtitulo: 'Informe operativo de carácter bilateral.',
       datos: [
         { k: 'Objetivo principal', v: 'Pasarlo bien.' },
@@ -916,20 +952,9 @@ const CONFIG = {
         { k: 'Conflicto de intereses del director', v: 'En investigación', n: 'scan', hot: true }
       ],
       nota: 'Evaluación orientativa. El analista presenta un posible conflicto de intereses.',
-      // Se muestra tras elegir el expediente y antes de autorizar (texto aprobado, no modificar).
-      personal: {
-        encabezado: 'COMUNICACIÓN PERSONAL · FUERA DE PROTOCOLO',
-        parrafos: ['Fuera de coñas. Una cita, tú y yo. Cita cita.', 'Que luego no te hagas la ojiplática si me entran ganas de comerte la boca.'],
-        firma: 'Javier.',
-        reanudacion: 'SE REANUDA EL PROTOCOLO OFICIAL'
-      }
     },
     B: {
-      codigo: 'BRAVO-02', letra: 'BRAVO', operacion: 'NÉMESIS',
-      categoria: 'Cooperación estratégica',
-      naturaleza: 'Plan entre amigos',
-      imagenes: { cabecera: 'asset:nemesis_hero', cuero: 'asset:leather_b' },
-      confirmacion: 'Señora Ministra, el expediente BRAVO se encuentra preparado para su desclasificación.',
+      cabecera: 'asset:nemesis_hero',
       subtitulo: 'Informe operativo de cooperación estratégica.',
       datos: [
         { k: 'Objetivo principal', v: 'Pasarlo bien.' },
@@ -970,17 +995,9 @@ const CONFIG = {
         { k: 'Dignidad de los efectivos', v: 'No garantizada', n: 'scan', hot: true }
       ],
       nota: 'El departamento declina toda responsabilidad sobre el ego del perdedor.',
-      // Se muestra tras elegir el expediente y antes de autorizar.
-      anotacion: {
-        encabezado: 'ANOTACIÓN AL EXPEDIENTE',
-        texto: 'Oficialmente, esto no es una cita. Que quede constancia en acta.',
-        nota: 'El protocolo de diversión se mantiene plenamente operativo.',
-        reanudacion: 'SE REANUDA EL PROTOCOLO OFICIAL'
-      }
     }
-  }
 };
-</script>
+/*__INFORMES_END__*/</script>
 <script>/*__ASSETS__*/</script>
 <script>
 /* =====================================================================
@@ -990,6 +1007,18 @@ const CONFIG = {
 'use strict';
 const $ = (s, r = document) => r.querySelector(s);
 const C = CONFIG, E = C.expedientes;
+// Modo publicado: los informes no viajan en la página; el servidor entrega solo el autorizado.
+// Modo local (copia de revisión): el bloque INFORMES va incluido y no se usa el servidor.
+const SERVER = typeof INFORMES === 'undefined';
+const TOKEN = new URLSearchParams(location.search).get('c') || '';
+const merge = (k, inf) => { if (inf && E[k]) E[k] = Object.assign({}, E[k], inf); };
+if (!SERVER) { merge('A', INFORMES.A); merge('B', INFORMES.B); }
+async function api(path, body){
+  const r = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), cache: 'no-store' } : { cache: 'no-store' });
+  const j = await r.json().catch(() => ({}));
+  if (!j.estado) throw new Error('http ' + r.status);
+  return j;
+}
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const T = ms => RM ? Math.min(ms, 120) : ms;
 const wait = ms => new Promise(r => setTimeout(r, T(ms)));
@@ -1147,10 +1176,15 @@ let s1t;
 ENTER.s1 = () => {
   const s = $('#s1'); s.classList.remove('go'); void s.offsetWidth; s.classList.add('go');
   $('#sigStatus').textContent = 'Estableciendo conexión segura…';
-  setTimeout(() => { $('#sigStatus').textContent = S.authorized ? 'Expediente autorizado localizado' : 'Conexión establecida'; snd.chime(); }, T(2300));
+  setTimeout(() => { if (S.blocked || !S.ready) return; $('#sigStatus').textContent = S.authorized ? 'Expediente autorizado localizado' : 'Conexión establecida'; snd.chime(); }, T(2300));
   clearTimeout(s1t); s1t = setTimeout(leaveS1, T(3300));
 };
-function leaveS1(){ clearTimeout(s1t); if (S.scene !== 's1') return; go(S.authorized ? 's9' : S.denied ? 'sx' : 's2', 'depth', { replace: true }); }
+function leaveS1(){
+  clearTimeout(s1t); if (S.scene !== 's1') return;
+  if (!S.ready) { S.wantLeave = true; return; }
+  if (S.blocked) { $('#sigStatus').textContent = S.blocked; return; }
+  go(S.authorized ? 's9' : S.denied ? 'sx' : 's2', 'depth', { replace: true });
+}
 $('#s1').addEventListener('click', leaveS1);
 
 /* ---------- 02 · comunicación cifrada ---------- */
@@ -1403,7 +1437,21 @@ function burn(slot, dur){
 }
 $('#btnAuth').addEventListener('click', async () => {
   if (!S.pre || S.busy) return; S.busy = true; buzz([16, 40, 16]);
-  const k = S.pre, o = k === 'A' ? 'B' : 'A';
+  let k = S.pre;
+  if (SERVER) {
+    // Registro único en el servidor: si ya existía una decisión, prevalece la registrada.
+    const fine = $('#authFine'); fine.textContent = 'Registrando la autorización…';
+    try {
+      const j = await api('/api/autorizar', { c: TOKEN, k, dates: [...S.dates], none: S.none, altDate: S.altDate });
+      if (j.estado !== 'autorizado' || !j.decision || !j.informe) throw new Error(j.estado);
+      adoptDecision(j.decision, j.informe); k = j.decision.k;
+    } catch(e) {
+      fine.textContent = 'No se ha podido registrar la autorización. Comprueba la conexión e inténtalo de nuevo.';
+      S.busy = false; return;
+    }
+    fine.textContent = C.textos.letraPequena;
+  }
+  const o = k === 'A' ? 'B' : 'A';
   S.authorized = k;
   store.set({ authorized: k, dates: [...S.dates], none: S.none, altDate: S.altDate, at: Date.now() });
   renderReport(); renderResolution();
@@ -1517,7 +1565,7 @@ function renderReport(){
     return `<div class="risk${scan ? ' scan' : ''}${r.hot ? ' hot' : ''}" style="--p:${p}%"><div class="top"><span class="rl">${esc(r.k)}</span><span class="rv">${esc(r.v)}</span></div>
       <div class="scale" aria-hidden="true">${ticks}<span class="fill"></span><span class="dot"></span></div></div>`; }).join('');
   sec.innerHTML = `
-    <div class="r-hero"><div class="ph" style="background-image:${cssUrl(x.imagenes.cabecera)}"></div>
+    <div class="r-hero"><div class="ph" style="background-image:${cssUrl(x.cabecera)}"></div>
       <div class="r-top"><span>BLACKBOX · ${x.codigo}</span><b>${esc(cap(C.textos.estados.autorizado.toLowerCase()))}</b></div>
       <div class="r-in"><p class="r-op">Operación</p><h2 class="r-name" aria-label="Operación ${esc(x.operacion)}">${name}</h2>
         <p class="r-cat">${esc(x.categoria)} <b>(${esc(x.naturaleza)})</b></p></div></div>
@@ -1615,7 +1663,34 @@ $('#hudEmb').innerHTML = emblem(); $('#hudRef').textContent = C.referencia;
 buildS1(); buildS2(); buildS3(); buildManual(); buildS4(); buildS6(); buildX();
 // Persistencia local (solo narrativa: no es una protección real; borrar los datos del navegador lo reinicia).
 const saved = store.get();
-if (saved && E[saved.authorized]) {
+function adoptDecision(d, inf){
+  S.dates = new Set((d.dates || []).filter(id => C.fechas.some(f => f.id === id)));
+  S.none = !!d.none; S.altDate = d.altDate || '';
+  merge(d.k, inf);
+}
+S.ready = !SERVER;
+if (SERVER) {
+  if (saved && saved.denied) S.denied = true;
+  (async () => {
+    if (!TOKEN) S.blocked = 'Canal no reconocido. Solicite el enlace al Director de Operaciones.';
+    else for (;;) {
+      try {
+        const j = await api('/api/estado?c=' + encodeURIComponent(TOKEN));
+        if (j.estado === 'invalido') S.blocked = 'Canal no reconocido. Solicite el enlace al Director de Operaciones.';
+        else if (j.estado === 'autorizado' && j.decision && j.informe) {
+          adoptDecision(j.decision, j.informe); S.authorized = j.decision.k; S.denied = false;
+          renderReport(); renderResolution();
+        }
+        break;
+      } catch(e) {
+        if (S.scene === 's1') $('#sigStatus').textContent = 'Sin conexión con el archivo. Reintentando…';
+        await new Promise(r => setTimeout(r, 2500));
+      }
+    }
+    S.ready = true;
+    if (S.wantLeave || S.blocked) leaveS1();
+  })();
+} else if (saved && E[saved.authorized] && E[saved.authorized].itinerario) {
   S.authorized = saved.authorized; S.none = !!saved.none; S.altDate = saved.altDate || '';
   (saved.dates || []).forEach(d => { if (C.fechas.some(f => f.id === d)) S.dates.add(d); });
   renderReport(); renderResolution();
@@ -1636,7 +1711,7 @@ addEventListener('popstate', e => {
   if (t === 's4' && S.scene !== 's4') resetArchive();
   if (t !== S.scene) go(t, 'back', { fromPop: true });
 });
-window.__BBX = { S, go, resolutionText };   // solo para pruebas
+window.__BBX = { S, go, resolutionText, SERVER };   // solo para pruebas
 go('s1');
 })();
 </script>
