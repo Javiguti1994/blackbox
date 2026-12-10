@@ -212,7 +212,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 @keyframes cardIn{from{opacity:0;translate:0 40px;filter:blur(6px)}}
 .card::before{content:"";position:absolute;inset:7px;border:1px solid rgba(22,25,27,.1);border-radius:2px;pointer-events:none}
 .card .wd{font-family:var(--serif);font-style:italic;font-size:10.5cqi;line-height:1}
-.card .num{font-family:var(--serif);font-size:48cqi;line-height:.82;letter-spacing:-.05em;margin:auto 0 6px -.04em}
+.card .num{font-family:var(--serif);font-size:72px;font-size:48cqi;line-height:.82;letter-spacing:-.05em;margin:auto 0 6px -.04em}
 .card .mo{font-size:7.6cqi;line-height:1.3;color:var(--ink-dim)}
 .card .fr{font-family:var(--mono);font-size:6cqi;letter-spacing:.03em;color:var(--ink-dim);margin-top:6px}
 .card[aria-checked="true"]{box-shadow:0 1px 1px rgba(0,0,0,.4),0 30px 50px -14px rgba(0,0,0,.9),0 0 0 1px rgba(197,173,129,.6),0 0 40px -6px rgba(197,173,129,.35)}
@@ -265,7 +265,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .foil{background:var(--gold);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 -1px 0 rgba(0,0,0,.6)) drop-shadow(0 1px 0 rgba(255,240,200,.1))}
 .f-code{font-family:var(--mono);font-size:5.6cqi;letter-spacing:.08em;margin-top:5cqi}
 .f-op{font-family:var(--serif);font-style:italic;font-size:7.6cqi;line-height:1;margin-top:6cqi;color:rgba(231,227,217,.75)}
-.f-name{font-family:var(--serif);font-size:16.5cqi;line-height:1.25;letter-spacing:-.01em;margin-top:-1cqi;padding:0 2cqi;white-space:nowrap}
+.f-name{font-family:var(--serif);font-size:26px;font-size:16.5cqi;line-height:1.25;letter-spacing:-.01em;margin-top:-1cqi;padding:0 2cqi;white-space:nowrap}
 .f-cat{font-size:6.6cqi;line-height:1.25;color:rgba(231,227,217,.72);margin-top:5cqi}
 .f-plain{font-size:7.4cqi;font-weight:600;color:var(--ivory);margin-top:1cqi}
 .f-label{position:absolute;left:12%;right:12%;bottom:8cqi;height:15cqi;background:var(--paper) var(--img-paper) center/220px;border-radius:1.5px;box-shadow:0 1px 2px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:4.8cqi;letter-spacing:.05em;color:var(--ink-dim)}
@@ -295,7 +295,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .p-t{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.05;text-align:center;margin:8px 0 26px}
 .checks{list-style:none;display:grid;gap:2px}
 .checks li{display:grid;grid-template-columns:18px 1fr auto;align-items:center;gap:12px;padding:9px 0;font-size:14.5px;line-height:1.35;color:var(--ivory);opacity:.18;transform:translateY(4px);transition:opacity .5s var(--out),transform .6s var(--out)}
-.checks li.run,.checks li.ok,.checks li.warn{opacity:1;transform:none}
+.checks li.run,.checks li.ok,.checks li.warn,.checks li.burnt{opacity:1;transform:none}
 .checks .ic{width:18px;height:18px}
 .checks .ic circle{fill:none;stroke:rgba(197,173,129,.35);stroke-width:1.2}
 .checks .ic path{fill:none;stroke:var(--champ);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:14;stroke-dashoffset:14;transition:stroke-dashoffset .5s var(--out)}
@@ -404,28 +404,73 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .r-close .emb{width:96px;margin:0 auto 14px;color:rgba(22,25,27,.32);filter:drop-shadow(0 1px 0 rgba(255,255,255,.8)) drop-shadow(0 -1px 0 rgba(0,0,0,.12))}
 .r-close .k{font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--ink-dim)}
 
-/* ===== 08 anexo ===== */
-#s8{background:radial-gradient(70% 50% at 50% 30%,rgba(90,30,28,.28),transparent 70%),#040505}
-#s8 .wrap{justify-content:center;max-width:460px}
-.priv{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:#E29186;margin-bottom:34px}
-.priv i{width:7px;height:7px;border-radius:50%;background:#E29186;box-shadow:0 0 14px #E29186;animation:pulse 1.4s ease-in-out infinite}
-.ann-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:var(--champ-dim)}
-.ann-t{font-family:var(--serif);font-weight:400;font-style:italic;font-size:32px;line-height:1.1;margin:6px 0 4px}
-.ann-from{font-size:14px;color:var(--ivory-dim);margin-bottom:34px}
-.ann-msg{font-family:var(--serif);font-size:clamp(26px,7.6vw,36px);line-height:1.3;letter-spacing:-.005em;margin-bottom:28px}
-.ann-msg .w{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(8px)}
-.ann-msg.go .w{animation:wIn .9s var(--out) forwards;animation-delay:calc(var(--i) * 75ms)}
-@keyframes wIn{to{opacity:1;filter:none;transform:none}}
-.ann-note{font-size:13px;line-height:1.55;font-style:italic;color:var(--ivory-faint);margin-bottom:40px;opacity:0;transition:opacity 1.2s}
-.ann-note.show{opacity:1}
-#annBtn{opacity:0;transform:translateY(10px);transition:opacity .9s,transform 1s var(--out);pointer-events:none}
-#annBtn.show{opacity:1;transform:none;pointer-events:auto}
-.interrupt{position:fixed;inset:0;z-index:46;pointer-events:none;opacity:0;background:radial-gradient(60% 40% at 50% 50%,rgba(164,67,61,.25),transparent 70%)}
-.interrupt.on{animation:intr 1.3s ease forwards}
-.interrupt::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:linear-gradient(90deg,transparent,rgba(240,160,150,.9),transparent);transform:scaleX(0)}
-.interrupt.on::after{animation:intLine 1.1s var(--out) forwards}
-@keyframes intr{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
-@keyframes intLine{0%{transform:scaleX(0)}50%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1) scaleY(20);opacity:0}}
+/* ===== firma, opción ninguna, manual ===== */
+.sig{font-family:var(--serif);font-style:italic;font-size:19px;line-height:1.35;margin-top:18px;text-align:right}
+.sig span{display:block;font-style:normal;font-family:var(--sans);font-size:12.5px;color:var(--ink-dim)}
+.none-opt{display:flex;align-items:center;gap:14px;width:100%;margin:6px 0 0;padding:14px 16px;border-radius:14px;color:var(--ivory);background:rgba(231,227,217,.04);transition:background .4s var(--out)}
+.none-opt .box{flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(231,227,217,.35);transition:box-shadow .3s,background .3s}
+.none-opt b{display:block;font-weight:500;font-size:15px}
+.none-opt small{display:block;font-size:12.5px;color:var(--ivory-faint)}
+.none-opt[aria-checked="true"]{background:rgba(197,173,129,.1)}
+.none-opt[aria-checked="true"] .box{background:var(--champ);box-shadow:inset 0 0 0 4px #1a1712}
+.manual{padding:30px 24px 28px}
+.active .manual{animation:slideSheet 1.3s .1s var(--out) both}
+.manual .lh{display:flex;align-items:center;gap:12px;padding-bottom:16px;margin-bottom:18px;border-bottom:1px solid rgba(22,25,27,.12)}
+.manual .lh svg{width:38px;height:38px;flex:none}
+.manual .lh b{display:block;font-family:var(--serif);font-weight:400;font-size:15.5px;line-height:1.2}
+.manual .lh span{font-size:12px;color:var(--ink-dim)}
+.m-stamp{position:absolute;right:14px;top:-16px;width:128px;transform:rotate(6deg);opacity:.86}
+.m-t{font-family:var(--serif);font-weight:400;font-size:32px;line-height:1.05;letter-spacing:-.015em}
+.m-a{font-size:13.5px;color:var(--ink-dim);margin-top:6px}
+.rules{list-style:none;counter-reset:r;margin-top:18px}
+.rules li{counter-increment:r;display:grid;grid-template-columns:26px 1fr;gap:10px;padding:11px 0;font-family:var(--serif);font-size:17px;line-height:1.42;background:linear-gradient(90deg,rgba(22,25,27,.12),rgba(22,25,27,.03)) 0 0/100% 1px no-repeat;opacity:0}
+.rules li::before{content:counter(r,upper-roman) ".";font-style:italic;font-size:14px;color:#8E3A34;padding-top:3px}
+.active .rules li{animation:rise .8s var(--out) forwards;animation-delay:calc(var(--i) * 80ms + .6s)}
+.m-c{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--ink-dim);margin-top:16px;text-align:right}
+
+/* ===== nota previa a la autorización ===== */
+.pnote{position:relative;margin:4px 0 0;padding:24px 22px 22px;transform:rotate(-.8deg)}
+.pnote.anot{transform:rotate(.6deg)}
+.pnote .ph{font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;color:#8E3A34;margin-bottom:14px}
+.pnote p.t{font-family:var(--serif);font-size:20px;line-height:1.42;margin-bottom:.6em}
+.pnote.anot p.t{font-style:italic}
+.pnote .by{font-family:var(--serif);font-style:italic;font-size:19px;text-align:right;margin-top:6px}
+.pnote .nt{font-size:13px;color:var(--ink-dim);margin-top:4px}
+.pnote .ink-stamp{position:absolute;right:-8px;top:-18px;width:74px;transform:rotate(12deg);opacity:.85}
+.resume{display:flex;align-items:center;gap:12px;margin:26px 0 6px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--champ-dim);text-align:center}
+.resume::before,.resume::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(197,173,129,.4),transparent)}
+.archive.confirm .auth .pnote{animation:noteIn 1s .55s var(--out) both}
+@keyframes noteIn{from{opacity:0;transform:translateY(20px) rotate(-3deg);filter:blur(6px)}}
+
+/* ===== destrucción del expediente alternativo ===== */
+.p-emb .e,.p-emb .halo,.p-emb svg{transition:opacity .5s var(--out)}
+.p-emb.away > *{opacity:0}
+.alt-doc{position:absolute;left:50%;top:calc(var(--st) + 40px);width:96px;height:132px;margin-left:-48px;border-radius:3px 7px 7px 3px;background:var(--leather) center/cover;
+  box-shadow:0 18px 30px -10px rgba(0,0,0,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;opacity:0;transform:scale(.9);pointer-events:none}
+.alt-doc b{font-family:var(--mono);font-weight:400;font-size:9px;letter-spacing:.08em}
+.alt-doc i{width:60%;height:5px;background:rgba(231,227,217,.75)}
+.alt-doc.show{animation:altIn .5s var(--out) forwards}
+.alt-doc.burn{animation:altBurn 1.2s var(--in) forwards}
+@keyframes altIn{to{opacity:1;transform:none}}
+@keyframes altBurn{0%{opacity:1;transform:none;filter:none}35%{opacity:1;filter:sepia(1) saturate(4) hue-rotate(-25deg) brightness(1.25);box-shadow:0 0 40px rgba(220,90,60,.6)}100%{opacity:0;transform:scale(.82) translateY(14px);filter:blur(12px) brightness(2.2)}}
+.checks li.burnt .st{color:#E07A66}
+.checks li.burnt .ic circle{stroke:#E07A66}
+.checks li.burnt .ic .ck{display:none}
+.checks li.burnt .ic .dash{display:block;stroke:#E07A66;stroke-dashoffset:0}
+
+/* ===== operación archivada ===== */
+#sx{background:radial-gradient(70% 45% at 50% 30%,rgba(30,70,78,.35),transparent 70%),#050607}
+#sx .wrap{justify-content:center;text-align:center;max-width:440px}
+.x-stamp{width:min(78vw,320px);margin:0 auto 30px;transform:rotate(-6deg);opacity:0}
+.x-stamp svg{filter:url(#ink) brightness(1.4)}
+.active .x-stamp{animation:stampSm .55s .9s var(--in) forwards}
+.x-t{font-family:var(--serif);font-weight:400;font-size:clamp(34px,10vw,46px);line-height:1.05;letter-spacing:-.015em;opacity:0}
+.active .x-t{animation:rise 1.1s 1.4s var(--out) forwards}
+.x-lines p{font-family:var(--serif);font-size:19px;line-height:1.5;color:var(--ivory-dim);margin-top:14px;opacity:0}
+.active .x-lines p{animation:rise 1.1s var(--out) forwards;animation-delay:calc(var(--i) * 250ms + 1.8s)}
+#sx .end{opacity:0}
+#sx.active .end{animation:show1 1s 2.6s forwards}
+@keyframes show1{to{opacity:1}}
 
 /* ===== 09 resolución ===== */
 #s9 .wrap{padding-top:calc(var(--st) + 70px)}
@@ -524,6 +569,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
         <div class="post" id="post"><div>
           <p class="intent">Intenciones del remitente: <span class="redact" aria-label="información censurada"></span><small>Información censurada</small></p>
           <p class="colab" id="colab"></p>
+          <p class="sig" id="letterSign"></p>
         </div></div>
       </article>
       <div class="grow"></div>
@@ -542,12 +588,31 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
       <p class="aside">(¿Qué días tienes libres?)</p>
       <p class="lede" id="s3lede"></p>
       <div class="cards" id="cards" role="group" aria-label="Fechas disponibles"></div>
-      <p class="fine" id="s3note" style="text-align:center"></p>
+      <button class="none-opt" id="noneOpt" type="button" role="checkbox" aria-checked="false"><span class="box" aria-hidden="true"></span><span><b id="noneT"></b><small id="noneA"></small></span></button>
       <div class="grow"></div>
       <div class="acts" style="margin-top:26px">
         <button class="btn" id="btnDates" type="button" disabled><span class="l">Confirmar disponibilidad</span><span class="a">(Continuar)</span></button>
         <p class="hint" id="dateHint">Toca una fecha o ambas</p>
         <button class="link" id="back3" type="button"><span class="l">Volver</span><span class="a">(Releer el mensaje)</span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03b · manual de operaciones -->
+  <section class="scene" id="sm" aria-label="Manual de operaciones">
+    <div class="wrap">
+      <article class="sheet manual">
+        <div class="ink-stamp m-stamp" id="manStamp"></div>
+        <header class="lh"><span id="manEmb"></span><div><b id="manDept"></b><span>Documento de lectura obligatoria</span></div></header>
+        <h2 class="m-t" id="manT"></h2>
+        <p class="m-a" id="manA"></p>
+        <ol class="rules" id="rules"></ol>
+        <p class="m-c" id="manC"></p>
+      </article>
+      <div class="grow"></div>
+      <div class="acts" style="margin-top:28px">
+        <button class="btn" id="btnManual" type="button"><span class="l">Acceder al archivo</span><span class="a">(Ver los expedientes)</span></button>
+        <button class="link" id="backM" type="button"><span class="l">Volver</span><span class="a">(Cambiar fechas)</span></button>
       </div>
     </div>
   </section>
@@ -569,10 +634,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
       <div class="desk" id="desk"></div>
       <div class="pick-foot"><button class="link" id="back4" type="button"><span class="l">Volver</span><span class="a">(Cambiar fechas)</span></button></div>
       <div class="auth" id="auth">
+        <div id="authNote"></div>
         <p class="c" id="authC"></p>
         <div class="acts">
           <button class="btn" id="btnAuth" type="button"><span class="l">Autorizar desclasificación</span><span class="a">(Aceptar y descubrir el plan)</span></button>
-          <button class="link" id="btnRecon" type="button"><span class="l">Reconsiderar expediente</span><span class="a">(Volver atrás)</span></button>
+          <button class="link" id="btnRecon" type="button"><span class="l">Reconsiderar expediente</span><span class="a">(Volver a los dos expedientes)</span></button>
+          <button class="link" id="btnDeny" type="button"><span class="l">Denegar autorización</span><span class="a">(Archivar sin abrir ninguno)</span></button>
         </div>
         <p class="fine" id="authFine"></p>
       </div>
@@ -584,6 +651,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
     <div class="sweep-light"></div>
     <div class="wrap">
       <div class="p-emb" id="pEmb"></div>
+      <div class="alt-doc" id="altDoc" aria-hidden="true"></div>
       <p class="eyebrow p-k">Protocolo BLACKBOX · Nivel 04</p>
       <h2 class="p-t">Descifrando expediente</h2>
       <ul class="checks" id="checks" aria-live="polite"></ul>
@@ -593,16 +661,18 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
   <!-- 07 · informe -->
   <section class="scene" id="s7" aria-label="Informe operativo"></section>
 
-  <!-- 08 · anexo -->
-  <section class="scene" id="s8" aria-label="Comunicación personal">
+  <!-- 08 · operación archivada -->
+  <section class="scene" id="sx" aria-label="Operación archivada">
     <div class="wrap">
-      <p class="priv"><i></i>Transmisión privada · canal no oficial</p>
-      <p class="ann-k">COMUNICACIÓN NO PROGRAMADA</p>
-      <h2 class="ann-t">Anexo reservado</h2>
-      <p class="ann-from" id="annFrom"></p>
-      <p class="ann-msg" id="annMsg"></p>
-      <p class="ann-note" id="annNote"></p>
-      <div id="annBtn"><button class="btn" id="btnAnn" type="button"><span class="l">Cerrar anexo</span><span class="a">(Ver la resolución)</span></button></div>
+      <div class="ink-stamp x-stamp" id="xStamp"></div>
+      <h2 class="x-t" id="xT"></h2>
+      <div class="x-lines" id="xLines"></div>
+      <p class="end">FIN DE LA TRANSMISIÓN</p>
+      <div class="grow"></div>
+      <div class="acts" style="margin-top:34px">
+        <button class="link" id="btnXwa" type="button"><span class="l">Comunicar al Director</span><span class="a">(Enviar por WhatsApp, si quieres)</span></button>
+        <button class="link" id="btnXback" type="button"><span class="l">Volver al archivo</span><span class="a">(Reconsiderar)</span></button>
+      </div>
     </div>
   </section>
 
@@ -629,8 +699,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 
   <div class="bigstamp ink-stamp" id="bigStamp" aria-hidden="true"></div>
   <div class="inkbloom" id="inkBloom" aria-hidden="true"></div>
-  <div class="interrupt" id="interrupt" aria-hidden="true"></div>
-  <div class="tx-fx" id="txfx" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="tx-fx" id="txfx" aria-hidden="true"><span></span><span></span><span></span></div>
 </div>
 <div class="grain"></div>
 
@@ -648,8 +717,11 @@ const CONFIG = {
   remitente: 'Director de Operaciones',
   clasificacion: 'Alto secreto',
 
-  // Número de WhatsApp del organizador: formato internacional, solo dígitos (ej. '34600111222').
-  // Si se deja vacío, WhatsApp se abre para elegir contacto y se ofrece copiar la resolución.
+  firmante: 'Javier',
+
+  // ▶▶ NÚMERO DE WHATSAPP DEL DIRECTOR — RELLENAR ANTES DE PUBLICAR ◀◀
+  // Formato internacional, solo dígitos, sin '+' ni espacios. Ejemplo: '34600111222'.
+  // Si se deja vacío, WhatsApp se abre para que ella elija el contacto.
   whatsapp: '',
 
   fechas: [
@@ -668,19 +740,38 @@ const CONFIG = {
       'El departamento financiero manifiesta ciertas reservas.'
     ],
     colaboracion: 'Se requiere su colaboración para continuar.',
+    firma: ['Javier.', 'Director de Operaciones.'],
     ventanas: 'Los servicios de inteligencia han identificado dos posibles ventanas operativas.',
-    sinFechas: 'Si ninguna fecha te encaja, puedes cerrar esta página: no se registra nada.',
+    ninguna: { titulo: 'Ninguna me encaja', aclaracion: '(No tengo libre ninguno de los dos días)', resolucion: 'ninguna de las fechas propuestas' },
+    manual: {
+      titulo: 'Manual de operaciones',
+      aclaracion: '(Cómo funciona esto)',
+      reglas: [
+        'Existen dos operaciones posibles, cada una con un plan diferente.',
+        'Los detalles de ambas permanecen clasificados hasta nueva orden.',
+        'La Ministra podrá examinar la naturaleza de cada operación antes de autorizarla.',
+        'Una vez autorizada una operación, el expediente alternativo se autodestruirá.',
+        'El itinerario alternativo no podrá consultarse por los cauces ordinarios. Los extraordinarios tampoco se recomiendan.',
+        'Autorizar una operación permite descubrir la propuesta. No obliga a llevarla a cabo.',
+        'La Ministra podrá denegar la autorización sin necesidad de justificarse.'
+      ],
+      cierre: 'Lectura obligatoria. No habrá examen.'
+    },
     archivo: 'Se han localizado dos expedientes compatibles con su disponibilidad ministerial. Solo se autoriza la desclasificación de uno de ellos.',
     alternativo: 'Una vez abierto, el expediente alternativo permanecerá clasificado.',
-    letraPequena: 'Autorizar solo significa descubrir la propuesta. No implica ningún compromiso y puedes cambiar de opinión.',
+    letraPequena: 'Autorizar solo significa descubrir la propuesta. No compromete a nada más y puedes cambiar de opinión.',
     comprobaciones: [
       { t: 'Verificando autorización ministerial', s: 'OK' },
-      { t: 'Estableciendo canal cifrado', s: 'OK' },
       { t: 'Descifrando coordenadas', s: 'OK' },
-      { t: 'Validando recursos operativos', s: 'OK' },
-      { t: 'Investigando intereses personales del director', s: 'INCONCLUSO', pausa: true },
-      { t: 'Bloqueando expediente alternativo', s: 'OK' }
-    ]
+      { t: 'Conflicto de intereses del Director', s: 'INCONCLUSO', pausa: true },
+      { t: 'Destruyendo expediente alternativo', s: 'DESTRUIDO', destruir: true },
+      { t: 'Acceso revocado', s: 'OK' }
+    ],
+    archivada: {
+      titulo: 'Operación archivada',
+      lineas: ['Los expedientes permanecerán clasificados por tiempo indefinido.', 'Las relaciones diplomáticas permanecen intactas.'],
+      mensaje: 'BLACKBOX // COMUNICACIÓN OFICIAL\nOperación archivada.\nLas relaciones diplomáticas permanecen intactas.'
+    }
   },
 
   expedientes: {
@@ -711,9 +802,12 @@ const CONFIG = {
         { k: 'Conflicto de intereses del director', v: 'En investigación', n: 'scan', hot: true }
       ],
       nota: 'Evaluación orientativa. El analista presenta un posible conflicto de intereses.',
-      anexo: {
-        mensaje: 'Pero es una cita cita, eh. Que luego no te hagas la loca si me entran ganas de comerte la boca.',
-        nota: 'Mensaje emitido a título personal. No representa necesariamente la posición oficial del departamento.'
+      // Se muestra tras elegir el expediente y antes de autorizar (texto aprobado, no modificar).
+      personal: {
+        encabezado: 'COMUNICACIÓN PERSONAL · FUERA DE PROTOCOLO',
+        parrafos: ['Fuera de coñas. Una cita, tú y yo. Cita cita.', 'Que luego no te hagas la ojiplática si me entran ganas de comerte la boca.'],
+        firma: 'Javier.',
+        reanudacion: 'SE REANUDA EL PROTOCOLO OFICIAL'
       }
     },
     B: {
@@ -743,9 +837,12 @@ const CONFIG = {
         { k: 'Prolongación de la sobremesa', v: 'Probable', n: 3.4 }
       ],
       nota: 'El departamento declina toda responsabilidad sobre el ego del perdedor.',
-      anexo: {
-        mensaje: 'Oficialmente, esto no es una cita. Que quede constancia en acta.',
-        nota: 'El protocolo de diversión se mantiene plenamente operativo.'
+      // Se muestra tras elegir el expediente y antes de autorizar.
+      anotacion: {
+        encabezado: 'ANOTACIÓN AL EXPEDIENTE',
+        texto: 'Oficialmente, esto no es una cita. Que quede constancia en acta.',
+        nota: 'El protocolo de diversión se mantiene plenamente operativo.',
+        reanudacion: 'SE REANUDA EL PROTOCOLO OFICIAL'
       }
     }
   }
@@ -768,7 +865,7 @@ const img = v => (typeof v === 'string' && v.startsWith('asset:')) ? (window.ASS
 const cssUrl = v => `url('${img(v)}')`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-const S = { scene: null, dates: new Set(), pre: null, authorized: null, busy: false, annexSeen: false };
+const S = { scene: null, dates: new Set(), none: false, pre: null, authorized: null, denied: false, busy: false };
 const store = {
   get(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch(e){ return null; } },
   set(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} },
@@ -783,6 +880,7 @@ document.documentElement.style.setProperty('--img-desk', cssUrl(C.imagenes.escri
 const snd = { on:false, ctx:null,
   tone(f=880, d=.08, type='sine', g=.035){ if(!this.on) return; try{
     this.ctx = this.ctx || new (window.AudioContext||window.webkitAudioContext)();
+    if (this.ctx.state === 'suspended') this.ctx.resume();
     const o=this.ctx.createOscillator(), a=this.ctx.createGain(), t=this.ctx.currentTime;
     o.type=type; o.frequency.setValueAtTime(f,t); a.gain.setValueAtTime(0,t); a.gain.linearRampToValueAtTime(g,t+.01); a.gain.exponentialRampToValueAtTime(.0001,t+d);
     o.connect(a).connect(this.ctx.destination); o.start(t); o.stop(t+d+.03);}catch(e){} },
@@ -853,7 +951,7 @@ const INF = `<svg viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-w
 /* ---------- utilidades ---------- */
 const sortedDates = () => C.fechas.filter(f => S.dates.has(f.id));
 function datesText(list = sortedDates()){
-  if (!list.length) return '';
+  if (S.none || !list.length) return C.textos.ninguna.resolucion;
   if (list.length === 1) { const f = list[0]; return `${f.diaSemana.toLowerCase()} ${f.dia} de ${f.mes} de ${f.anio}`; }
   if (list.every(f => f.mes === list[0].mes && f.anio === list[0].anio)) {
     const p = list.map(f => `${f.diaSemana.toLowerCase()} ${f.dia}`);
@@ -866,9 +964,10 @@ const resolutionText = () => `BLACKBOX // COMUNICACIÓN OFICIAL\nExpediente auto
 
 /* ---------- navegación ---------- */
 const ENTER = {};
-function go(id, fx = 'depth'){
+function go(id, fx = 'depth', opt = {}){
   const next = $('#' + id), prev = S.scene ? $('#' + S.scene) : null;
   if (prev === next) return;
+  if (!opt.fromPop) { try { history[(!prev || opt.replace) ? 'replaceState' : 'pushState']({ bbx: id }, ''); } catch(e){} }
   if (prev) {
     prev.classList.remove('active'); prev.classList.add('leaving', 't-out-' + fx);
     setTimeout(() => prev.classList.remove('leaving', 't-out-' + fx), T(fx === 'dim' ? 1150 : 950));
@@ -901,7 +1000,7 @@ ENTER.s1 = () => {
   setTimeout(() => { $('#sigStatus').textContent = S.authorized ? 'Expediente autorizado localizado' : 'Conexión establecida'; snd.chime(); }, T(2300));
   clearTimeout(s1t); s1t = setTimeout(leaveS1, T(3300));
 };
-function leaveS1(){ clearTimeout(s1t); if (S.scene !== 's1') return; go(S.authorized ? 's9' : 's2', 'depth'); }
+function leaveS1(){ clearTimeout(s1t); if (S.scene !== 's1') return; go(S.authorized ? 's9' : S.denied ? 'sx' : 's2', 'depth', { replace: true }); }
 $('#s1').addEventListener('click', leaveS1);
 
 /* ---------- 02 · comunicación cifrada ---------- */
@@ -918,6 +1017,7 @@ function buildS2(){
     .map(([k, v, c]) => `<dt>${k}</dt><dd${c ? ` class="${c}"` : ''}>${esc(v)}</dd>`).join('');
   $('#plain').innerHTML = C.textos.mensaje.map(p => `<p>${esc(p)}</p>`).join('');
   $('#colab').textContent = C.textos.colaboracion;
+  const fm = C.textos.firma; $('#letterSign').innerHTML = esc(fm[0]) + (fm[1] ? `<span>${esc(fm[1])}</span>` : '');
   $('#cipher').textContent = [...plainText].map(c => /\s/.test(c) ? c : rnd()).join('');
 }
 ENTER.s2 = () => {
@@ -957,7 +1057,12 @@ $('#btnCont').addEventListener('click', () => go('s3', 'rise'));
 /* ---------- 03 · disponibilidad ---------- */
 function buildS3(){
   $('#s3lede').textContent = C.textos.ventanas;
-  $('#s3note').textContent = C.textos.sinFechas;
+  $('#noneT').textContent = C.textos.ninguna.titulo; $('#noneA').textContent = C.textos.ninguna.aclaracion;
+  $('#noneOpt').addEventListener('click', () => {
+    S.none = !S.none; $('#noneOpt').setAttribute('aria-checked', S.none);
+    if (S.none) { S.dates.clear(); document.querySelectorAll('#cards .card[aria-checked="true"]').forEach(b => { b.classList.add('unseal'); b.setAttribute('aria-checked', 'false'); }); }
+    snd.tone(500, .08, 'sine', .02); syncDates();
+  });
   $('#cards').innerHTML = C.fechas.map((f, i) => `
     <button class="card" type="button" role="checkbox" aria-checked="false" data-id="${f.id}" aria-label="${f.diaSemana} ${f.dia} de ${f.mes} de ${f.anio}, ${C.franja.toLowerCase()}">
       <span class="wd">${f.diaSemana}</span>
@@ -970,6 +1075,7 @@ function buildS3(){
     const b = e.target.closest('.card'); if (!b) return;
     const id = b.dataset.id, on = !S.dates.has(id);
     on ? S.dates.add(id) : S.dates.delete(id);
+    if (on && S.none) { S.none = false; $('#noneOpt').setAttribute('aria-checked', 'false'); }
     b.classList.toggle('unseal', !on);
     b.setAttribute('aria-checked', on);
     if (on) setTimeout(() => { snd.thud(); buzz(22); }, T(420)); else snd.tone(500, .08, 'sine', .02);
@@ -978,10 +1084,23 @@ function buildS3(){
 }
 function syncDates(){
   const n = S.dates.size;
-  $('#btnDates').disabled = !n;
-  $('#dateHint').textContent = n ? (n === 2 ? 'Ambas fechas validadas' : '1 fecha validada') : 'Toca una fecha o ambas';
+  $('#btnDates').disabled = !n && !S.none;
+  $('#dateHint').textContent = S.none ? 'Sin fecha por ahora: queda anotado' : n ? (n === 2 ? 'Ambas fechas validadas' : '1 fecha validada') : 'Toca una fecha, ambas o ninguna';
 }
-$('#btnDates').addEventListener('click', () => { if (!S.dates.size) return; resetArchive(true); go('s4', 'rise'); });
+$('#btnDates').addEventListener('click', () => { if (!S.dates.size && !S.none) return; go('sm', 'rise'); });
+
+/* ---------- 03b · manual de operaciones ---------- */
+function buildManual(){
+  const m = C.textos.manual;
+  $('#manEmb').innerHTML = emblem('ink'); $('#manEmb').style.color = 'rgba(22,25,27,.55)';
+  $('#manDept').textContent = C.departamento;
+  $('#manStamp').innerHTML = inkStamp(['CONFIDENCIAL'], 260, 70);
+  $('#manT').textContent = m.titulo; $('#manA').textContent = m.aclaracion;
+  $('#rules').innerHTML = m.reglas.map((r, i) => `<li style="--i:${i}">${esc(r)}</li>`).join('');
+  $('#manC').textContent = m.cierre;
+}
+$('#btnManual').addEventListener('click', () => { resetArchive(); go('s4', 'rise'); });
+$('#backM').addEventListener('click', () => go('s3', 'back'));
 $('#back3').addEventListener('click', () => go('s2', 'back'));
 
 /* ---------- 04/05 · archivo y autorización ---------- */
@@ -1029,7 +1148,7 @@ function choose(k){
   S.pre = k; buzz(10); snd.tone(420, .2, 'sine', .04);
   const desk = $('#desk'), slot = desk.querySelector(`.slot[data-k="${k}"]`), other = desk.querySelector(`.slot:not([data-k="${k}"])`);
   const dr = desk.getBoundingClientRect(), r = slot.getBoundingClientRect();
-  const s = Math.min(1.62, Math.min(innerWidth * .66, 330) / slot.offsetWidth);
+  const s = Math.min(1.5, Math.min(innerWidth * .58, 300) / slot.offsetWidth);
   const dx = (dr.left + dr.width / 2) - (r.left + r.width / 2);
   const startH = desk.offsetHeight;
   desk.style.height = startH + 'px';
@@ -1040,9 +1159,19 @@ function choose(k){
     other.style.transform = `translate3d(${k === 'A' ? 70 : -70}vw, 40px, 0) rotate(${k === 'A' ? 18 : -18}deg) scale(.9)`;
   });
   $('#authQ').textContent = E[k].confirmacion;
+  $('#authNote').innerHTML = noteHTML(E[k]);
   $('#archive').classList.add('confirm');
 }
-$('#btnRecon').addEventListener('click', () => {
+function noteHTML(x){
+  if (x.personal) { const p = x.personal;
+    return `<article class="sheet pnote"><p class="ph">${esc(p.encabezado)}</p>${p.parrafos.map(t => `<p class="t">${esc(t)}</p>`).join('')}<p class="by">${esc(p.firma)}</p></article>
+      <p class="resume">${esc(p.reanudacion)}</p>`; }
+  if (x.anotacion) { const a = x.anotacion;
+    return `<article class="sheet pnote anot"><span class="ink-stamp">${roundInk('BLACKBOX · ACTA · ', 'Acta')}</span><p class="ph">${esc(a.encabezado)}</p><p class="t">${esc(a.texto)}</p>${a.nota ? `<p class="nt">${esc(a.nota)}</p>` : ''}</article>
+      <p class="resume">${esc(a.reanudacion)}</p>`; }
+  return '';
+}
+function reconsider(){
   snd.tone(330, .2, 'sine', .03);
   const desk = $('#desk');
   desk.style.height = desk.offsetHeight + 'px';
@@ -1051,19 +1180,27 @@ $('#btnRecon').addEventListener('click', () => {
   requestAnimationFrame(() => { desk.style.height = ''; });
   S.pre = null;
   $('#s4').scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+}
+$('#btnRecon').addEventListener('click', reconsider);
+$('#back4').addEventListener('click', () => go('sm', 'back'));
+$('#btnDeny').addEventListener('click', () => {
+  if (S.busy) return;
+  S.denied = true; S.pre = null;
+  store.set({ denied: true, at: Date.now() });
+  buzz(12); snd.tone(260, .4, 'sine', .03);
+  go('sx', 'dim');
 });
-$('#back4').addEventListener('click', () => go('s3', 'back'));
 $('#btnAuth').addEventListener('click', async () => {
   if (!S.pre || S.busy) return; S.busy = true; buzz([16, 40, 16]);
   S.authorized = S.pre;
-  store.set({ authorized: S.authorized, dates: [...S.dates], at: Date.now() });
+  store.set({ authorized: S.authorized, dates: [...S.dates], none: S.none, at: Date.now() });
   renderReport(); renderResolution();
   const slot = $(`#desk .slot[data-k="${S.pre}"]`);
   slot.classList.add('open'); snd.tone(220, .5, 'sine', .04);
   $('#s4').scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
   await wait(1000);
   S.busy = false;
-  go('s6', 'zoom');
+  go('s6', 'zoom', { replace: true });
 });
 
 /* ---------- 06 · protocolo ---------- */
@@ -1071,6 +1208,7 @@ function buildS6(){
   $('#pEmb').innerHTML = `<span class="halo"></span>
     <svg class="r1" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="none" stroke="#C5AD81" stroke-width=".5" stroke-dasharray="1 3" opacity=".7"/><circle cx="50" cy="50" r="48" fill="none" stroke="#E7D7AE" stroke-width="1" stroke-dasharray="30 272" stroke-linecap="round"/></svg>
     <span class="e">${emblem()}</span>`;
+  const alt = $('#altDoc'); alt.innerHTML = '<b class="foil"></b><i></i><i style="width:44%"></i>';
   $('#bigStamp').innerHTML = inkStamp(['DESCLASIFICADO', 'POR ORDEN MINISTERIAL'], 340, 128);
 }
 const ICON = `<svg class="ic" viewBox="0 0 18 18"><circle cx="9" cy="9" r="8"/><path class="ck" d="M5.2 9.3l2.4 2.3 5-5.1"/><path class="dash" d="M5.5 9h7"/></svg>`;
@@ -1084,8 +1222,15 @@ ENTER.s6 = async () => {
     const li = ul.children[i], c = list[i], st = li.querySelector('.st');
     li.classList.add('run');
     if (c.pausa) { await wait(380); st.textContent = 'analizando'; await wait(520); st.textContent = 'analizando…'; await wait(520); }
+    else if (c.destruir) {
+      const alt = $('#altDoc'), other = S.authorized === 'A' ? 'B' : 'A';
+      alt.style.setProperty('--leather', cssUrl(E[other].imagenes.cuero)); alt.querySelector('b').textContent = E[other].codigo;
+      $('#pEmb').classList.add('away'); alt.className = 'alt-doc show'; await wait(650);
+      alt.className = 'alt-doc show burn'; snd.tone(120, .9, 'sawtooth', .02); buzz([10, 30, 10]); await wait(1100);
+      alt.className = 'alt-doc'; $('#pEmb').classList.remove('away');
+    }
     else await wait(300);
-    li.classList.remove('run'); li.classList.add(c.s === 'OK' ? 'ok' : 'warn'); st.textContent = c.s;
+    li.classList.remove('run'); li.classList.add(c.s === 'OK' ? 'ok' : c.destruir ? 'burnt' : 'warn'); st.textContent = c.s;
     snd.tone(c.s === 'OK' ? 1500 : 260, .1, 'sine', .025);
     if (c.s !== 'OK') await wait(380);
   }
@@ -1095,7 +1240,7 @@ ENTER.s6 = async () => {
   setTimeout(() => { snd.thud(); buzz(50); bl.classList.add('on'); const sc = $('#s6 .wrap'); sc.classList.add('stamped'); sc.classList.remove('tremor'); void sc.offsetWidth; sc.classList.add('tremor'); }, T(390));
   await wait(1500);
   bs.style.transition = 'opacity .6s, filter .6s'; bs.style.opacity = '0'; bs.style.filter = 'blur(6px)';
-  go('s7', 'light');
+  go('s7', 'light', { replace: true });
   setTimeout(() => { bs.classList.remove('hit'); bs.style.cssText = ''; }, 900);
   S.busy = false;
 };
@@ -1138,7 +1283,7 @@ function renderReport(){
       <div class="r-close"><div class="emb">${emblem('ink')}</div><p class="k">${C.remitente} · ${C.referencia}</p></div>
       <button class="btn ink" id="btnRep" type="button"><span class="l">Cerrar informe</span><span class="a">(Continuar)</span></button>
     </div></div>`;
-  $('#btnRep').addEventListener('click', () => S.annexSeen ? go('s9', 'depth') : toAnnex());
+  $('#btnRep').addEventListener('click', () => go('s9', 'depth'));
 }
 let io;
 ENTER.s7 = () => {
@@ -1149,27 +1294,22 @@ ENTER.s7 = () => {
   sec.querySelectorAll('.stop, .risk, .after').forEach(el => { el.classList.remove('vis'); io.observe(el); });
 };
 
-/* ---------- 08 · anexo ---------- */
-function toAnnex(){
-  const it = $('#interrupt'); it.classList.remove('on'); void it.offsetWidth;
-  setTimeout(() => { it.classList.add('on'); snd.tone(196, .6, 'sine', .04); buzz([8, 40, 8]); }, T(500));
-  go('s8', 'dim');
+/* ---------- 08 · operación archivada ---------- */
+function buildX(){
+  const x = C.textos.archivada;
+  $('#xStamp').innerHTML = inkStamp(['OPERACIÓN ARCHIVADA'], 320, 72);
+  $('#xT').textContent = x.titulo;
+  $('#xLines').innerHTML = x.lineas.map((l, i) => `<p style="--i:${i}">${esc(l)}</p>`).join('');
 }
-ENTER.s8 = () => {
-  const x = E[S.authorized];
-  $('#annFrom').textContent = 'Remitente: ' + C.remitente + '.';
-  const m = $('#annMsg'); m.classList.remove('go');
-  m.innerHTML = x.anexo.mensaje.split(' ').map((w, i) => `<span class="w" style="--i:${i}">${esc(w)}</span>`).join(' ');
-  m.setAttribute('aria-label', x.anexo.mensaje);
-  const n = $('#annNote'); n.textContent = x.anexo.nota; n.classList.remove('show');
-  const b = $('#annBtn'); b.classList.remove('show');
-  const words = x.anexo.mensaje.split(' ').length;
-  setTimeout(() => m.classList.add('go'), T(1500));
-  setTimeout(() => n.classList.add('show'), T(1500 + words * 75 + 700));
-  setTimeout(() => b.classList.add('show'), T(1500 + words * 75 + 1100));
-  S.annexSeen = true;
-};
-$('#btnAnn').addEventListener('click', () => go('s9', 'rise'));
+function openWA(text){
+  const n = String(C.whatsapp || '').replace(/\D/g, ''), t = encodeURIComponent(text);
+  const url = n ? `https://wa.me/${n}?text=${t}` : `https://wa.me/?text=${t}`;
+  const w = window.open(url, '_blank');
+  if (!w) location.href = url; else { try { w.opener = null; } catch(e){} }
+  return url;
+}
+$('#btnXwa').addEventListener('click', () => openWA(C.textos.archivada.mensaje));
+$('#btnXback').addEventListener('click', () => { S.denied = false; store.del(); resetArchive(); go('s4', 'back'); });
 
 /* ---------- 09 · resolución ---------- */
 function renderResolution(){
@@ -1188,16 +1328,14 @@ function renderResolution(){
   $('#preview').textContent = resolutionText();
   $('#btnTxS').textContent = C.whatsapp ? '(Enviarme tu elección por WhatsApp)' : '(Abrir WhatsApp y elegir el contacto)';
 }
-const waURL = () => { const t = encodeURIComponent(resolutionText()), n = String(C.whatsapp || '').replace(/\D/g, '');
-  return n ? `https://wa.me/${n}?text=${t}` : `https://wa.me/?text=${t}`; };
+
 $('#btnTx').addEventListener('click', e => {
   buzz(16); snd.chime();
   const fx = $('#txfx'), r = e.currentTarget.getBoundingClientRect();
   fx.style.setProperty('--y', (r.top + r.height / 2) + 'px'); fx.classList.remove('on'); void fx.offsetWidth; fx.classList.add('on');
   const sh = $('#resSheet'); sh.classList.remove('sent'); void sh.offsetWidth; sh.classList.add('sent');
   setTimeout(() => fx.classList.remove('on'), 1800);
-  const url = waURL(), w = window.open(url, '_blank', 'noopener');
-  if (!w) location.href = url;
+  openWA(resolutionText());
   $('#txStatus').textContent = C.whatsapp
     ? 'WhatsApp se ha abierto con el mensaje preparado. La transmisión se completa cuando pulses enviar allí.'
     : 'WhatsApp se ha abierto con el mensaje preparado. Elige el contacto del Director y pulsa enviar.';
@@ -1213,14 +1351,31 @@ $('#btnReview').addEventListener('click', () => go('s7', 'light'));
 
 /* ---------- arranque ---------- */
 $('#hudEmb').innerHTML = emblem(); $('#hudRef').textContent = C.referencia;
-buildS1(); buildS2(); buildS3(); buildS4(); buildS6();
+buildS1(); buildS2(); buildS3(); buildManual(); buildS4(); buildS6(); buildX();
+// Persistencia local (solo narrativa: no es una protección real; borrar los datos del navegador lo reinicia).
 const saved = store.get();
 if (saved && E[saved.authorized]) {
-  S.authorized = saved.authorized; S.annexSeen = true;
+  S.authorized = saved.authorized; S.none = !!saved.none;
   (saved.dates || []).forEach(d => { if (C.fechas.some(f => f.id === d)) S.dates.add(d); });
   renderReport(); renderResolution();
-}
-window.__BBX = { S, go, resolutionText, waURL };   // solo para pruebas
+} else if (saved && saved.denied) S.denied = true;
+
+// Botón / gesto «atrás» del navegador: se mueve entre escenas sin salir de la experiencia
+// y sin volver a pantallas que ya no corresponden (protocolo, expediente alternativo).
+addEventListener('popstate', e => {
+  const want = e.state && e.state.bbx;
+  if (S.busy || !want) { try { history.pushState({ bbx: S.scene }, ''); } catch(err){} return; }
+  if (S.scene === 's4' && S.pre && !S.authorized) { reconsider(); try { history.pushState({ bbx: 's4' }, ''); } catch(err){} return; }
+  const pre = ['s2', 's3', 'sm', 's4'];
+  let t = want;
+  if (S.authorized && (pre.includes(t) || t === 's6' || t === 's1' || t === 'sx')) t = 's9';
+  else if (!S.authorized && ['s6', 's7', 's9'].includes(t)) t = 's4';
+  if (S.denied && pre.includes(t)) t = 'sx';
+  if (t !== want) { try { history.replaceState({ bbx: t }, ''); } catch(err){} }
+  if (t === 's4' && S.scene !== 's4') resetArchive();
+  if (t !== S.scene) go(t, 'back', { fromPop: true });
+});
+window.__BBX = { S, go, resolutionText };   // solo para pruebas
 go('s1');
 })();
 </script>
