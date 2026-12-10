@@ -426,6 +426,16 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .rules li{counter-increment:r;display:grid;grid-template-columns:26px 1fr;gap:10px;padding:11px 0;font-family:var(--serif);font-size:17px;line-height:1.42;background:linear-gradient(90deg,rgba(22,25,27,.12),rgba(22,25,27,.03)) 0 0/100% 1px no-repeat;opacity:0}
 .rules li::before{content:counter(r,upper-roman) ".";font-style:italic;font-size:14px;color:#8E3A34;padding-top:3px}
 .active .rules li{animation:rise .8s var(--out) forwards;animation-delay:calc(var(--i) * 80ms + .6s)}
+.m-note{position:relative;margin:18px 0 0;padding:12px 14px 12px 16px;font-family:var(--serif);font-style:italic;font-size:16.5px;line-height:1.45;color:#7E2F29;border-left:2px solid rgba(142,58,52,.55);background:rgba(164,67,61,.05);transform:rotate(-.4deg)}
+.m-note::before{content:"Nota del archivo";display:block;font-family:var(--mono);font-style:normal;font-size:9.5px;letter-spacing:.05em;color:rgba(142,58,52,.8);margin-bottom:4px}
+.change{text-align:center;margin:12px 0 0}
+.hand{position:relative;margin:46px 6px 6px auto;max-width:300px;padding:6px 4px 0;transform:rotate(-2.2deg);color:#1F2E4A;font-weight:500;font-family:'BBX Hand','Bradley Hand','Segoe Print',cursive}
+.hand p{font-size:29px;line-height:1.15;clip-path:inset(0 100% 0 0);transition:clip-path 2.2s cubic-bezier(.45,.05,.35,1)}
+.hand .f{display:block;font-size:24px;text-align:right;margin-top:6px;clip-path:inset(0 100% 0 0);transition:clip-path 1s 2.1s cubic-bezier(.45,.05,.35,1)}
+.hand.vis p,.hand.vis .f{clip-path:inset(-10% -4% -10% 0)}
+.hand::after{content:"";position:absolute;left:-6%;right:2%;bottom:-6px;height:2px;background:linear-gradient(90deg,transparent,rgba(31,46,74,.35) 20%,rgba(31,46,74,.25) 80%,transparent);transform:scaleX(0);transform-origin:left;transition:transform 1.2s 2.9s var(--out)}
+.hand.vis::after{transform:scaleX(1)}
+.stop .pl{font-family:var(--sans);font-size:13px;color:var(--ink-dim);margin-top:6px}
 .m-c{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--ink-dim);margin-top:16px;text-align:right}
 
 /* ===== nota previa a la autorización ===== */
@@ -637,6 +647,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
         <h2 class="m-t" id="manT"></h2>
         <p class="m-a" id="manA"></p>
         <ol class="rules" id="rules"></ol>
+        <p class="m-note" id="manNote"></p>
         <p class="m-c" id="manC"></p>
       </article>
       <div class="grow"></div>
@@ -722,6 +733,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
       </article>
       <p class="eyebrow preview-k">Mensaje que se enviará</p>
       <div class="preview" id="preview"></div>
+      <p class="fine change" id="changeMind"></p>
       <div class="acts">
         <button class="btn" id="btnTx" type="button"><span class="l">Transmitir resolución</span><span class="a" id="btnTxS">(Enviarme tu elección por WhatsApp)</span></button>
         <p class="status-line" id="txStatus" aria-live="polite"></p>
@@ -766,6 +778,8 @@ const CONFIG = {
   franja: 'Tarde-noche',
 
   imagenes: { papel: 'asset:paper', escritorio: 'asset:desk' },
+  // Itinerarios: cada parada admite hora, codigo (nombre en clave), titulo, texto (descripción),
+  // establecimiento, ubicacion e imagen. Los campos vacíos no se muestran.
 
   textos: {
     mensaje: [
@@ -790,10 +804,11 @@ const CONFIG = {
         'Autorizar una operación permite descubrir la propuesta. No obliga a llevarla a cabo.',
         'La Ministra podrá denegar la autorización sin necesidad de justificarse.'
       ],
-      cierre: 'Lectura obligatoria. No habrá examen.'
+      cierre: 'Lectura obligatoria. No habrá examen.',
+      anotacion: 'Ambos expedientes han sido preparados con especial dedicación por el Director de Operaciones.'
     },
     archivo: 'Se han localizado dos expedientes compatibles con su disponibilidad ministerial. Solo se autoriza la desclasificación de uno de ellos.',
-    alternativo: 'Una vez abierto, el expediente alternativo permanecerá clasificado.',
+    alternativo: 'Una vez autorizada la operación, el expediente alternativo será destruido por orden ministerial.',
     letraPequena: 'Autorizar solo significa descubrir la propuesta. No compromete a nada más y puedes cambiar de opinión.',
     comprobaciones: [
       { t: 'Verificando autorización ministerial', s: 'OK' },
@@ -802,6 +817,8 @@ const CONFIG = {
       { t: 'Destruyendo expediente alternativo', s: 'DESTRUIDO', destruir: true },
       { t: 'Acceso revocado', s: 'OK' }
     ],
+    cambioOpinion: 'Autorizar solo permitía descubrir la propuesta. Si al conocer el plan cambias de opinión, basta con decirlo.',
+    estados: { antes: 'CLASIFICADO', autorizado: 'DESCLASIFICADO', alternativo: 'DESTRUIDO POR ORDEN MINISTERIAL' },
     ejecucion: 'Orden en ejecución. Se ruega mantener la distancia de seguridad.',
     archivada: {
       titulo: 'Operación archivada',
@@ -821,15 +838,17 @@ const CONFIG = {
       datos: [
         { k: 'Objetivo principal', v: 'Pasarlo bien.' },
         { k: 'Objetivos secundarios', censurado: true },
-        { k: 'Participantes', v: '2 efectivos.' },
-        { k: 'Protocolo de vestimenta', v: 'Elegante informal.', ac: '(Cómo venir vestida)' }
+        { k: 'Participantes', v: '2 efectivos. Identidades verificadas.' },
+        { k: 'Protocolo de vestimenta', v: 'Elegante informal. El Director intentará estar a la altura.', ac: '(Cómo venir vestida)' }
       ],
       itinerario: [
-        { hora: '17:30', codigo: 'PUNTO DE ENCUENTRO', titulo: 'Reunión bilateral.', texto: 'Incorporación de los efectivos al dispositivo operativo.', imagen: 'asset:encuentro_a' },
-        { hora: '18:00', codigo: 'PROYECTO PRISMA', titulo: 'Inmersión sensorial.', texto: 'Exploración de una instalación de luces, sonido y espacios inmersivos.', imagen: 'asset:prisma' },
-        { hora: '20:30', codigo: 'REFUGIO 17', titulo: 'Reunión de alto nivel.', texto: 'Cena en un restaurante íntimo y acogedor.', imagen: 'asset:refugio' }
+        { hora: '17:30', codigo: 'PUNTO DE ENCUENTRO', titulo: 'Reunión bilateral.', texto: 'Incorporación de los efectivos al dispositivo operativo.', establecimiento: '', ubicacion: '', imagen: 'asset:encuentro_a' },
+        { hora: '18:00', codigo: 'PROYECTO PRISMA', titulo: 'Inmersión sensorial.', texto: 'Exploración de una instalación de luces, sonido y espacios inmersivos.', establecimiento: '', ubicacion: '', imagen: 'asset:prisma' },
+        { hora: '20:30', codigo: 'REFUGIO 17', titulo: 'Reunión de alto nivel.', texto: 'Cena en un restaurante íntimo y acogedor.', establecimiento: '', ubicacion: '', imagen: 'asset:refugio' }
       ],
       despues: 'Improvisación autorizada.',
+      // Anotación manuscrita al final del informe
+      notaFinal: { texto: 'Tengo ganas de que llegue el día.', firma: 'El Director' },
       riesgos: [
         { k: 'Aburrimiento', v: 'Bajo', n: 1 },
         { k: 'Pérdida de la noción del tiempo', v: 'Alto', n: 4 },
@@ -856,15 +875,17 @@ const CONFIG = {
       datos: [
         { k: 'Objetivo principal', v: 'Pasarlo bien.' },
         { k: 'Cooperación entre efectivos', v: 'Imprescindible.' },
-        { k: 'Participantes', v: '2 efectivos.' },
-        { k: 'Protocolo de vestimenta', v: 'Casual arreglado.', ac: '(Cómo venir vestida)' }
+        { k: 'Participantes', v: '2 efectivos. Identidades verificadas.' },
+        { k: 'Protocolo de vestimenta', v: 'Casual arreglado. Se autoriza venir guapa, aunque no sea una cita.', ac: '(Cómo venir vestida)' }
       ],
       itinerario: [
-        { hora: '17:30', codigo: 'PUNTO DE ENCUENTRO', titulo: 'Reunión de agentes.', texto: 'Coordinación inicial y preparación del dispositivo.', imagen: 'asset:encuentro_b' },
-        { hora: '18:00', codigo: 'PROYECTO LABERINTO', titulo: 'Operación de campo.', texto: 'Misión interactiva de cooperación, ingenio y resolución de enigmas.', imagen: 'asset:enigma' },
-        { hora: '20:30', codigo: 'ESTACIÓN ORION', titulo: 'Avituallamiento estratégico.', texto: 'Cena en un restaurante de ambiente envolvente y cocina creativa.', imagen: 'asset:orion' }
+        { hora: '17:30', codigo: 'PUNTO DE ENCUENTRO', titulo: 'Reunión de agentes.', texto: 'Coordinación inicial y preparación del dispositivo.', establecimiento: '', ubicacion: '', imagen: 'asset:encuentro_b' },
+        { hora: '18:00', codigo: 'PROYECTO LABERINTO', titulo: 'Operación de campo.', texto: 'Misión interactiva de cooperación, ingenio y resolución de enigmas.', establecimiento: '', ubicacion: '', imagen: 'asset:enigma' },
+        { hora: '20:30', codigo: 'ESTACIÓN ORION', titulo: 'Avituallamiento estratégico.', texto: 'Cena en un restaurante de ambiente envolvente y cocina creativa.', establecimiento: '', ubicacion: '', imagen: 'asset:orion' }
       ],
       despues: 'Improvisación autorizada.',
+      // Anotación manuscrita al final del informe
+      notaFinal: { texto: 'Espero que estés a la altura de la misión.', firma: 'El Director' },
       riesgos: [
         { k: 'Aburrimiento', v: 'Bajo', n: 1 },
         { k: 'Competitividad excesiva', v: 'Alta', n: 4, hot: true },
@@ -1140,6 +1161,7 @@ function buildManual(){
   $('#manT').textContent = m.titulo; $('#manA').textContent = m.aclaracion;
   $('#rules').innerHTML = m.reglas.map((r, i) => `<li style="--i:${i}">${esc(r)}</li>`).join('');
   $('#manC').textContent = m.cierre;
+  $('#manNote').textContent = m.anotacion || ''; $('#manNote').hidden = !m.anotacion;
 }
 $('#btnManual').addEventListener('click', () => { resetArchive(); go('s4', 'rise'); });
 $('#backM').addEventListener('click', () => go('s3', 'back'));
@@ -1160,7 +1182,7 @@ function folderHTML(k){
           <span class="f-name foil">${x.operacion}</span>
           <span class="f-cat">${x.categoria}</span>
           <span class="f-plain">(${x.naturaleza})</span>
-          <span class="f-label">Contenido cifrado<span class="ink-stamp">${inkStamp(['CLASIFICADO'], 240, 64)}</span></span>
+          <span class="f-label">Contenido cifrado<span class="ink-stamp">${inkStamp([C.textos.estados.antes], 240, 64)}</span></span>
         </span>
         <span class="f-back"></span>
       </span>
@@ -1383,14 +1405,14 @@ function renderReport(){
   const stops = x.itinerario.map((p, i) => `${i ? '<div class="connector"></div>' : ''}<div class="stop">
       <div class="img"><i style="background-image:${cssUrl(p.imagen)}"></i></div>
       <div class="hr">${esc(p.hora)}</div>
-      <div class="tx"><div class="cn">${esc(p.codigo)}</div><div class="ti">${esc(p.titulo)}</div><div class="de">${esc(p.texto)}</div></div></div>`).join('');
+      <div class="tx"><div class="cn">${esc(p.codigo)}</div><div class="ti">${esc(p.titulo)}</div><div class="de">${esc(p.texto)}</div>${[p.establecimiento, p.ubicacion].filter(Boolean).length ? `<div class="pl">${[p.establecimiento, p.ubicacion].filter(Boolean).map(esc).join(' · ')}</div>` : ''}</div></div>`).join('');
   const risks = x.riesgos.map(r => { const scan = r.n === 'scan', p = scan ? 0 : ((r.n - 1) / 4 * 100);
     const ticks = [0, 25, 50, 75, 100].map(t => `<span class="tk" style="left:${t}%"></span>`).join('');
     return `<div class="risk${scan ? ' scan' : ''}${r.hot ? ' hot' : ''}" style="--p:${p}%"><div class="top"><span class="rl">${esc(r.k)}</span><span class="rv">${esc(r.v)}</span></div>
       <div class="scale" aria-hidden="true">${ticks}<span class="fill"></span><span class="dot"></span></div></div>`; }).join('');
   sec.innerHTML = `
     <div class="r-hero"><div class="ph" style="background-image:${cssUrl(x.imagenes.cabecera)}"></div>
-      <div class="r-top"><span>BLACKBOX · ${x.codigo}</span><b>Desclasificado</b></div>
+      <div class="r-top"><span>BLACKBOX · ${x.codigo}</span><b>${esc(cap(C.textos.estados.autorizado.toLowerCase()))}</b></div>
       <div class="r-in"><p class="r-op">Operación</p><h2 class="r-name" aria-label="Operación ${esc(x.operacion)}">${name}</h2>
         <p class="r-cat">${esc(x.categoria)} <b>(${esc(x.naturaleza)})</b></p></div></div>
     <div class="r-paper"><div class="r-body">
@@ -1405,6 +1427,7 @@ function renderReport(){
         <div class="scale-ends"><span>Improbable</span><span>Inevitable</span></div>
         <p class="r-note">${esc(x.nota)}<span class="ink-stamp">${roundInk('ARCHIVO · BLACKBOX · ', 'Visto')}</span></p>
         <p class="r-foot">Escala cualitativa, sin valor estadístico.</p></section>
+      ${x.notaFinal ? `<div class="hand" aria-label="Anotación manuscrita: ${esc(x.notaFinal.texto)} ${esc(x.notaFinal.firma)}"><p>${esc(x.notaFinal.texto)}</p><span class="f">— ${esc(x.notaFinal.firma)}</span></div>` : ''}
       <div class="r-close"><div class="emb">${emblem('ink')}</div><p class="k">${C.remitente} · ${C.referencia}</p></div>
       <button class="btn ink" id="btnRep" type="button"><span class="l">Cerrar informe</span><span class="a">(Continuar)</span></button>
     </div></div>`;
@@ -1416,7 +1439,7 @@ ENTER.s7 = () => {
   setTimeout(() => snd.thud(), T(2200));
   io && io.disconnect();
   io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('vis'); io.unobserve(en.target); } }), { root: sec, threshold: .25 });
-  sec.querySelectorAll('.stop, .risk, .after').forEach(el => { el.classList.remove('vis'); io.observe(el); });
+  sec.querySelectorAll('.stop, .risk, .after, .hand').forEach(el => { el.classList.remove('vis'); io.observe(el); });
 };
 
 /* ---------- 08 · operación archivada ---------- */
@@ -1446,11 +1469,12 @@ function renderResolution(){
   const rows = [
     ['Expediente autorizado', `${esc(E[k].codigo)}<br>Operación ${esc(E[k].operacion)} (${esc(E[k].naturaleza.toLowerCase())})`],
     ['Disponibilidad', esc(cap(datesText()))],
-    ['Estado', 'Autorizado', 'ok'],
-    ['Expediente alternativo', `${esc(E[alt].codigo)}<span class="redact" aria-label="clasificado"></span><span class="lock">PERMANECE CLASIFICADO</span>`]
+    ['Estado', 'Autorizado · desclasificado', 'ok'],
+    ['Expediente alternativo', `${esc(E[alt].codigo)}<span class="redact" aria-label="clasificado"></span><span class="lock">${esc(C.textos.estados.alternativo)}</span>`]
   ];
   $('#res').innerHTML = rows.map(([a, b, c], i) => `<div class="r" style="--i:${i}"><dt>${a}</dt><dd${c ? ` class="${c}"` : ''}>${b}</dd></div>`).join('');
   $('#preview').textContent = resolutionText();
+  $('#changeMind').textContent = C.textos.cambioOpinion;
   $('#btnTxS').textContent = C.whatsapp ? '(Enviarme tu elección por WhatsApp)' : '(Abrir WhatsApp y elegir el contacto)';
 }
 
