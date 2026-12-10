@@ -411,6 +411,11 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .none-opt .box{flex:none;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(231,227,217,.35);transition:box-shadow .3s,background .3s}
 .none-opt b{display:block;font-weight:500;font-size:15px}
 .none-opt small{display:block;font-size:12.5px;color:var(--ivory-faint)}
+.alt-date{display:none;align-items:center;justify-content:space-between;gap:12px;margin:8px 0 0;padding:10px 12px 10px 16px;border-radius:14px;background:rgba(197,173,129,.08)}
+.alt-date.show{display:flex;animation:rise .6s var(--out) both}
+.alt-date span{font-size:13.5px;color:var(--ivory-dim)}
+.alt-date input{font:500 15px var(--sans);color:var(--ivory);background:rgba(231,227,217,.08);border:0;border-radius:10px;padding:9px 12px;min-height:42px;min-width:150px;color-scheme:dark;-webkit-appearance:none;appearance:none}
+.alt-date input:focus-visible{outline:1px solid var(--champ);outline-offset:2px}
 .none-opt[aria-checked="true"]{background:rgba(197,173,129,.1)}
 .none-opt[aria-checked="true"] .box{background:var(--champ);box-shadow:inset 0 0 0 4px #1a1712}
 .manual{padding:30px 24px 28px}
@@ -658,6 +663,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
       <p class="lede" id="s3lede"></p>
       <div class="cards" id="cards" role="group" aria-label="Fechas disponibles"></div>
       <button class="none-opt" id="noneOpt" type="button" role="checkbox" aria-checked="false"><span class="box" aria-hidden="true"></span><span><b id="noneT"></b><small id="noneA"></small></span></button>
+      <label class="alt-date" id="altWrap"><span id="altL"></span><input type="date" id="altDate"></label>
       <div class="grow"></div>
       <div class="acts" style="margin-top:26px">
         <button class="btn" id="btnDates" type="button" disabled><span class="l">Confirmar disponibilidad</span><span class="a">(Continuar)</span></button>
@@ -799,7 +805,7 @@ const CONFIG = {
   // ▶▶ NÚMERO DE WHATSAPP DEL DIRECTOR — RELLENAR ANTES DE PUBLICAR ◀◀
   // Formato internacional, solo dígitos, sin '+' ni espacios. Ejemplo: '34600111222'.
   // Si se deja vacío, WhatsApp se abre para que ella elija el contacto.
-  whatsapp: '',
+  whatsapp: '34692853005',
 
   fechas: [
     { id: '14', diaSemana: 'Lunes', dia: '14', mes: 'diciembre', anio: '2026' },
@@ -821,7 +827,9 @@ const CONFIG = {
     colaboracion: 'Se requiere su colaboración para continuar.',
     firma: ['Javier.', 'Director de Operaciones.'],
     ventanas: 'Los servicios de inteligencia han identificado dos posibles ventanas operativas.',
-    ninguna: { titulo: 'Ninguna me encaja', aclaracion: '(No tengo libre ninguno de los dos días)', resolucion: 'ninguna de las fechas propuestas' },
+    // Opción «otra fecha»: abre el calendario del móvil. Rango permitido: desde hoy hasta 'maxFecha'.
+    ninguna: { titulo: 'Proponer otra fecha', aclaracion: '(Ninguna me encaja: elijo otro día)', etiqueta: 'Fecha propuesta', maxFecha: '2027-01-31',
+      resolucion: 'ninguna de las fechas propuestas', alternativa: 'fecha alternativa propuesta' },
     manual: {
       titulo: 'Manual de operaciones',
       aclaracion: '(Cómo funciona esto)',
@@ -990,7 +998,7 @@ const img = v => (typeof v === 'string' && v.startsWith('asset:')) ? (window.ASS
 const cssUrl = v => `url('${img(v)}')`;
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
-const S = { scene: null, dates: new Set(), none: false, pre: null, authorized: null, denied: false, busy: false };
+const S = { scene: null, dates: new Set(), none: false, altDate: '', pre: null, authorized: null, denied: false, busy: false };
 const store = {
   get(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch(e){ return null; } },
   set(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} },
@@ -1081,8 +1089,19 @@ const INF = `<svg viewBox="0 0 64 32" fill="none" stroke="currentColor" stroke-w
 
 /* ---------- utilidades ---------- */
 const sortedDates = () => C.fechas.filter(f => S.dates.has(f.id));
+const DIAS = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+function altParts(iso){ const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || ''); if (!m) return null;
+  const d = new Date(+m[1], +m[2] - 1, +m[3]); return { dia: DIAS[d.getDay()], num: +m[3], mes: MESES[+m[2] - 1], anio: m[1] }; }
+function altLong(iso){ const a = altParts(iso); return a ? `${a.dia} ${a.num} de ${a.mes} de ${a.anio}` : ''; }
+function shortDates(){
+  if (S.none) { const a = altParts(S.altDate); return a ? `${a.dia} ${a.num} de ${a.mes}` : 'otra fecha'; }
+  const l = sortedDates(); if (!l.length) return 'sin fecha';
+  return l.length === 1 ? `${l[0].diaSemana.toLowerCase()} ${l[0].dia}` : `${l[0].diaSemana.toLowerCase()} ` + l.map(f => f.dia).join(' o ');
+}
 function datesText(list = sortedDates()){
-  if (S.none || !list.length) return C.textos.ninguna.resolucion;
+  if (S.none) return S.altDate ? `${C.textos.ninguna.alternativa}: ${altLong(S.altDate)}` : C.textos.ninguna.resolucion;
+  if (!list.length) return C.textos.ninguna.resolucion;
   if (list.length === 1) { const f = list[0]; return `${f.diaSemana.toLowerCase()} ${f.dia} de ${f.mes} de ${f.anio}`; }
   if (list.every(f => f.mes === list[0].mes && f.anio === list[0].anio)) {
     const p = list.map(f => `${f.diaSemana.toLowerCase()} ${f.dia}`);
@@ -1189,8 +1208,16 @@ $('#btnCont').addEventListener('click', () => go('s3', 'rise'));
 function buildS3(){
   $('#s3lede').textContent = C.textos.ventanas;
   $('#noneT').textContent = C.textos.ninguna.titulo; $('#noneA').textContent = C.textos.ninguna.aclaracion;
+  $('#altL').textContent = C.textos.ninguna.etiqueta;
+  const ai = $('#altDate'), td = new Date(); td.setDate(td.getDate() + 1);
+  ai.min = `${td.getFullYear()}-${String(td.getMonth() + 1).padStart(2, '0')}-${String(td.getDate()).padStart(2, '0')}`;
+  if (C.textos.ninguna.maxFecha) ai.max = C.textos.ninguna.maxFecha;
+  const onAlt = () => { S.altDate = (ai.value && (!ai.min || ai.value >= ai.min) && (!ai.max || ai.value <= ai.max)) ? ai.value : ''; syncDates(); };
+  ai.addEventListener('change', onAlt); ai.addEventListener('input', onAlt);
   $('#noneOpt').addEventListener('click', () => {
     S.none = !S.none; $('#noneOpt').setAttribute('aria-checked', S.none);
+    $('#altWrap').classList.toggle('show', S.none);
+    if (S.none) setTimeout(() => { try { ai.focus(); if (ai.showPicker) ai.showPicker(); } catch(e){} }, 250);
     if (S.none) { S.dates.clear(); document.querySelectorAll('#cards .card[aria-checked="true"]').forEach(b => { b.classList.add('unseal'); b.setAttribute('aria-checked', 'false'); }); }
     snd.tone(500, .08, 'sine', .02); syncDates();
   });
@@ -1206,7 +1233,7 @@ function buildS3(){
     const b = e.target.closest('.card'); if (!b) return;
     const id = b.dataset.id, on = !S.dates.has(id);
     on ? S.dates.add(id) : S.dates.delete(id);
-    if (on && S.none) { S.none = false; $('#noneOpt').setAttribute('aria-checked', 'false'); }
+    if (on && S.none) { S.none = false; $('#noneOpt').setAttribute('aria-checked', 'false'); $('#altWrap').classList.remove('show'); }
     b.classList.toggle('unseal', !on);
     b.setAttribute('aria-checked', on);
     if (on) setTimeout(() => { snd.thud(); buzz(22); }, T(420)); else snd.tone(500, .08, 'sine', .02);
@@ -1215,10 +1242,10 @@ function buildS3(){
 }
 function syncDates(){
   const n = S.dates.size;
-  $('#btnDates').disabled = !n && !S.none;
-  $('#dateHint').textContent = S.none ? 'Sin fecha por ahora: queda anotado' : n ? (n === 2 ? 'Ambas fechas validadas' : '1 fecha validada') : 'Toca una fecha, ambas o ninguna';
+  $('#btnDates').disabled = !n && !(S.none && S.altDate);
+  $('#dateHint').textContent = S.none ? (S.altDate ? 'Fecha propuesta: ' + altLong(S.altDate) : 'Elige un día en el calendario') : n ? (n === 2 ? 'Ambas fechas validadas' : '1 fecha validada') : 'Toca una fecha, ambas o propón otra';
 }
-$('#btnDates').addEventListener('click', () => { if (!S.dates.size && !S.none) return; go('sm', 'rise'); });
+$('#btnDates').addEventListener('click', () => { if (!S.dates.size && !(S.none && S.altDate)) return; go('sm', 'rise'); });
 
 /* ---------- 03b · manual de operaciones ---------- */
 function buildManual(){
@@ -1378,7 +1405,7 @@ $('#btnAuth').addEventListener('click', async () => {
   if (!S.pre || S.busy) return; S.busy = true; buzz([16, 40, 16]);
   const k = S.pre, o = k === 'A' ? 'B' : 'A';
   S.authorized = k;
-  store.set({ authorized: k, dates: [...S.dates], none: S.none, at: Date.now() });
+  store.set({ authorized: k, dates: [...S.dates], none: S.none, altDate: S.altDate, at: Date.now() });
   renderReport(); renderResolution();
   burnSprites();
   const arch = $('#archive'), desk = $('#desk'), sc = $('#s4');
@@ -1555,11 +1582,12 @@ function renderResolution(){
   $('#preview').textContent = resolutionText();
   $('#changeMind').textContent = C.textos.cambioOpinion;
   const fl = sortedDates(); let fecha;
-  if (S.none || !fl.length) fecha = 'el día de la operación';
+  if (S.none && altParts(S.altDate)) { const a = altParts(S.altDate); fecha = `el ${a.dia} ${a.num} de ${a.mes}`; }
+  else if (S.none || !fl.length) fecha = 'el día de la operación';
   else if (fl.length === 1) fecha = `el ${fl[0].diaSemana.toLowerCase()} ${fl[0].dia} de ${fl[0].mes}`;
   else fecha = 'el día de la operación (' + fl.map(f => `${f.diaSemana.toLowerCase()} ${f.dia}`).join(' o ') + ` de ${fl[0].mes})`;
   $('#finalCom').innerHTML = C.textos.comunicacionFinal.map(t => `<p>${esc(t.replace('{fecha}', fecha))}</p>`).join('') + `<p class="fc-sig">${esc(C.textos.comunicacionFirma)}</p>`;
-  $('#btnTxS').textContent = C.whatsapp ? '(Enviarme tu elección por WhatsApp)' : '(Abrir WhatsApp y elegir el contacto)';
+  $('#btnTxS').textContent = `(${E[k].operacion} · ${shortDates()} — ${C.whatsapp ? 'enviar por WhatsApp' : 'abrir WhatsApp'})`;
 }
 
 $('#btnTx').addEventListener('click', e => {
@@ -1588,7 +1616,7 @@ buildS1(); buildS2(); buildS3(); buildManual(); buildS4(); buildS6(); buildX();
 // Persistencia local (solo narrativa: no es una protección real; borrar los datos del navegador lo reinicia).
 const saved = store.get();
 if (saved && E[saved.authorized]) {
-  S.authorized = saved.authorized; S.none = !!saved.none;
+  S.authorized = saved.authorized; S.none = !!saved.none; S.altDate = saved.altDate || '';
   (saved.dates || []).forEach(d => { if (C.fechas.some(f => f.id === d)) S.dates.add(d); });
   renderReport(); renderResolution();
 } else if (saved && saved.denied) S.denied = true;
