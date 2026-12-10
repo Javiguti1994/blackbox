@@ -457,6 +457,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .cls-mark::before{content:"";width:7px;height:7px;border-radius:50%;border:1.5px solid #8E3A34;box-shadow:0 0 0 2px rgba(142,58,52,.15)}
 .cls-stamp{position:absolute;right:10px;top:34px;width:112px;transform:rotate(9deg);opacity:0}
 .stop.cls.vis .cls-stamp{animation:stampSm .5s .9s var(--in) forwards}
+.cls-note{position:relative;margin:18px -4px 0 6px;padding:12px 2px 0;border-top:1px dashed rgba(31,46,74,.25);color:#1F2E4A;font-family:'BBX Hand','Bradley Hand','Segoe Print',cursive;font-weight:500;transform:rotate(-1.4deg)}
+.cls-note p{font-size:22px;line-height:1.2}
+.cls-note span{display:block;font-size:19px;text-align:right;margin-top:6px;opacity:.85}
 .final-com{margin-top:22px;padding-top:18px;background:linear-gradient(90deg,rgba(22,25,27,.14),rgba(22,25,27,.03)) 0 0/100% 1px no-repeat}
 .final-com p{font-family:var(--serif);font-size:16.5px;line-height:1.5;margin-bottom:.55em}
 .final-com p:nth-child(2){font-style:italic}
@@ -879,8 +882,8 @@ const CONFIG = {
       // Fases del itinerario. clasificada: true → se muestra censurada, sin imagen ni detalles.
       // No escribir aquí nombres de locales ni direcciones de las fases clasificadas: este archivo es público.
       itinerario: [
-        { fase: 'FASE 01', codigo: 'PROYECTO ODISEA', titulo: 'La Odisea.',
-          texto: 'Una incursión en un mundo donde la mitología, la aventura y la realidad se confunden. Los efectivos deberán atravesar territorios desconocidos y enfrentarse a los caprichos de los dioses.',
+        { fase: 'FASE 01', codigo: 'PROYECTO ODISEA', titulo: 'Un viaje a lo desconocido.',
+          texto: 'Una experiencia inmersiva que transportará a ambas delegaciones al universo de la mitología griega, siguiendo las aventuras de Ulises entre criaturas legendarias, dioses y mundos extraordinarios.',
           imagen: 'asset:odisea', establecimiento: '', ubicacion: '' },
         { fase: 'FASE 02', codigo: 'TERRITORIO INEXPLORADO', titulo: 'Libertad de movimiento.',
           texto: 'El itinerario contempla un periodo de exploración libre. Se autoriza expresamente la improvisación, los descubrimientos inesperados y cualquier desviación del protocolo que resulte de interés para los efectivos.',
@@ -890,7 +893,8 @@ const CONFIG = {
           mensaje: 'La localización será comunicada por el Director de Operaciones durante el encuentro.' },
         { fase: 'FASE 04', codigo: 'PROTOCOLO ÁGORA', clasificada: true,
           titulo: 'Avituallamiento estratégico.',
-          mensaje: 'La jornada concluirá con una cena entre ambas delegaciones. El destino y la propuesta gastronómica permanecen bajo secreto de Estado.' }
+          mensaje: 'La jornada concluirá con una cena entre ambas delegaciones. El destino y la propuesta gastronómica permanecen bajo secreto de Estado.',
+          notaPersonal: { texto: 'Señora Ministra, no deberá preocuparse por el avituallamiento. La Dirección de Operaciones se encargará de ello.', aclaracion: '(A esto invita la casa.)' } }
       ],
       despues: 'Improvisación autorizada.',
       // Anotación manuscrita al final del informe
@@ -928,15 +932,15 @@ const CONFIG = {
       inicio: '17:30',
       // Fases del itinerario. clasificada: true → se muestra censurada, sin imagen ni detalles.
       itinerario: [
-        { fase: 'FASE 01', codigo: 'PROYECTO INFERNO', titulo: 'El Infierno de Dante.',
-          texto: 'Los efectivos deberán adentrarse en los territorios más oscuros de la imaginación humana. Nueve círculos, criaturas imposibles y una única salida.',
+        { fase: 'FASE 01', codigo: 'PROYECTO INFERNO', titulo: 'Un viaje a los infiernos.',
+          texto: 'Una exposición que nos llevará a recorrer los nueve círculos del infierno de Dante, entre criaturas imposibles, obras de arte y los territorios más oscuros de la imaginación humana.',
           imagen: 'asset:inferno', establecimiento: '', ubicacion: '' },
-        { fase: 'FASE 02', codigo: 'PROTOCOLO GLACIAL', titulo: 'Patinaje sobre hielo.',
-          texto: 'El departamento ha considerado oportuno someter a ambos efectivos a una prueba de coordinación, equilibrio y supervivencia en condiciones poco habituales.',
+        { fase: 'FASE 02', codigo: 'PROTOCOLO GLACIAL', titulo: 'Una prueba de equilibrio.',
+          texto: 'Una sesión de patinaje sobre hielo en un entorno singular, donde la coordinación, el equilibrio y la capacidad de improvisación de ambas delegaciones se pondrán a prueba.',
           anotacion: 'La integridad de la dignidad de los participantes no está garantizada.',
           imagen: 'asset:glacial', establecimiento: '', ubicacion: '' },
-        { fase: 'FASE 03', codigo: 'PROYECTO UNDERGROUND', titulo: 'Madrid Underground.',
-          texto: 'Incursión en el lado menos conocido de la ciudad. Espacios alternativos, manifestaciones artísticas y localizaciones alejadas de los circuitos habituales.',
+        { fase: 'FASE 03', codigo: 'PROYECTO UNDERGROUND', titulo: 'Fuera del radar.',
+          texto: 'Una incursión en el Madrid menos convencional. Galerías independientes, arte urbano y rincones que escapan a los itinerarios habituales. Sin una ruta preestablecida, la curiosidad marcará el rumbo.',
           anotacion: 'Libertad de improvisación autorizada.',
           imagen: 'asset:underground', establecimiento: '', ubicacion: '' },
         { fase: 'FASE 04', codigo: 'PROYECTO UMBRA', clasificada: true,
@@ -1475,6 +1479,7 @@ function renderReport(){
         <div class="cls-bars" aria-hidden="true">${[92, 78, 86, 54].map((w, j) => `<i style="--w:${w}%;--j:${j}"></i>`).join('')}</div>
         <p class="cls-msg"><svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.4"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>${esc(p.mensaje)}</p>
         <span class="cls-mark">Desclasificación en campo</span>
+        ${p.notaPersonal ? `<div class="cls-note"><p>«${esc(p.notaPersonal.texto)}»</p>${p.notaPersonal.aclaracion ? `<span>${esc(p.notaPersonal.aclaracion)}</span>` : ''}</div>` : ''}
         <span class="ink-stamp cls-stamp">${inkStamp(['ACCESO', 'RESTRINGIDO'], 240, 96, '#A4433D', true)}</span>
       </div></div>` : `<div class="stop">
       <div class="img"><i style="background-image:${cssUrl(p.imagen)}"></i></div>
