@@ -879,16 +879,18 @@ const CONFIG = {
       // Fases del itinerario. clasificada: true → se muestra censurada, sin imagen ni detalles.
       // No escribir aquí nombres de locales ni direcciones de las fases clasificadas: este archivo es público.
       itinerario: [
-        { fase: 'FASE 01', codigo: 'PROYECTO ODISEA', titulo: 'Un viaje a lo desconocido.',
+        { fase: 'FASE 01', codigo: 'PROYECTO ODISEA', titulo: 'La Odisea.',
           texto: 'Una incursión en un mundo donde la mitología, la aventura y la realidad se confunden. Los efectivos deberán atravesar territorios desconocidos y enfrentarse a los caprichos de los dioses.',
           imagen: 'asset:odisea', establecimiento: '', ubicacion: '' },
         { fase: 'FASE 02', codigo: 'TERRITORIO INEXPLORADO', titulo: 'Libertad de movimiento.',
           texto: 'El itinerario contempla un periodo de exploración libre. Se autoriza expresamente la improvisación, los descubrimientos inesperados y cualquier desviación del protocolo que resulte de interés para los efectivos.',
           imagen: 'asset:madrid', establecimiento: '', ubicacion: '' },
         { fase: 'FASE 03', codigo: 'REFUGIO 17', clasificada: true,
-          mensaje: 'Desclasificación en campo. La localización será comunicada por el Director de Operaciones.' },
+          titulo: 'Lugar por descubrir.',
+          mensaje: 'La localización será comunicada por el Director de Operaciones durante el encuentro.' },
         { fase: 'FASE 04', codigo: 'PROTOCOLO ÁGORA', clasificada: true,
-          mensaje: 'Información reservada. Su contenido será revelado durante el transcurso de la operación.' }
+          titulo: 'Avituallamiento estratégico.',
+          mensaje: 'La jornada concluirá con una cena entre ambas delegaciones. El destino y la propuesta gastronómica permanecen bajo secreto de Estado.' }
       ],
       despues: 'Improvisación autorizada.',
       // Anotación manuscrita al final del informe
@@ -926,21 +928,23 @@ const CONFIG = {
       inicio: '17:30',
       // Fases del itinerario. clasificada: true → se muestra censurada, sin imagen ni detalles.
       itinerario: [
-        { fase: 'FASE 01', codigo: 'PROYECTO INFERNO', titulo: 'Descenso a los infiernos.',
+        { fase: 'FASE 01', codigo: 'PROYECTO INFERNO', titulo: 'El Infierno de Dante.',
           texto: 'Los efectivos deberán adentrarse en los territorios más oscuros de la imaginación humana. Nueve círculos, criaturas imposibles y una única salida.',
           imagen: 'asset:inferno', establecimiento: '', ubicacion: '' },
-        { fase: 'FASE 02', codigo: 'PROTOCOLO GLACIAL', titulo: 'Prueba de equilibrio.',
+        { fase: 'FASE 02', codigo: 'PROTOCOLO GLACIAL', titulo: 'Patinaje sobre hielo.',
           texto: 'El departamento ha considerado oportuno someter a ambos efectivos a una prueba de coordinación, equilibrio y supervivencia en condiciones poco habituales.',
           anotacion: 'La integridad de la dignidad de los participantes no está garantizada.',
           imagen: 'asset:glacial', establecimiento: '', ubicacion: '' },
-        { fase: 'FASE 03', codigo: 'PROYECTO UNDERGROUND', titulo: 'Fuera del radar.',
+        { fase: 'FASE 03', codigo: 'PROYECTO UNDERGROUND', titulo: 'Madrid Underground.',
           texto: 'Incursión en el lado menos conocido de la ciudad. Espacios alternativos, manifestaciones artísticas y localizaciones alejadas de los circuitos habituales.',
           anotacion: 'Libertad de improvisación autorizada.',
           imagen: 'asset:underground', establecimiento: '', ubicacion: '' },
         { fase: 'FASE 04', codigo: 'PROYECTO UMBRA', clasificada: true,
-          mensaje: 'La localización permanece clasificada. Su acceso estará sujeto a instrucciones del Director de Operaciones.' },
+          titulo: 'Lugar por descubrir.',
+          mensaje: 'La localización será comunicada por el Director de Operaciones durante el encuentro.' },
         { fase: 'FASE 05', codigo: 'ESTACIÓN ORION', clasificada: true,
-          mensaje: 'La información correspondiente a esta fase será desclasificada sobre el terreno.' }
+          titulo: 'Avituallamiento estratégico.',
+          mensaje: 'La jornada concluirá con una cena entre ambas delegaciones. El destino y la propuesta gastronómica permanecen bajo secreto de Estado.' }
       ],
       despues: 'Improvisación autorizada.',
       // Anotación manuscrita al final del informe
@@ -1467,7 +1471,7 @@ function renderReport(){
       <div class="cls-doc">
         <div class="cls-top"><span class="cls-ph">${esc(p.fase)}</span><span class="cls-ref">${esc(x.codigo)} / F${i + 1} · ACCESO RESTRINGIDO</span></div>
         <div class="cls-cn">${esc(p.codigo)}</div>
-        <div class="cls-ti">Contenido clasificado.</div>
+        <div class="cls-ti">${esc(p.titulo || 'Contenido clasificado.')}</div>
         <div class="cls-bars" aria-hidden="true">${[92, 78, 86, 54].map((w, j) => `<i style="--w:${w}%;--j:${j}"></i>`).join('')}</div>
         <p class="cls-msg"><svg class="lock" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="1.4"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"/></svg>${esc(p.mensaje)}</p>
         <span class="cls-mark">Desclasificación en campo</span>
