@@ -15,3 +15,16 @@
 
 Enlace de cada invitación: `https://<dominio>/?c=<codigo>`
 Panel: `https://<dominio>/api/admin?clave=<BBX_ADMIN>&accion=lista`
+
+## Aviso por correo al Director
+
+Cuando la Ministra pulsa «Transmitir resolución» (o «Comunicar al Director» tras denegar),
+`/api/transmitir` cierra el archivo y envía un correo mediante Resend. Variables en Vercel:
+
+- `RESEND_API_KEY` — clave de API de resend.com (tipo Secreto).
+- `BBX_AVISO_EMAIL` — correo que recibe el aviso. Con el remitente por defecto
+  (`onboarding@resend.dev`) solo puede ser el correo con el que se creó la cuenta de Resend.
+- `BBX_AVISO_DE` — opcional, remitente propio si se verifica un dominio en Resend.
+
+Si el correo falla, la transmisión se registra igualmente: consulta `/api/admin?…&accion=lista`.
+Reiniciar un enlace de prueba borra también el cierre.
