@@ -1,11 +1,13 @@
 // Panel privado del Director (variable BBX_ADMIN = clave privada).
 //   /api/admin?clave=XXX&accion=lista                      → enlaces y su estado
+//   /api/admin?clave=XXX&accion=probaraviso                → envía un aviso de prueba (Telegram/correo)
 //   /api/admin?clave=XXX&accion=estado&c=CODIGO            → decisión registrada
 //   /api/admin?clave=XXX&accion=reiniciar&c=CODIGO         → borra la decisión (solo enlaces de prueba)
 //   /api/admin?clave=XXX&accion=reiniciar&c=CODIGO&forzar=1 → también el definitivo (emergencias)
 const { cmd, key, cerradoKey } = require('../lib/store');
 const { tokens } = require('../lib/tokens');
 const { send, query } = require('../lib/http');
+const { avisar } = require('../lib/aviso');
 
 const OPS = { A: 'ALFA-01 · ÍTACA (cita)', B: 'BRAVO-02 · NÉMESIS (plan entre amigos)' };
 const resumen = (raw, cerr) => {
@@ -27,6 +29,8 @@ module.exports = async (req, res) => {
       for (const [t, kind] of T) out.push({ codigo: t, tipo: kind, ...(await leer(t)) });
       return send(res, 200, { enlaces: out });
     }
+    if (accion === 'probaraviso')
+      return send(res, 200, await avisar({ tipo: 'prueba', decision: { k: 'A', dates: ['14'] }, denegada: false, at: new Date().toISOString() }));
     if (!T.has(c)) return send(res, 404, { error: 'código desconocido' });
     if (accion === 'estado') return send(res, 200, { codigo: c, tipo: T.get(c), ...(await leer(c)) });
     if (accion === 'reiniciar') {

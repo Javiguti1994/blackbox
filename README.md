@@ -16,7 +16,13 @@
 Enlace de cada invitación: `https://<dominio>/?c=<codigo>`
 Panel: `https://<dominio>/api/admin?clave=<BBX_ADMIN>&accion=lista`
 
-## Aviso por correo al Director
+## Aviso al Director (Telegram y/o correo)
+
+Telegram: crea un bot con @BotFather, guarda su token en `BBX_TELEGRAM_TOKEN` y escribe /start al bot
+desde tu Telegram (el chat se detecta solo; opcionalmente fíjalo con `BBX_TELEGRAM_CHAT`).
+Prueba: `/api/admin?clave=…&accion=probaraviso`.
+
+Correo (opcional):
 
 Cuando la Ministra pulsa «Transmitir resolución» (o «Comunicar al Director» tras denegar),
 `/api/transmitir` cierra el archivo y envía un correo mediante Resend. Variables en Vercel:
