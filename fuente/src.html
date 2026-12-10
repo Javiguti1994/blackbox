@@ -442,6 +442,36 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 .archive.confirm .auth .pnote{animation:noteIn 1s .55s var(--out) both}
 @keyframes noteIn{from{opacity:0;transform:translateY(20px) rotate(-3deg);filter:blur(6px)}}
 
+/* ===== ejecución en el archivo: sellos e incineración ===== */
+.h-exec{opacity:0;transform:translateY(14px);filter:blur(6px);pointer-events:none}
+.archive.exec .h-pick,.archive.exec .h-confirm{opacity:0;transform:translateY(-14px);filter:blur(6px);pointer-events:none}
+.archive.exec .h-exec{opacity:1;transform:none;filter:none}
+.archive.exec .auth,.archive.exec .pick-foot{display:none}
+.exec-log{display:none;margin-top:30px}
+.archive.exec .exec-log{display:grid;animation:rise .8s var(--out) both}
+.archive.exec .folder{pointer-events:none}
+.f-stampwrap{position:absolute;left:3%;right:3%;top:49%;z-index:6;pointer-events:none;transition:opacity .6s}
+.slot.open .f-stampwrap{opacity:0}
+.f-stamp{opacity:0;transform:rotate(-12deg)}
+.f-stamp svg{display:block;width:100%;height:auto;filter:url(#ink) brightness(1.5) drop-shadow(0 2px 1px rgba(0,0,0,.4))}
+.f-stamp.ok svg{filter:url(#ink) brightness(1.1) drop-shadow(0 0 12px rgba(216,190,134,.35))}
+.f-stamp.hit{animation:fstamp .55s var(--in) forwards}
+@keyframes fstamp{0%{opacity:0;transform:rotate(-22deg) scale(2.3);filter:blur(6px)}70%{opacity:1;transform:rotate(-11deg) scale(.95);filter:none}100%{opacity:.96;transform:rotate(-12deg) scale(1)}}
+.slot.burning .f-sheets,.slot.burning .f-clip{opacity:0;transition:opacity .5s}
+#desk .slot.burning .folder{-webkit-mask-image:var(--burn-mask);mask-image:var(--burn-mask);-webkit-mask-size:calc(var(--frames) * 100%) 100%;mask-size:calc(var(--frames) * 100%) 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:0 0;mask-position:0 0;
+  animation:burnMask var(--burn-t,3.4s) steps(var(--steps)) forwards}
+@keyframes burnMask{to{-webkit-mask-position:100% 0;mask-position:100% 0}}
+.burn-fx{position:absolute;left:0;right:0;top:0;aspect-ratio:.72;z-index:7;pointer-events:none;opacity:0}
+.slot.burning .burn-fx{opacity:1;background:var(--burn-fx) 0 0/calc(var(--frames) * 100%) 100% no-repeat;filter:drop-shadow(0 0 7px rgba(255,120,40,.85)) drop-shadow(0 0 22px rgba(255,90,30,.45));
+  animation:burnFx var(--burn-t,3.4s) steps(var(--steps)) forwards}
+@keyframes burnFx{to{background-position:100% 0}}
+.slot.gone{visibility:hidden}
+.ember{position:absolute;width:3px;height:3px;border-radius:50%;background:#FFC070;box-shadow:0 0 6px 2px rgba(255,120,40,.85);opacity:0;animation:emberUp 1.4s var(--d) ease-out forwards}
+@keyframes emberUp{0%{opacity:0;transform:translate(0,0)}12%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-70px) scale(.4)}}
+.slot.lit .f-cover{animation:firelit .26s ease-in-out infinite alternate}
+.slot[data-k="A"].lit .f-cover{--side:26px}.slot[data-k="B"].lit .f-cover{--side:-26px}
+@keyframes firelit{from{box-shadow:0 1px 1px rgba(0,0,0,.5),0 14px 24px -8px rgba(0,0,0,.75),var(--side) 0 60px -14px rgba(255,120,40,.35)}to{box-shadow:0 1px 1px rgba(0,0,0,.5),0 14px 24px -8px rgba(0,0,0,.75),var(--side) 0 70px -10px rgba(255,140,50,.55)}}
+
 /* ===== destrucción del expediente alternativo ===== */
 .p-emb .e,.p-emb .halo,.p-emb svg{transition:opacity .5s var(--out)}
 .p-emb.away > *{opacity:0}
@@ -630,8 +660,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
           <p class="eyebrow">Autorización ministerial</p>
           <p class="lede" id="authQ" style="margin-top:12px"></p>
         </div>
+        <div class="h-exec">
+          <p class="eyebrow">Resolución ministerial · en ejecución</p>
+          <p class="lede" id="execT" style="margin-top:12px"></p>
+        </div>
       </div>
       <div class="desk" id="desk"></div>
+      <ul class="checks exec-log" id="execLog" aria-live="polite"></ul>
       <div class="pick-foot"><button class="link" id="back4" type="button"><span class="l">Volver</span><span class="a">(Cambiar fechas)</span></button></div>
       <div class="auth" id="auth">
         <div id="authNote"></div>
@@ -767,6 +802,7 @@ const CONFIG = {
       { t: 'Destruyendo expediente alternativo', s: 'DESTRUIDO', destruir: true },
       { t: 'Acceso revocado', s: 'OK' }
     ],
+    ejecucion: 'Orden en ejecución. Se ruega mantener la distancia de seguridad.',
     archivada: {
       titulo: 'Operación archivada',
       lineas: ['Los expedientes permanecerán clasificados por tiempo indefinido.', 'Las relaciones diplomáticas permanecen intactas.'],
@@ -885,7 +921,13 @@ const snd = { on:false, ctx:null,
     o.type=type; o.frequency.setValueAtTime(f,t); a.gain.setValueAtTime(0,t); a.gain.linearRampToValueAtTime(g,t+.01); a.gain.exponentialRampToValueAtTime(.0001,t+d);
     o.connect(a).connect(this.ctx.destination); o.start(t); o.stop(t+d+.03);}catch(e){} },
   thud(){ this.tone(70,.35,'sine',.22); this.tone(140,.12,'triangle',.06); },
-  chime(){ this.tone(880,.5,'sine',.03); setTimeout(()=>this.tone(1320,.6,'sine',.02),90); }
+  chime(){ this.tone(880,.5,'sine',.03); setTimeout(()=>this.tone(1320,.6,'sine',.02),90); },
+  crackle(sec){ if(!this.on) return; try{
+    this.ctx = this.ctx || new (window.AudioContext||window.webkitAudioContext)();
+    const c=this.ctx, n=Math.floor(c.sampleRate*sec), buf=c.createBuffer(1,n,c.sampleRate), d=buf.getChannelData(0);
+    for(let i=0;i<n;i++){ const env=Math.min(1,i/(c.sampleRate*.3))*Math.min(1,(n-i)/(c.sampleRate*.6)); d[i]=((Math.random()<.002?Math.random()*2-1:0)+(Math.random()*2-1)*.06)*env; }
+    const src=c.createBufferSource(), f=c.createBiquadFilter(), g=c.createGain(); f.type='bandpass'; f.frequency.value=1800; g.gain.value=.5;
+    src.buffer=buf; src.connect(f).connect(g).connect(c.destination); src.start(); }catch(e){} }
 };
 const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch(e){} };
 $('#snd').addEventListener('click', e => { snd.on = !snd.on; e.currentTarget.setAttribute('aria-pressed', snd.on); snd.chime(); });
@@ -912,11 +954,11 @@ function emblem(tone = 'gold'){
     <path d="M100 44 l2.2 5.5 5.5 2.2 -5.5 2.2 -2.2 5.5 -2.2 -5.5 -5.5 -2.2 5.5 -2.2z" fill="${st}"/>
   </svg>`;
 }
-function inkStamp(lines, w = 300, h = 112){
-  const red = '#A4433D';
+function inkStamp(lines, w = 300, h = 112, red = '#A4433D', equal = false){
   const fit = (l, max) => Math.min(max, (w - 46) / (l.length * .64));
-  const t = lines.map((l, i) => { const fs = i === 0 ? fit(l, 34) : fit(l, 13);
-    return `<text x="${w/2}" y="${i === 0 ? (lines.length === 1 ? h/2 + fs*.36 : h*.5) : h*.78}" text-anchor="middle" font-family="BBX Mono, monospace" font-weight="500" font-size="${fs.toFixed(1)}" letter-spacing="${(fs*.1).toFixed(1)}" fill="${red}">${l}</text>`; }).join('');
+  const eq = equal ? Math.min(...lines.map(l => fit(l, 34))) : 0;
+  const t = lines.map((l, i) => { const fs = equal ? eq : i === 0 ? fit(l, 34) : fit(l, 13);
+    return `<text x="${w/2}" y="${equal ? (i === 0 ? h*.44 : h*.44 + fs*1.15) : i === 0 ? (lines.length === 1 ? h/2 + fs*.36 : h*.5) : h*.78}" text-anchor="middle" font-family="BBX Mono, monospace" font-weight="500" font-size="${fs.toFixed(1)}" letter-spacing="${(fs*.1).toFixed(1)}" fill="${red}">${l}</text>`; }).join('');
   return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><g fill="none" stroke="${red}"><rect x="3" y="3" width="${w-6}" height="${h-6}" rx="9" stroke-width="4"/><rect x="11" y="11" width="${w-22}" height="${h-22}" rx="4" stroke-width="1.2"/></g>${t}</svg>`;
 }
 function roundInk(top, mid){
@@ -1123,12 +1165,14 @@ function folderHTML(k){
         <span class="f-back"></span>
       </span>
       <span class="f-clip" aria-hidden="true">${CLIP}</span>
-    </button></div>`;
+      <span class="f-stampwrap" aria-hidden="true"><span class="f-stamp"></span></span>
+    </button><span class="burn-fx" aria-hidden="true"></span></div>`;
 }
 function buildS4(){
   $('#s4lede').textContent = C.textos.archivo;
   $('#authC').textContent = C.textos.alternativo;
   $('#authFine').textContent = C.textos.letraPequena;
+  $('#execT').textContent = C.textos.ejecucion;
   const desk = $('#desk');
   desk.innerHTML = folderHTML('A') + folderHTML('B');
   desk.addEventListener('click', e => { const f = e.target.closest('.folder'); if (f && !S.pre) choose(f.dataset.k); });
@@ -1140,8 +1184,9 @@ function buildS4(){
   });
 }
 function resetArchive(full){
-  S.pre = null; const a = $('#archive'); a.classList.remove('confirm');
-  document.querySelectorAll('#desk .slot').forEach(s => { s.classList.remove('chosen', 'other', 'lift', 'open'); s.style.transform = ''; });
+  S.pre = null; const a = $('#archive'); a.classList.remove('confirm', 'exec');
+  document.querySelectorAll('#desk .slot').forEach(s => { s.classList.remove('chosen', 'other', 'lift', 'open', 'burning', 'gone', 'lit'); s.style.transform = '';
+    const st = s.querySelector('.f-stamp'); st.className = 'f-stamp'; st.innerHTML = ''; s.querySelector('.burn-fx').innerHTML = ''; });
   $('#desk').style.height = '';
 }
 function choose(k){
@@ -1190,17 +1235,97 @@ $('#btnDeny').addEventListener('click', () => {
   buzz(12); snd.tone(260, .4, 'sine', .03);
   go('sx', 'dim');
 });
+/* Sprites de incineración: se generan una vez en el navegador (sin imágenes externas).
+   Máscara: lo que queda del expediente en cada fotograma. Efecto: brasas y borde carbonizado. */
+let burnCache;
+function burnSprites(){
+  if (burnCache) return burnCache;
+  const W = 140, H = 194, N = 46;
+  const rand = (() => { let x = 91226; return () => (x = (x * 16807) % 2147483647) / 2147483647; })();
+  const grid = (g) => { const a = []; for (let i = 0; i < (g + 1) * (g + 1); i++) a.push(rand()); return a; };
+  const oct = [[4, .5], [9, .3], [22, .2]].map(([g, w]) => ({ g, w, v: grid(g) }));
+  const sm = t => t * t * (3 - 2 * t);
+  const noise = (x, y) => oct.reduce((acc, o) => { const fx = x * o.g, fy = y * o.g, ix = Math.min(o.g - 1, fx | 0), iy = Math.min(o.g - 1, fy | 0), tx = sm(fx - ix), ty = sm(fy - iy), G = o.g + 1;
+    const a = o.v[iy * G + ix], b = o.v[iy * G + ix + 1], c = o.v[(iy + 1) * G + ix], d = o.v[(iy + 1) * G + ix + 1];
+    return acc + o.w * ((a * (1 - tx) + b * tx) * (1 - ty) + (c * (1 - tx) + d * tx) * ty); }, 0);
+  const v = new Float32Array(W * H);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) v[y * W + x] = (1 - y / H) * .74 + noise(x / W, y / H) * .34 + Math.sin(x / W * Math.PI) * .04;
+  const mk = () => { const c = document.createElement('canvas'); c.width = W * N; c.height = H; return c; };
+  const cm = mk(), cf = mk(), xm = cm.getContext('2d'), xf = cf.getContext('2d');
+  const im = xm.createImageData(W * N, H), ifx = xf.createImageData(W * N, H);
+  for (let k = 0; k < N; k++) {
+    const t = -.06 + 1.26 * k / (N - 1);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const d = v[y * W + x] - t, o = (y * W * N + k * W + x) * 4;
+      im.data[o] = im.data[o + 1] = im.data[o + 2] = 255; im.data[o + 3] = Math.max(0, Math.min(255, d / .022 * 255));
+      const ember = Math.exp(-(((d - .004) / .02) ** 2)) * (.75 + .25 * rand());
+      const chr = d > 0 && d < .13 ? (1 - d / .13) * .82 : 0;
+      const ea = ember, ca = chr * (1 - ea);
+      ifx.data[o] = 255 * ea + 26 * ca; ifx.data[o + 1] = (120 + 110 * ember) * ea + 10 * ca; ifx.data[o + 2] = 40 * ea + 4 * ca;
+      ifx.data[o + 3] = Math.min(255, (ea + ca) * 255);
+    }
+  }
+  xm.putImageData(im, 0, 0); xf.putImageData(ifx, 0, 0);
+  return (burnCache = { mask: cm.toDataURL('image/png'), fx: cf.toDataURL('image/png'), n: N });
+}
+function stampFolder(slot, kind){
+  const st = slot.querySelector('.f-stamp');
+  st.innerHTML = kind === 'ok' ? inkStamp(['AUTORIZADO'], 260, 74, '#E6CF98') : inkStamp(['ORDEN DE', 'DESTRUCCIÓN'], 260, 104, '#D0473C', true);
+  st.className = 'f-stamp ' + kind; void st.offsetWidth; st.classList.add('hit');
+  setTimeout(() => { snd.thud(); buzz(kind === 'ok' ? 25 : 45); }, T(380));
+}
+function burn(slot, dur){
+  const b = burnSprites(), fx = slot.querySelector('.burn-fx');
+  slot.style.setProperty('--burn-mask', `url('${b.mask}')`);
+  slot.style.setProperty('--burn-fx', `url('${b.fx}')`);
+  slot.style.setProperty('--frames', b.n); slot.style.setProperty('--steps', b.n - 1); slot.style.setProperty('--burn-t', dur + 'ms');
+  fx.innerHTML = Array.from({ length: 22 }, (_, i) => { const d = Math.random() * dur * .92;
+    return `<i class="ember" style="left:${8 + Math.random() * 84}%;top:${100 - d / dur * 100}%;--d:${d.toFixed(0)}ms;--dx:${(Math.random() * 40 - 20).toFixed(0)}px"></i>`; }).join('');
+  slot.classList.add('burning');
+  snd.crackle(dur / 1000);
+}
 $('#btnAuth').addEventListener('click', async () => {
   if (!S.pre || S.busy) return; S.busy = true; buzz([16, 40, 16]);
-  S.authorized = S.pre;
-  store.set({ authorized: S.authorized, dates: [...S.dates], none: S.none, at: Date.now() });
+  const k = S.pre, o = k === 'A' ? 'B' : 'A';
+  S.authorized = k;
+  store.set({ authorized: k, dates: [...S.dates], none: S.none, at: Date.now() });
   renderReport(); renderResolution();
-  const slot = $(`#desk .slot[data-k="${S.pre}"]`);
-  slot.classList.add('open'); snd.tone(220, .5, 'sine', .04);
-  $('#s4').scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+  burnSprites();
+  const arch = $('#archive'), desk = $('#desk'), sc = $('#s4');
+  const mine = desk.querySelector(`.slot[data-k="${k}"]`), other = desk.querySelector(`.slot[data-k="${o}"]`);
+  const list = C.textos.comprobaciones, log = $('#execLog');
+  log.innerHTML = list.map(c => `<li>${ICON}<span>${esc(c.t)}</span><span class="st"></span></li>`).join('');
+  const run = i => log.children[i] && log.children[i].classList.add('run');
+  const done = (i, cls) => { const li = log.children[i]; if (!li) return; li.classList.remove('run'); li.classList.add(cls); li.querySelector('.st').textContent = list[i].s; snd.tone(cls === 'ok' ? 1500 : 260, .1, 'sine', .025); };
+  // 1. de vuelta a la mesa: los dos expedientes, en su sitio y a su tamaño
+  desk.style.height = desk.offsetHeight + 'px';
+  arch.classList.remove('confirm'); arch.classList.add('exec');
+  sc.scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' });
+  [mine, other].forEach(s => { s.style.transform = ''; s.classList.remove('chosen', 'other', 'lift'); });
+  requestAnimationFrame(() => { desk.style.height = ''; });
+  let authStamped = false;
+  for (let i = 0; i < list.length; i++) {
+    const c = list[i];
+    if (!authStamped && (c.pausa || c.destruir)) { await wait(250); stampFolder(mine, 'ok'); authStamped = true; await wait(900); }
+    run(i);
+    if (c.pausa) { await wait(400); log.children[i].querySelector('.st').textContent = 'analizando…'; await wait(900); done(i, 'warn'); await wait(350); }
+    else if (c.destruir) {
+      stampFolder(other, 'kill'); await wait(1100);
+      mine.classList.add('lit'); burn(other, 4200); await wait(4300);
+      other.classList.add('gone'); mine.classList.remove('lit'); done(i, 'burnt'); await wait(300);
+    }
+    else { await wait(i < 2 ? 650 : 500); done(i, 'ok'); }
+  }
+  // 2. breve silencio; el expediente autorizado avanza y se abre
   await wait(1000);
+  const dr = desk.getBoundingClientRect(), r = mine.getBoundingClientRect();
+  mine.classList.add('lift');
+  mine.style.transform = `translate3d(${(dr.left + dr.width / 2) - (r.left + r.width / 2)}px, 6px, 0) scale(1.14) rotate(0deg)`;
+  await wait(1250);
+  mine.classList.add('open'); snd.tone(220, .5, 'sine', .04);
+  await wait(1150);
   S.busy = false;
-  go('s6', 'zoom', { replace: true });
+  go('s7', 'zoom', { replace: true });
 });
 
 /* ---------- 06 · protocolo ---------- */
